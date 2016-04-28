@@ -1,13 +1,70 @@
 ## Contents
-1. Injector = scope
+1. Scope
 2. Modules & bindings
 3. Factory
 4. MemberInjector
 5. Registry
 
-## Injector = scope
+## Scope
 
-Scopes are part of the core design of TP. The most important thing to remember
+A scope is one of the most important concept in ToothPick. It is actually important in Dependency Injection at large but Toothpick clearly exposes it to developers.
+
+A scope contains bindings & scoped instances :
+* **a binding** : is way to express that a class `Foo` is bound to an implementation `Bar`. It means that writing `@Inject Foo a;` will return a `Bar`. Bindings are valid for the scope where there are defined, and are inherited by children scopes. Children scopes can override any binding inherited from of a parent.
+ TODO See Modules & bindings section below to learn more about bindings.
+* **scoped instances** : a scoped instance is an instance that is reused for all injection of a given class. Scoped instances are "singletons" in their scope, and children scopes. Not all bindings create scoped instances. Binding `Foo.class` to an instance or to a `Provider` instance means that those instances will be recycled every time we inject {@code Foo} from this scope and children scopes. Scoped instances are all lazily initialized on first injection request. An alternative to create scoped instances is to annotate a class with a scope annotation. TODO see scope annotations
+
+In toothpick, Scopes create a tree (actually a disjoint forest, a.k.a a directed acyclic graph). Each scope can have children scopes. 
+
+Operations on the scope tree (adding / removing children, etc.) are non thread safe. The implementation of ToothPick provides a {@code Toothpick} class that wraps these operations in a thread safe way.
+
+### Scope annotations
+Scopes can be associated or bound (not related to binding `Foo` to `Bar`) to an annotation class that is qualified by the `javax.inject.Scope` annotation. All classes annotated with this annotation will automatically be scoped by Toothpick in the scope that is associated to them : their instances will be recycled in this case.
+
+```java
+//A scope annotation
+@javax.inject.Scope
+@Documented
+@Retention(RUNTIME)
+public @interface ContextSingleton {}
+```
+
+to bind a scope to this annotation : 
+```java
+//Binding a scope to a scope annotation
+scope.bindScopeAnnotationClass(ContextSingleton.class);
+```
+
+Then, to use the annotation : 
+```java
+@ContextSingleton
+public class Foo {}
+```
+
+This means that when a statement `@Inject Foo foo;` in the scope `scope` and its children scopes will : 
+* create an instance of `Foo` ;
+* recycle this instance for every `@Inject Foo` statement.
+
+Working with annotation is equivalent to using bindings and modules : 
+
+```java
+//binding a Foo instance in a scope
+scope.installModule( new Module() {{
+  bind(Foo.class).to(new Foo());
+}});
+```
+
+The only difference is that the binding way will lead to the eager creation of the `Foo` instance that is recycled in the scope, whereas the annotation way will create the `Foo` instance will be created lazily.
+
+ * Scope resolution :
+ * when a class is scoped, either by binding it in a module and then installing this module in a scope, or
+ * by adding a {@link javax.inject.Scope} annotation, it means that all its dependencies must be found in
+ * the scope itself or a parent scope. Otherwise, Toothpick will crash at runtime when first instantiating this
+ * class. The only other allowed alternative is to have an un-scoped dependency.
+ * </p>
+
+
+The most important thing to remember
 is that each injector has its own scope. And as all injectors are organized in
 a tree (though you can use TP to have a forest of disjunct trees of injectors), 
 all scopes are also organized in the same tree.
@@ -18,6 +75,15 @@ injector itself until we find a scope/root that contains this instance. If, ulti
 no injector in the partial DFS knows about the class, then the injector will create a
 provider for the given class (this provider will use a factory), and the provider will 
 be added to the scope of the injector.
+
+
+ * Classes that are not annotated with a {@link javax.inject.Scope} annotation, also called un-scoped classes,
+ * are not associated to a particular scope and can be used in all scopes. Their instances are not recycled,
+ * every injection provides a different instance. Scoping a class by annotation is conceptually
+ * exactly the same as binding it to itself in a scope.
+ * </p>
+ *
+ * <p>
 
 ### What are scopes in general ?
 
