@@ -10,15 +10,111 @@
 A scope is one of the most important concept in ToothPick. It is actually important in Dependency Injection at large but Toothpick clearly exposes it to developers.
 
 A scope contains bindings & scoped instances :
-* **a binding** : is way to express that a class `Foo` is bound to an implementation `Bar`. It means that writing `@Inject Foo a;` will return a `Bar`. Bindings are valid for the scope where there are defined, and are inherited by children scopes. Children scopes can override any binding inherited from of a parent.
+* **a binding** : is way to express that a class `Foo` is bound to an implementation `Bar`. It means that writing `@Inject Foo a;` will return a `Bar`. Bindings are valid for the scope where there are defined, and are inherited by children scopes. Children scopes can also override any binding inherited from of a parent.
  TODO See Modules & bindings section below to learn more about bindings.
 * **scoped instances** : a scoped instance is an instance that is reused for all injection of a given class. Scoped instances are "singletons" in their scope, and children scopes. Not all bindings create scoped instances. Binding `Foo.class` to an instance or to a `Provider` instance means that those instances will be recycled every time we inject {@code Foo} from this scope and children scopes. Scoped instances are all lazily initialized on first injection request. An alternative to create scoped instances is to annotate a class with a scope annotation. TODO see scope annotations
 
-In toothpick, Scopes create a tree (actually a disjoint forest, a.k.a a directed acyclic graph). Each scope can have children scopes. 
+### The scope Tree and the `ToothPick` class
 
-Operations on the scope tree (adding / removing children, etc.) are non thread safe. The implementation of ToothPick provides a {@code Toothpick} class that wraps these operations in a thread safe way.
+In Toothpick, Scopes create a tree (actually a disjoint forest, a.k.a a directed acyclic graph). Each scope can have children scopes. 
+
+```
+//Example of scopes during the life of an Android application
+     Application Scope
+       /         \    \
+      /           \    \
+Activity Scope     \   Service 2 Scope   
+                    \
+                Service1 Scope
+```
+
+Operations on the scope tree (adding / removing children, etc.) should be performed via the `ToothPick` class that wraps these operations. 
+
+Scopes have a name, which can be any object. Here is the code to create the scope tree above.
+
+```java
+ToothPick.openScopes(application, activity);
+ToothPick.openScopes(application, service1);
+ToothPick.openScopes(application, service2);
+``` 
+
+It's intuitive to use the objects having a life cycle as names. When the object starts its life cycle, create a scope `ToothPick.openScope(object)` and when the object dies, close its associated scope `ToothPick.closeScope(object)`.
+
+Opening multiple Scopes is possible, the opened scopes are then the children from each other, in order. This method will return the last open scoped.
+
+### Setting up the bindings in a scope
+Setting up the bindings in a scope is performed via installation of modules in a scope. A module defines a set of  bindings. 
+
+```java
+Scope s = ToothPick.openScope(obj);
+s.installModules(new Module() {{ 
+  bind(IFoo.class).to(new Foo()); 
+  bind(IBar.class).to(Bar.class); 
+}});
+```
+
+This will setup a binding `IFoo --> Foo instance` and a binding `IBar --> Bar` in the scope `s` of name `obj`.
+It means that if we define 
+
+```
+class A {
+  @Inject IFoo foo1;
+  @Inject IFoo foo2;
+  @Inject IBar bar1;
+  @Inject IBar bar2;
+
+}
+```
+
+and we inject it in scope `s` defined above : 
+
+```java
+A a = new A();
+ToothPick.inject(a, s);
+```
+
+then : 
+* `a.foo1` will be the instance of `Foo` created in the module above;
+* `a.foo2` will be the same instance of `Foo`;
+* `a.bar1` and `a.bar2` will be both be instances of `Bar.class`, and will be different instances of `Bar`.
+
+This is true for any scope that is a children of `s`.
+
+### Binding overrides in children scopes
+
+By default, children scopes use the bindings define in parent scopes. But they are allowed to override them. Such an override will impact the children scope and its own children, hiding the binding define in the parent.
+
+Here is an example : 
+```
+Scope S0 : IFoo.class --> Foo.class
+  \
+   \
+  Scope S1 : IFoo.class --> Foo2.class
+    \  
+     \
+    Scope S2
+```
+
+then if we have a class 
+
+```
+class A {
+  @Inject IFoo foo;
+}
+```
+
+Then 
+
+```
+ToothPick.inject(a, s0); // => a.foo is an instance of Foo1
+ToothPick.inject(a, s1); // => a.foo is an instance of Foo2
+ToothPick.inject(a, s2); // => a.foo is an instance of Foo2
+```
 
 ### Scope annotations
+
+Scope annotations are an alternative to bindings. They allow to create bindings AND put the bindings in a given scope AND will inform ToothPick that the bound class instance is a singleton of this scope.
+
 Scopes can be associated or bound (not related to binding `Foo` to `Bar`) to an annotation class that is qualified by the `javax.inject.Scope` annotation. All classes annotated with this annotation will automatically be scoped by Toothpick in the scope that is associated to them : their instances will be recycled in this case.
 
 ```java
@@ -41,7 +137,7 @@ Then, to use the annotation :
 public class Foo {}
 ```
 
-This means that when a statement `@Inject Foo foo;` in the scope `scope` and its children scopes will : 
+When the statement `@Inject Foo foo;` is executed in the scope `scope` or its children scopes, it will : 
 * create an instance of `Foo` ;
 * recycle this instance for every `@Inject Foo` statement.
 
@@ -54,8 +150,9 @@ scope.installModule( new Module() {{
 }});
 ```
 
-The only difference is that the binding way will lead to the eager creation of the `Foo` instance that is recycled in the scope, whereas the annotation way will create the `Foo` instance will be created lazily.
+The only difference is that the binding way will lead to the eager creation of the `Foo` instance that is recycled in the scope, whereas the annotation way will create the `Foo` instance lazily, on first injection.
 
+### Scope resolution
  * Scope resolution :
  * when a class is scoped, either by binding it in a module and then installing this module in a scope, or
  * by adding a {@link javax.inject.Scope} annotation, it means that all its dependencies must be found in
