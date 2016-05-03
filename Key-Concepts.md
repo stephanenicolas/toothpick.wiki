@@ -76,13 +76,13 @@ ToothPick.inject(a, s);
 then : 
 * `a.foo1` will be the instance of `Foo` created in the module above;
 * `a.foo2` will be the same instance of `Foo`;
-* `a.bar1` and `a.bar2` will be both be instances of `Bar.class`, and will be different instances of `Bar`.
+* `a.bar1` and `a.bar2` will be both be instances of `Bar.class`, and will be different from each other.
 
-This is true for any scope that is a children of `s`.
+This is true for any scope that is a children of `s`. Except if the child scope of `s` overrides any binding of `s`.
 
 ### Binding overrides in children scopes
 
-By default, children scopes use the bindings define in parent scopes. But they are allowed to override them. Such an override will impact the children scope and its own children, hiding the binding define in the parent.
+By default, scopes use the bindings defined in parent scopes. But they are allowed to override them. Such an override will impact the scope itself and its own children, hiding the binding defined in the parent.
 
 Here is an example : 
 ```
@@ -111,11 +111,18 @@ ToothPick.inject(a, s1); // => a.foo is an instance of Foo2
 ToothPick.inject(a, s2); // => a.foo is an instance of Foo2
 ```
 
+**Example** As an example, in all scopes `s` of Toothpick, there is always a binding of the `toothpick.Scope` class to `s` (as a singleton). This binding is overridden by all scopes.
+
 ### Scope annotations
 
-Scope annotations are an alternative to bindings. They allow to create bindings AND put the bindings in a given scope AND will inform ToothPick that the bound class instance is a singleton of this scope.
+Scope annotations are an alternative to bindings. They allow to : 
+* create a bindings 
+* AND put the bindings in a given scope 
+* AND will inform ToothPick that the bound class instance is a singleton of this scope.
 
-Scopes can be associated or bound (not related to binding `Foo` to `Bar`) to an annotation class that is qualified by the `javax.inject.Scope` annotation. All classes annotated with this annotation will automatically be scoped by Toothpick in the scope that is associated to them : their instances will be recycled in this case.
+Scopes can be associated or bound (same word but not related to binding `Foo` --> `Bar`) to a scope annotation. A scope annotation is an annotation class that is qualified by the `javax.inject.Scope` annotation. 
+
+All classes annotated with a scope annotation will automatically be scoped by Toothpick in the scope that is associated to the scope annotation.
 
 ```java
 //A scope annotation
@@ -141,7 +148,9 @@ When the statement `@Inject Foo foo;` is executed in the scope `scope` or its ch
 * create an instance of `Foo` ;
 * recycle this instance for every `@Inject Foo` statement.
 
-Working with annotation is equivalent to using bindings and modules : 
+Working with annotation is equivalent to using bindings and modules. 
+
+The annotation way is more expressive, it is generally useful for more static scopes, that have a constant name (we will come back on this later).
 
 ```java
 //binding a Foo instance in a scope
@@ -152,14 +161,64 @@ scope.installModule( new Module() {{
 
 The only difference is that the binding way will lead to the eager creation of the `Foo` instance that is recycled in the scope, whereas the annotation way will create the `Foo` instance lazily, on first injection.
 
-### Scope resolution
- * Scope resolution :
- * when a class is scoped, either by binding it in a module and then installing this module in a scope, or
- * by adding a {@link javax.inject.Scope} annotation, it means that all its dependencies must be found in
- * the scope itself or a parent scope. Otherwise, Toothpick will crash at runtime when first instantiating this
- * class. The only other allowed alternative is to have an un-scoped dependency.
- * </p>
+From now on, we will use the following convention in diagrams to say that a scope annotation is bound to a given scope : 
+```
+Scope S0 = @Singleton //bound to the scope annotation @Singleton
+  \
+   \
+  Scope S1 // not bound to any scope annotation
+    \  
+     \
+    @S2Singleton //a scope bound to the scope annotation @S2Singleton
+```
 
+Note that it is possible to bind multiple annotations to a scope and to bind the same scope annotation to multiple scopes. This is the way we can migrate apps that were using the `ContextSingleton` of [RoboGuice](https://github.com/roboguice/roboguice). But this is a bad practice, as it doesn't take advantage of scope resolution. See below. 
+
+
+### Scope resolution
+
+Scope resolution is one of the most important part of ToothPick. It's intuitive in some extent, but also counter-intuitive and error-prone (we have experienced [it so much !](https://github.com/stephanenicolas/toothpick/pull/48)). 
+
+**When, in a scope `s` we create a binding `IFoo` --> `Foo`, we are setting up the possibility of creating instances of `Foo` in the scope `s` : all dependencies of `Foo`, included their transitive dependencies, must exist into `s` and the scope above it. `Foo` can never ever use any dependency that would belong to a children scope.**
+
+Which can also be reworded as : 
+
+**The core idea is that scopes are always bubbled up when resolving an injection, and looking up for a binding. Toothpick never goes down the scope tree.**
+
+At runtime, when ToothPick will create the injection graph to create an instance of a class and its dependencies, Toothpick will crash if a dependency of this class belongs to a children scope.
+
+Here is an example : 
+```
+//Example of scopes during the life of an Android application
+     application scope = @Singleton
+       /       
+      /        
+activity scope = @ActivitySingleton        
+```
+
+Let's define : 
+```
+class Foo {@Inject Scope scope}
+@Singleton class FooSingleton {@Inject Foo}
+@Singleton class FooSingleton2 {@Inject FooSingleton}
+@Singleton class FooSingletonError {@Inject FooActivitySingleton}
+@ActivityScope class FooActivitySingleton {@Inject Foo}
+@ActivityScope class FooActivitySingleton2 {@Inject FooActivitySingleton}
+@ActivityScope class FooActivitySingleton3 {@Inject FooSingleton; @Inject Foo; }
+```
+
+* class `Foo` is not bound to a scope (un-scoped). It can be used in any scope. `ToothPick.inject(foo, s)` will always return `foo.scope = s`.
+* `FooSingleton` can use an un-scoped dependency such as `Foo`. `ToothPick.inject(fooSingleton, s)` will always return `fooSingleton.foo.scope = application scope`.
+* `FooSingleton2` can use a dependency in its own scope.
+* `FooActivitySingleton` can use an un-scoped dependency such as `Foo`. `ToothPick.inject(fooActivitySingleton, s)` will always return `fooActivitySingleton.foo.scope = activity scope`.
+* `FooActivitySingleton2` can use a dependency in its own scope.
+* `FooActivitySingleton3` can use a dependency in any parent scope of its own scope. `ToothPick.inject(fooActivitySingleton, s)` will always return `fooActivitySingleton3.foo.scope = activity scope` but also `fooActivitySingleton3.fooSingleton.scope = application scope`
+
+Indeed, there are 2 DAGs in Toothpick : 
+* the injection dependency relation between classes is oriented (a class `Foo` uses an injected instance of class `Bar` = `class Foo {@Inject Bar}`);
+* the parent relation between scopes is oriented (an activity scope uses the parent application scope).
+
+--- 
 
 The most important thing to remember
 is that each injector has its own scope. And as all injectors are organized in
