@@ -113,6 +113,15 @@ ToothPick.inject(a, s2); // => a.foo is an instance of Foo2
 
 **Example** As an example, in all scopes `s` of Toothpick, there is always a binding of the `toothpick.Scope` class to `s` (as a singleton). This binding is overridden by all scopes.
 
+```
+Scope S0 : Scope.class --> S0
+  \
+   \
+  Scope S1 : Scope.class --> S1
+```
+
+This diagram will be analyzed in depth in [#Scope resolution].
+
 ### Scope annotations
 
 Scope annotations are an alternative to bindings. They allow to : 
