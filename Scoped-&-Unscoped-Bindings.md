@@ -88,13 +88,13 @@ Defining a scoped binding `IFoo --> (Foo)` means that `Foo`, the target of the i
 
 ```
 //space of creation of `Foo` instances in the case of a scoped binding in `S1`.
-+------------------------------------------------------------------------------------+
-|    Scope s0 : Scope --> S0                                                         |
-|         \                                                                          |
-|          \                                                                         |
-|   Scope S1 : Scope --> S1 & IFoo --> (Foo)  // <-- scoped binding                  |
-|          \                                                                         |
-+-----------\------------------------------------------------------------------------+
++--------------------------------------------------------------------+
+|    Scope s0 : Scope --> S0                                         |
+|         \                                                          |
+|          \                                                         |
+|   Scope S1 : Scope --> S1 & IFoo --> (Foo)  // <-- scoped binding  |
+|          \                                                         |
++-----------\--------------------------------------------------------+
              \
         Scope S2 : Scope --> S2
 ```
