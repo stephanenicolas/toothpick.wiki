@@ -1,0 +1,103 @@
+Scope annotations are an important extension mechanism of JSR 330 and Toothpick honors it.
+
+Scope annotations are an alternative to defining scoped bindings, more static but powerful and convenient.
+
+# Scope annotations
+Scope annotations apply to classes in Toothpick. 
+
+The most famous scope annotation is probably the `@javax.inject.Singleton` annotation. 
+
+```
+//a class using the scope annotation @Singleton
+@Singleton
+class Foo {...}
+```
+
+This annotation is simply understood as "I want a single instance of the `Foo`", and this remains true in Toothpick. `Foo` will have a single instance and will be available in the root scope and all its children.
+
+But the JSR 330 defines a mechanism to go beyond this simple example and allows the creation of custom scope annotations. ToothPick 
+
+```
+//a custom scope annotation
+@javax.inject.Scope
+interface @ActivitySingleton {}
+
+//a class using the custom scope annotation @ActivitySingleton
+@ActivitySingleton
+class Bar {...}
+```
+A scope annotation is an annotation class that is qualified by the `javax.inject.Scope` annotation, such as the `@ActivitySingleton` scope above.
+
+Annotating `Bar` with `@ActivitySingleton`  means "I want a single instance of Bar in the scope that supports the scope annotation `@ActivitySingleton`".
+
+# Binding a scope to a scope annotation
+Scopes can be associated or bound to a scope annotation. (Note: we use the same word 'bind' but it's not related to binding `Foo` --> `Bar`). 
+
+Let's define a simple scope annotation :
+```java
+//A scope annotation
+@javax.inject.Scope
+@Documented
+@Retention(RUNTIME)
+public @interface ContextSingleton {}
+```
+
+to bind a scope to this annotation : 
+```java
+//Binding a scope to a scope annotation
+scope.bindScopeAnnotationClass(ContextSingleton.class);
+```
+
+Then, to use the annotation : 
+```java
+@ContextSingleton
+public class Foo {}
+```
+
+> ***All classes annotated with a scope annotation will automatically be scoped by Toothpick in the scope that is associated to the scope annotation. Such a scope must be available at runtime.***
+
+When the statement `@Inject Foo foo;` is executed in the scope `scope` or its children scopes, it will : 
+* create an instance of `Foo` ;
+* recycle this instance for every `@Inject Foo` statement.
+* check that `Foo` only has either unscoped dependencies or dependencies scopes in the scope `scope` or its parents.
+
+# Scope annotations and scoped bindings
+
+Scope annotations allow to : 
+* create a binding
+* AND scope the binding in a given scope 
+
+> ***Using scope annotations is exactly the same as defining a scoped binding.***
+
+The annotation way is more expressive, it is generally useful for more static scopes, that have a constant name.
+
+```java
+//binding a Foo instance in a scope
+scope.installModule( new Module() {{
+  bind(Foo.class).to(Foo.class).scope();
+}});
+
+//is equivalent to 
+scope.bindToAnnotationScope(ContextSingleton.class);
+
+@ContextSingleton
+public class Foo {}
+```
+
+From now on, we will use the following convention in diagrams to say that a scope annotation is bound to a given scope : 
+```
+Scope S0 = @Singleton //bound to the scope annotation @Singleton
+  \
+   \
+  Scope S1 // not bound to any scope annotation
+    \  
+     \
+    @S2Singleton //a scope bound to the scope annotation @S2Singleton
+```
+
+Note that it is possible to bind multiple annotations to a scope and to bind the same scope annotation to multiple scopes. Though, neither of these practices is advisable and they should be avoided.
+
+Nevertheless, this is the way we can migrate apps that were using the `ContextSingleton` of [RoboGuice](https://github.com/roboguice/roboguice). But remember, this is a bad practice, as it doesn't take advantage of scope resolution. 
+
+ 
+
