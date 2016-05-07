@@ -97,7 +97,7 @@ Scope S0 = @Singleton //bound to the scope annotation @Singleton
 
 Note that it is possible to bind multiple annotations to a scope and to bind the same scope annotation to multiple scopes. Though, neither of these practices is advisable and they should be avoided.
 
-Nevertheless, this is the way we can migrate apps that were using the `ContextSingleton` of [RoboGuice](https://github.com/roboguice/roboguice). But remember, this is a bad practice, as it doesn't take advantage of scope resolution. 
+Nevertheless, this is the way we can migrate apps that were using the `ContextSingleton` of [RoboGuice](https://github.com/roboguice/roboguice). But remember, this is a bad practice, as it doesn't take advantage of scope resolution, or blurs it and make it leak-prone.
 
  
 
