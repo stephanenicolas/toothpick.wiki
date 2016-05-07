@@ -100,4 +100,4 @@ Defining a scoped binding `IFoo --> (Foo)` means that `Foo`, the target of the i
 ```
 All the bindings defined in children scopes of S1 are not taken into account : `Foo` instances must exist, as well as all their transitive dependencies, in `S0` & `S1`. And the instances of `Foo` created will be recycled in `S1` and the scope below `S1`.
 
-ToothPick will enforce this constraint and will check that a scoped binding doesn't require 
+ToothPick will enforce this constraint and will check that a scoped binding doesn't require any dependency that is scoped in a children scope.
