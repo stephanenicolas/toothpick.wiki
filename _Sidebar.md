@@ -1,4 +1,5 @@
 [[Key Concepts]]
 * [Scopes](https://github.com/stephanenicolas/toothpick/wiki/Key-Concepts#scope)
-* [Factories and Member Injectors](https://github.com/stephanenicolas/toothpick/wiki/Factories-and-Member-Injectors)
-* [Factory and Member Injector registries](https://github.com/stephanenicolas/toothpick/wiki/Factory-and-Member-Injector-registries)
+* [Modules & Bindings](https://github.com/stephanenicolas/toothpick/wiki/Modules-&-Bindings)
+* [Factories & Member Injectors](https://github.com/stephanenicolas/toothpick/wiki/Factories-and-Member-Injectors)
+* [Factory & Member Injector registries](https://github.com/stephanenicolas/toothpick/wiki/Factory-and-Member-Injector-registries)
