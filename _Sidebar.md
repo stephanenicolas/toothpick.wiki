@@ -16,7 +16,7 @@ Key Concepts
 ----
 Other docs : 
 
-* [FAQ](https://github.com/stephanenicolas/toothpick/wiki/FAQ).
+* [FAQ](https://github.com/stephanenicolas/toothpick/wiki/FAQ)
 * [Relation to JSR 330](https://github.com/stephanenicolas/toothpick/wiki/Relation-JSR-330).
 * [Relation to Guice & RoboGuice](https://github.com/stephanenicolas/toothpick/wiki/Relation-Guice-&-RoboGuice).
 * [Relation to Dagger 1 & 2](https://github.com/stephanenicolas/toothpick/wiki/Relation-Dagger).
