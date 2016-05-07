@@ -54,12 +54,21 @@ Then, to use the annotation :
 public class Foo {}
 ```
 
-> ***All classes annotated with a scope annotation will automatically be scoped by Toothpick in the scope that is associated to the scope annotation. Such a scope must be available at runtime.***
+> ***All classes annotated with a scope annotation will automatically be scoped by Toothpick in the scope that is associated to the scope annotation. Such a scope must be available at runtime as a parent scope of the current scope.***
 
 When the statement `@Inject Foo foo;` is executed in the scope `scope` or its children scopes, it will : 
 * create an instance of `Foo` ;
 * recycle this instance for every `@Inject Foo` statement.
 * check that `Foo` only has either unscoped dependencies or dependencies scopes in the scope `scope` or its parents.
+
+# Scope annotated classes ...are scoped !
+
+Note that, by design, using a scope annotation to annotate a class as in : 
+```
+@ActivitySingleton class Foo {...}
+```
+
+makes it mandatory for `Foo` to be created in a scope that is bound to the annotation `@ActivitySingleton`. It is not possible to create a `Foo` instance via ToothPick outside of such a scope, nor is it possible to bind the `Foo` class in a binding, in any module of any scope. 
 
 # Scope annotations and scoped bindings
 
@@ -99,5 +108,55 @@ Note that it is possible to bind multiple annotations to a scope and to bind the
 
 Nevertheless, this is the way we can migrate apps that were using the `ContextSingleton` of [RoboGuice](https://github.com/roboguice/roboguice). But remember, this is a bad practice, as it doesn't take advantage of scope resolution, or blurs it and make it leak-prone.
 
- 
+# Scope annotations and scope names
+
+A scope has a name in ToothPick. It is required to open it : 
+```
+Scope s = Toothpick.open(<any object>);
+```
+
+The name can be of any type. 
+
+If the name of a scope is an scope annotation class, then this scope is automatically bound to this scope annotation.
+
+```
+//custom scope annotation
+@Scope
+interface @ActivitySingleton {}
+
+//bind a scope to a scope annotation, by name
+Scope s0 = Toothpick.open(ActivitySingleton.class);
+```
+
+The scope `s0` will automatically be associated to the scope annotation `@ActivitySingleton`. It is strictly equivalent to 
+
+```
+//bind a scope to a scope annotation, by name
+Scope s0 = Toothpick.open(<any object>);
+s0.bindToAnnotationScope(ActivitySingleton.class);
+```
+
+Both mean that any class annotated with this scope annotation will be created in `s0`.
+
+Example : 
+```
+Scope s0 = @ActivitySingleton
+  \
+   \
+  Scope s1
+```
+
+```
+@ActivitySingleton class Foo {...}
+class Bar {...}
+
+class Qurtz {
+ @Inject Foo foo;
+ @Inject Bar bar;
+}
+Toothpick.inject(new Qurtz(), s1);
+```
+
+In the example above, the `Qurtz` instance will receive a new `Bar` instance created in the scope `s1`, and the `Foo` instance will be the singleton that lives in the scope `s0`.
+
 
