@@ -1,6 +1,6 @@
 Modules define bindings.
 
-# Setting up bindings in a scope
+## Setting up bindings in a scope
 Setting up the bindings in a scope is performed via installation of modules in a scope. A module defines a set of  bindings. 
 
 ```java
@@ -46,7 +46,7 @@ then :
 This is true for any scope that is a children of `s`. Except if the child scope of `s` overrides any binding of `s`.
 
 
-# Binding modes
+## Binding modes
 
 The class `toothpick.config.Module` defines a small DSL to conveniently express bindings, and bindings can be expressed in various ways, which are called 'Binding modes' : 
 
@@ -69,7 +69,7 @@ The various binding modes are :
 * case 4: Every `@Inject IFoo` will be assigned a new instance of `Foo` produced by the same instance of `FooProvider`. The instance defined in the module.
 * case 5 : Every `@Inject Foo` will be assigned a new instance of `Foo`.
 
-### Bindings, instance creations and injections
+## Bindings, instance creations and injections
 
 In the example above, in the cases 1, 3 and 5, ToothPick is responsible for creating the instances during injection. Whereas in cases 2 and 4, the developer herself is creating the instances of Foo, either directly or via a provider that she defines.
 
@@ -90,7 +90,7 @@ In the cases 1, 3 and 5, all instances of `Foo` that are created during injectio
 
 In the case 2 and 4, the developer will have to assign the field `s` to a scope, the developer can do it manually or by asking ToothPick to do it : `ToothPick.inject( foo, s )`. 
 
-# Binding overrides in children scopes
+## Binding overrides in children scopes
 
 By default, scopes use the bindings defined in parent scopes. But they are allowed to override them. Such an override will impact the scope itself and its own children, hiding the binding defined in the parent.
 
