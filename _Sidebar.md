@@ -1,8 +1,3 @@
-Using ToothPick
-* [Setup](https://github.com/stephanenicolas/toothpick/wiki/Setup)
-* [Usages](https://github.com/stephanenicolas/toothpick/wiki/Usage)
-
-----
 Key Concepts
 
 * [Scopes](https://github.com/stephanenicolas/toothpick/wiki/Scopes)
