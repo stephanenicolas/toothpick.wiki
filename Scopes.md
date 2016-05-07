@@ -2,7 +2,7 @@ A scope is one of the most important concept in ToothPick. It is actually import
 
 ## Scopes, instances creation and injections
 
-In ToothPick, injections and instance creations always take place in a given scope. 
+In ToothPick, injections and instances creation always take place in a given scope. 
 
 ### Injecting within a scope
 
