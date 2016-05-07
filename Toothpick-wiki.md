@@ -1,5 +1,3 @@
-Welcome to the Toothpick wiki!
-
 Toothpick (alias TP) in a one sentence : 
 
 > ***TP is a tree scope based Dependency Injection (DI) library.***
