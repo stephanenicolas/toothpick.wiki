@@ -1,8 +1,5 @@
-Scope annotations are an important extension mechanism of JSR 330 and Toothpick honors it.
-
 Scope annotations are an alternative to defining scoped bindings, more static but powerful and convenient.
 
-# Scope annotations
 Scope annotations apply to classes in Toothpick. 
 
 The most famous scope annotation is probably the `@javax.inject.Singleton` annotation. 
@@ -15,7 +12,16 @@ class Foo {...}
 
 This annotation is simply understood as "I want a single instance of the `Foo`", and this remains true in Toothpick. `Foo` will have a single instance and will be available in the root scope and all its children.
 
-But the JSR 330 defines a mechanism to go beyond this simple example and allows the creation of custom scope annotations. ToothPick 
+But the JSR 330 defines a mechanism to go beyond this simple example and allows the creation of custom scope annotations. 
+
+Note : In the JSR 330 standard classes, `@Singleton` is defined as 
+```
+@Scope 
+interface @Singleton {}
+```
+being annotated with `@Scope` is the reason why `@Singleton` is understood as a scope annotation in all DI frameworks.
+
+# Custom scope annotations
 
 ```
 //a custom scope annotation
