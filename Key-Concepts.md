@@ -10,9 +10,10 @@
 A scope is one of the most important concept in ToothPick. It is actually important in Dependency Injection at large but Toothpick clearly exposes it to developers.
 
 A scope contains bindings & scoped instances :
-* **a binding** : is way to express that a class `Foo` is bound to an implementation `Bar`. It means that writing `@Inject Foo a;` will return a `Bar`. Bindings are valid for the scope where there are defined, and are inherited by children scopes. Children scopes can also override any binding inherited from of a parent.
- TODO See Modules & bindings section below to learn more about bindings.
-* **scoped instances** : a scoped instance is an instance that is reused for all injection of a given class. Scoped instances are "singletons" in their scope, and children scopes. Not all bindings create scoped instances. Binding `Foo.class` to an instance or to a `Provider` instance means that those instances will be recycled every time we inject {@code Foo} from this scope and children scopes. Scoped instances are all lazily initialized on first injection request. An alternative to create scoped instances is to annotate a class with a scope annotation. TODO see scope annotations
+* **a binding** : is way to express that a class `Foo` is bound to an implementation `Bar`, which we denote `Foo --> Bar`. It means that writing `@Inject Foo a;` will return a `Bar`. Bindings are valid for the scope where there are defined, and are inherited by children scopes. Children scopes can also override any binding inherited from of a parent. 
+* **scoped instances** : a scoped instance is an instance that is reused for all injection of a given class. Scoped instances are "singletons" in their scope, and children scopes. Not all bindings create scoped instances. Binding `Foo.class` to an instance or to a `Provider` instance means that those instances will be recycled every time we inject {@code Foo} from this scope and children scopes. Note that in the case of the provider, the provider itself is recycled, not the instances it produces. 
+
+We will see [below](#Scoped and unscoped bindings), how to define bindings and scoped instances in Toothpick.
 
 ### The scope Tree and the `ToothPick` class
 
@@ -24,8 +25,10 @@ In Toothpick, Scopes create a tree (actually a disjoint forest, a.k.a a directed
        /         \    \
       /           \    \
 Activity Scope     \   Service 2 Scope   
-                    \
-                Service1 Scope
+     /              \
+    /          Service1 Scope
+   /
+Fragment Scope
 ```
 
 Operations on the scope tree (adding / removing children, etc.) should be performed via the `ToothPick` class that wraps these operations. 
@@ -33,16 +36,16 @@ Operations on the scope tree (adding / removing children, etc.) should be perfor
 Scopes have a name, which can be any object. Here is the code to create the scope tree above.
 
 ```java
-ToothPick.openScopes(application, activity);
+ToothPick.openScopes(application, activity, fragment);
 ToothPick.openScopes(application, service1);
 ToothPick.openScopes(application, service2);
 ``` 
 
 It's intuitive to use the objects having a life cycle as names. When the object starts its life cycle, create a scope `ToothPick.openScope(object)` and when the object dies, close its associated scope `ToothPick.closeScope(object)`.
 
-Opening multiple Scopes is possible, the opened scopes are then the children from each other, in order. This method will return the last open scoped.
+Opening multiple Scopes is possible, the opened scopes are then the children from each other, in order. This method will return the last open scope.
 
-### Setting up the bindings in a scope
+### Setting up bindings in a scope
 Setting up the bindings in a scope is performed via installation of modules in a scope. A module defines a set of  bindings. 
 
 ```java
@@ -53,7 +56,15 @@ s.installModules(new Module() {{
 }});
 ```
 
-This will setup a binding `IFoo --> Foo instance` and a binding `IBar --> Bar` in the scope `s` of name `obj`.
+This will setup the 2 bindings in the scope `s` of name `obj`:
+* `IFoo --> Foo instance` 
+* `IBar --> Bar` 
+
+Graphically, we represent this situation by 
+```
+Scope  : IFoo --> new Foo & IBar --> Bar
+```
+
 It means that if we define 
 
 ```
@@ -62,7 +73,6 @@ class A {
   @Inject IFoo foo2;
   @Inject IBar bar1;
   @Inject IBar bar2;
-
 }
 ```
 
@@ -111,7 +121,7 @@ ToothPick.inject(a, s1); // => a.foo is an instance of Foo2
 ToothPick.inject(a, s2); // => a.foo is an instance of Foo2
 ```
 
-**Example** As an example, in all scopes `s` of Toothpick, there is always a binding of the `toothpick.Scope` class to `s` (as a singleton). This binding is overridden by all scopes.
+**Example** As an example, in all scopes `s` of Toothpick, there is always a binding of the `toothpick.Scope` class to `s` (as a singleton of scope `s`). This binding is overridden by all scopes.
 
 ```
 Scope S0 : Scope.class --> S0
@@ -120,7 +130,12 @@ Scope S0 : Scope.class --> S0
   Scope S1 : Scope.class --> S1
 ```
 
+
+
+
 This diagram will be analyzed in depth in [#Scope resolution].
+
+### Scoped bindings 
 
 ### Scope annotations
 
