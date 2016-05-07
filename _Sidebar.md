@@ -7,3 +7,8 @@ Key Concepts
 * [Scope Resolution](https://github.com/stephanenicolas/toothpick/wiki/Scope-Resolution)
 * [Factories & Member Injectors](https://github.com/stephanenicolas/toothpick/wiki/Factories-and-Member-Injectors)
 * [Factory & Member Injector registries](https://github.com/stephanenicolas/toothpick/wiki/Factory-and-Member-Injector-registries)
+
+----
+* [Relation to JSR 330](https://github.com/stephanenicolas/toothpick/wiki/Relation-JSR-330).
+* [Relation to Guice & RoboGuice](https://github.com/stephanenicolas/toothpick/wiki/Relation-Guice-&-RoboGuice).
+* [Relation to Dagger 1 & 2](https://github.com/stephanenicolas/toothpick/wiki/Relation-Dagger).
