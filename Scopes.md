@@ -1,6 +1,6 @@
 A scope is one of the most important concept in ToothPick. It is actually important in Dependency Injection at large but Toothpick clearly exposes it to developers.
 
-In the JSR 330, scopes are mentioned as : 
+In the [JSR 330](http://atinject.googlecode.com/svn/trunk/javadoc/javax/inject/Scope.html), scopes are mentioned as : 
 > A scope [..] governs how the injector reuses instances of the type. By default, if no scope annotation is present, the injector creates an instance (by injecting the type's constructor), uses the instance for one injection, and then forgets it. If a scope annotation is present, the injector may retain the instance for possible reuse in a later injection.
 
 But let's be a bit more precise...
