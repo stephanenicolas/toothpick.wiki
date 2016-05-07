@@ -21,7 +21,7 @@ The various binding modes are :
 * case 4: Every `@Inject IFoo` will be assigned a new instance of `Foo` produced by the same instance of `FooProvider`. The instance defined in the module.
 * case 5 : Every `@Inject Foo` will be assigned a new instance of `Foo`.
 
-### Bindings, instance creation and injections
+### Bindings, instance creations and injections
 
 In the example above, in the cases 1, 3 and 5, ToothPick is responsible for creating the instances during injection. Whereas in cases 2 and 4, the developer herself is creating the instances of Foo, either directly or via a provider that she defines.
 
