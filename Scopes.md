@@ -1,6 +1,6 @@
-A scope is one of the most important concept in ToothPick. It is actually important in Dependency Injection at large but Toothpick clearly exposes it to developers.
+A scope is one of the most important concept in ToothPick. It is actually important in Dependency Injection (DI) at large but Toothpick clearly exposes it to developers.
 
-## Creating instances and injecting within a scope
+## Scopes, instances creation and injections
 
 In ToothPick, injections and instance creations always take place in a given scope. 
 
