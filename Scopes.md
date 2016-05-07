@@ -71,7 +71,7 @@ With the scope tree, ToothPick is a DI framework that exposes 2 DAGs (which make
 * the DAG of injections (class `A` uses an injected dependency `B`)
 * the DAG of scopes (`Fragment Scope` is a child of `Activity Scope`)
 
-Being part of a DAG has a direct impact on the ToothPick scope tree : 
+Being a DAG has a direct impact on the ToothPick scope tree : 
 
 > ***ToothPick will always bubble up the scope tree.***
 It will *never go down* the scope tree. 
