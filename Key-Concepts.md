@@ -48,68 +48,6 @@ Opening multiple Scopes is possible, the opened scopes are then the children fro
 
 
 
-### Scope annotations
-
-Scope annotations are an alternative to bindings. They allow to : 
-* create a bindings 
-* AND put the bindings in a given scope 
-* AND will inform ToothPick that the bound class instance is a singleton of this scope.
-
-Scopes can be associated or bound (same word but not related to binding `Foo` --> `Bar`) to a scope annotation. A scope annotation is an annotation class that is qualified by the `javax.inject.Scope` annotation. 
-
-All classes annotated with a scope annotation will automatically be scoped by Toothpick in the scope that is associated to the scope annotation.
-
-```java
-//A scope annotation
-@javax.inject.Scope
-@Documented
-@Retention(RUNTIME)
-public @interface ContextSingleton {}
-```
-
-to bind a scope to this annotation : 
-```java
-//Binding a scope to a scope annotation
-scope.bindScopeAnnotationClass(ContextSingleton.class);
-```
-
-Then, to use the annotation : 
-```java
-@ContextSingleton
-public class Foo {}
-```
-
-When the statement `@Inject Foo foo;` is executed in the scope `scope` or its children scopes, it will : 
-* create an instance of `Foo` ;
-* recycle this instance for every `@Inject Foo` statement.
-
-Working with annotation is equivalent to using bindings and modules. 
-
-The annotation way is more expressive, it is generally useful for more static scopes, that have a constant name (we will come back on this later).
-
-```java
-//binding a Foo instance in a scope
-scope.installModule( new Module() {{
-  bind(Foo.class).to(new Foo());
-}});
-```
-
-The only difference is that the binding way will lead to the eager creation of the `Foo` instance that is recycled in the scope, whereas the annotation way will create the `Foo` instance lazily, on first injection.
-
-From now on, we will use the following convention in diagrams to say that a scope annotation is bound to a given scope : 
-```
-Scope S0 = @Singleton //bound to the scope annotation @Singleton
-  \
-   \
-  Scope S1 // not bound to any scope annotation
-    \  
-     \
-    @S2Singleton //a scope bound to the scope annotation @S2Singleton
-```
-
-Note that it is possible to bind multiple annotations to a scope and to bind the same scope annotation to multiple scopes. This is the way we can migrate apps that were using the `ContextSingleton` of [RoboGuice](https://github.com/roboguice/roboguice). But this is a bad practice, as it doesn't take advantage of scope resolution. See below. 
-
-
 ### Scope resolution
 
 Scope resolution is one of the most important part of ToothPick. It's intuitive in some extent, but also counter-intuitive and error-prone (we have experienced [it so much !](https://github.com/stephanenicolas/toothpick/pull/48)). 
