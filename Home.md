@@ -1,6 +1,7 @@
 Welcome to the Toothpick wiki!
 
 ```
+//a typical Toothpick scope tree during the execution of an Android app.
        @ApplicationSingleton 
          /              |    \  
         /               |     \
