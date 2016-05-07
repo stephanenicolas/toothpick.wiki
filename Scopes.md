@@ -43,3 +43,44 @@ It's intuitive to use the objects having a life cycle as names. When the object 
 
 Opening multiple Scopes is possible, the opened scopes are then the children from each other, in order. This method will return the last open scope.
 
+## Creating instances and injecting within a scope
+
+In ToothPick, injections and instance creations always take place in a given scope. 
+
+### Injecting within a scope
+
+Let's consider the following example of injection :
+```
+//a class using field and method injections
+class Foo {
+  @Inject Bar bar;
+  @Inject void setQurtz(Qurtz qurtz) {...}
+}
+
+//injecting an object in a scope
+Toothpick.inject(new Foo(), scope);
+```
+
+The statement above is an entry point of a dependency graph in ToothPick. It will inject `new Foo()`, which means that : 
+* all `@Inject` annotated fields of the instance of `Foo` will be assigned;
+* all `@Inject` annotated methods of the instance of `Foo` will be called; 
+
+In both cases, the values of the injected field and the parameters of the injected methods will be created inside the scope `scope` and its parents. Note that all transitive dependencies of `Bar` and `Qurtz` will also be created if needed, also in the scope `scope` and its parents.
+
+### Creating an instance within a scope 
+
+Let's consider the following example of instance creation :
+```
+//a class using field and method injections
+class Foo {
+  @Inject Foo() {...}
+
+  @Inject Bar bar;
+  @Inject void setQurtz(Qurtz qurtz) {...}
+}
+
+//injecting an object in a scope
+Toothpick.getInstance(Foo.class, scope);
+```
+
+The statement above is also an entry point of a dependency graph in ToothPick. It will create an instance of the class `Foo` and inject all its members as in the injection case above. If ToothPick creates an instance, it will always inject its dependencies.
