@@ -14,6 +14,8 @@ Key Concepts
 * [Factory & Member Injector registries](https://github.com/stephanenicolas/toothpick/wiki/Factory-and-Member-Injector-registries)
 
 ----
+Other docs : 
+
 * [FAQ](https://github.com/stephanenicolas/toothpick/wiki/FAQ).
 * [Relation to JSR 330](https://github.com/stephanenicolas/toothpick/wiki/Relation-JSR-330).
 * [Relation to Guice & RoboGuice](https://github.com/stephanenicolas/toothpick/wiki/Relation-Guice-&-RoboGuice).
