@@ -19,4 +19,4 @@ Fragment 1
 One of the goals of the Toothpick development team is to document Toothpick properly. 
 This wiki is part of our effort. 
 
-Please browse the main pages of the wiki via the 
+Please browse the main pages of the wiki via the sidebar on the right side of this page. ---->
