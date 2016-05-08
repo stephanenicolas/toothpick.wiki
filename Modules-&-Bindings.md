@@ -131,3 +131,8 @@ Scope S0 : Scope.class --> S0
    \
   Scope S1 : Scope.class --> S1
 ```
+
+## Links
+
+* [[Scopes]]
+* [[Scoped & Unscoped Bindings]]
