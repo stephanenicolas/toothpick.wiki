@@ -1,35 +1,45 @@
 
 ## Scope resolution
 
-Scope resolution is one of the most important part of ToothPick. It's intuitive in some extent, but not so easy to deal with at the beginning (we have [experienced it so much !](https://github.com/stephanenicolas/toothpick/pull/48)). 
-
-**When, in a scope `s` we scope a binding `IFoo` --> `Foo`, we are setting up the possibility of creating instances of `Foo` in the scope `s` : all dependencies of `Foo`, included their transitive dependencies, must exist into `s` and the scope above it. `Foo` can never ever use any dependency that would belong to a children scope.**
-
-Which can also be reworded as : 
+Scope resolution is one of the most important part of ToothPick. It's intuitive in some extent. 
 
 **The core idea is that scopes are always bubbled up when resolving an injection, and looking up for a binding. Toothpick never goes down the scope tree.**
 
-At runtime, when ToothPick will create the injection graph to create an instance of a class and its dependencies, Toothpick will crash if a dependency of this class belongs to a children scope.
+At runtime, when ToothPick will create the injection graph to create an instance of a class and its dependencies, Toothpick will crash if a dependency of this class can't be found in the scope itself or its parent scopes.
+
 
 Here is an example : 
 ```
 //Example of scopes during the life of an Android application
-     application scope = @Singleton
-       /       
-      /        
-activity scope = @ActivitySingleton        
+
++-----------------------------------------------------------------------------------------+  Resolution
+| +----------------------------------------------------------------------+                |  space
+| |  application scope = @Singleton :                                    | Resolution     |  for Activity
+| |        /                           - Scope --> (application)         | space          |  scope
+| |       /                            - IDisplay --> DisplayImpl1       | for @Singleton |
+| |      /                             - FooSingleton --> (FooSingleton) | scope          |  
+| +-----/----------------------------------------------------------------+                |
+|   activity scope = @ActivitySingleton :                                                 |
+|                                      - Scope --> (activity)                             |
+|                                      - IDisplay --> DisplayImpl2                        |
+|                                      - FooActivitySingleton --> (FooActivitySingleton)  |
++-----------------------------------------------------------------------------------------+
 ```
 
 Let's define : 
 ```
-class Foo {@Inject Scope scope}
-@Singleton class FooSingleton {@Inject Foo}
-@Singleton class FooSingleton2 {@Inject FooSingleton}
-@Singleton class FooSingletonError {@Inject FooActivitySingleton}
-@ActivityScope class FooActivitySingleton {@Inject Foo}
-@ActivityScope class FooActivitySingleton2 {@Inject FooActivitySingleton}
-@ActivityScope class FooActivitySingleton3 {@Inject FooSingleton; @Inject Foo; }
+class DisplayImpl1 {@Inject Scope scope}
+class DisplayImpl2 {@Inject Scope scope}
+@Singleton class FooSingleton {@Inject IDisplay display; @Inject Scope scope}
+@ActivitySingleton class FooActivitySingleton {@Inject Scope s; @Inject IDisplay display;}
+@Singleton class FooSingletonError {@Inject FooActivitySingleton foo;}
 ```
+
+In the table below, we 
+| obj | getInstance(obj, application scope) | getInstance(obj, activity scope) |
+| --- | --- | --- |
+| new Scope()    | git status | List all new or modified files |
+|     | git diff | Show file differences that haven't been staged |
 
 * class `Foo` is not bound to a scope (un-scoped). It can be used in any scope. `ToothPick.inject(foo, s)` will always return `foo.scope = s`.
 * `FooSingleton` can use an un-scoped dependency such as `Foo`. `ToothPick.inject(fooSingleton, s)` will always return `fooSingleton.foo.scope = application scope`.
