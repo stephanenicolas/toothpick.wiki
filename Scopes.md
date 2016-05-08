@@ -91,4 +91,6 @@ Opening multiple Scopes is possible, the opened scopes are then the children fro
 ## Links
 
 * [[Modules & Bindings]]
+* [[Scoped & Unscoped Bindings]]
 * [[Scope annotations]]
+* [[Scope resolution]]
