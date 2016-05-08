@@ -19,7 +19,7 @@ Scope s : IFoo --> new Foo & IBar --> Bar
 
 Now, let's define:
 
-```
+```java
 class A {
   @Inject IFoo foo1;
   @Inject IFoo foo2;
@@ -47,7 +47,7 @@ This is true for any scope that is a children of `s`. Except if the child scope 
 
 The class `toothpick.config.Module` defines a small DSL to conveniently express bindings, and bindings can be expressed in various ways, which are called 'Binding modes' : 
 
-```
+```java
 class SimpleModule extends Module {
   SimpleModule() {
     bind(IFoo.class).to(Foo.class); // case 1
@@ -81,7 +81,7 @@ Qualified injections can be used when injecting :
 * dynamically, via `TootPick.getInstance(Foo.class, "name")`
 
 Example : 
-```
+```java
 bind(IFoo.class).to(new Foo()) // un named binding
 bind(IFoo.class).withName("name").to(new Foo()) // named binding, with name "name"
 bind(IFoo.class).withName(my.MyAnnotation.class).to(new Foo()) // named binding, with name "@my.MyAnnotation"
@@ -93,7 +93,7 @@ package my;
 ```
 
 to use these bindings, one would use
-```
+```java
 @Inject IFoo foo; //use the unnamed binding
 TootPick.getInstance(IFoo.class, "name") // named binding, with name "name"
 @Inject @my.MyAnnotation IFoo foo; // named binding, with name "@my.MyAnnotation"
@@ -111,7 +111,7 @@ which also implies that :
 > ***As soon as a developer creates an object with ToothPick, she has to take care of injecting this object dependencies.***
 
 This means that if we define the class : 
-```
+```java
 class Foo {
   @Inject Scope s;
 }
@@ -138,7 +138,7 @@ Scope S0 : IFoo.class --> Foo.class
 
 then if we have a class 
 
-```
+```java
 class A {
   @Inject IFoo foo;
 }
@@ -146,7 +146,7 @@ class A {
 
 Then 
 
-```
+```java
 ToothPick.inject(a, s0); // => a.foo is an instance of Foo1
 ToothPick.inject(a, s1); // => a.foo is an instance of Foo2
 ToothPick.inject(a, s2); // => a.foo is an instance of Foo2
