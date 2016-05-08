@@ -7,7 +7,7 @@ In ToothPick, injections and instances creation always take place within a given
 ### Injecting within a scope
 
 Let's consider the following example of injection :
-```
+```java
 //a class using field and method injections
 class Foo {
   @Inject Bar bar;
@@ -27,7 +27,7 @@ In both cases, the values of the injected field and the parameters of the inject
 ### Creating an instance within a scope 
 
 Let's consider the following example of instance creation :
-```
+```java
 //a class using field and method injections
 class Foo {
   @Inject Foo() {...}
