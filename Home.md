@@ -28,7 +28,7 @@ Please browse the main pages of the wiki via the sidebar on the right side of th
 
 ----
 
-A few rules to keep it mind : 
+TP in a nutshell : 
 * [Injections and instance creations take place within scopes.](https://github.com/stephanenicolas/toothpick/wiki/Scopes#scopes-instances-creation-and-injections)
 * [If ToothPick creates an instance, it will always inject its dependencies.](https://github.com/stephanenicolas/toothpick/wiki/Scopes#creating-an-instance-within-a-scope)
 * [TP always bubbles up the tree of scopes, never down.](https://github.com/stephanenicolas/toothpick/wiki/Scope-Resolution#scope-resolution)
