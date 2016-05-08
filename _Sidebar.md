@@ -13,3 +13,4 @@ Other docs :
 
 * [FAQ](https://github.com/stephanenicolas/toothpick/wiki/FAQ)
 * [Relation to JSR 330](https://github.com/stephanenicolas/toothpick/wiki/Relation-JSR-330)
+* [Toothpick ascii art](https://github.com/stephanenicolas/toothpick/wiki/toothpick-ascii-art)
