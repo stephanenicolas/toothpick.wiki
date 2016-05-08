@@ -6,7 +6,7 @@ As Toothpick does not rely on reflection at all, with the idea in mind that perf
 
 The factories enable to bypass reflection to access a given constructor.
 
-## For which classes does Toothpick create a Factory ?
+## When does Toothpick create a Factory ?
 
 Toothpick annotation processor will create a factory for all classes that have an injected constructor : 
 
@@ -126,7 +126,7 @@ Again, as Toothpick does not rely on reflection at all, with the idea in mind th
 
 The member injectors enable to bypass reflection to access a given field or method.
 
-## For which classes does Toothpick create a Member Injector ?
+## When does Toothpick create a Member Injector ?
 
 Toothpick annotation processor will create a Member Injector for all classes that have an injected member (field or method): 
 
