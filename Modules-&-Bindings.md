@@ -71,15 +71,47 @@ The various binding modes are :
 
 ## Named/Qualified bindings
 
+It is possible to name injections & bindings in ToothPick to distinguish 2 bindings that bind the same class.
+The name used to qualify an injection or a binding can be either: 
+* a string
+* an annotation class
+
+> ***Using an annotation class as a qualifier is the exact same thing as using a string with the value of the Fully Qualified Name of the annotation.***
+
+Qualified injections can be used when injecting : 
+* fields
+* methods or constructor parameters
+* dynamically, via `TootPick.getInstance(Foo.class, "name")`
+
+Example : 
+```
+bind(IFoo.class).to(new Foo()) // un named binding
+bind(IFoo.class).withName("name").to(new Foo()) // named binding, with name "name"
+bind(IFoo.class).withName(my.MyAnnotation.class).to(new Foo()) // named binding, with name "@my.MyAnnotation"
+bind(IFoo.class).withName("my.MyAnnotation").to(new Foo()) // named binding, with name "my.MyAnnotation"
+//the 2 last bindings are equivalent and require the annotation :
+package my;
+@Qualifier
+@interface MyAnnotation {}
+```
+
+to use these bindings, one would use
+```
+@Inject IFoo foo; //use the unnamed binding
+TootPick.getInstance(IFoo.class, "name") // named binding, with name "name"
+@Inject @my.MyAnnotation IFoo foo; // named binding, with name "@my.MyAnnotation"
+TootPick.getInstance(IFoo.class, "my.MyAnnotation") // named binding, with name "@my.MyAnnotation"
+```
+
 ## Bindings, instance creations and injections
 
 In the example above, in the cases 1, 3 and 5, ToothPick is responsible for creating the instances during injection. Whereas in cases 2 and 4, the developer herself is creating the instances of Foo, either directly or via a provider that she defines.
 
 A good rule to remember is : 
-> ***As soon as ToothPick creates an object, it will be injected.***
+> ***As soon as ToothPick creates an object, its dependencies will be injected.***
 
 which also implies that :
-> ***As soon as a developer creates an object with ToothPick, the developer has to take care of injecting this object dependencies.***
+> ***As soon as a developer creates an object with ToothPick, she has to take care of injecting this object dependencies.***
 
 This means that if we define the class : 
 ```
@@ -90,7 +122,7 @@ class Foo {
 
 In the cases 1, 3 and 5, all instances of `Foo` that are created during injection by ToothPick will themselves be injected. All injected methods and fields will be called/assigned and their annotated constructor or the default constructor will be used to create the instances of `Foo`.
 
-In the case 2 and 4, the developer will have to assign the field `s` to a scope, the developer can do it manually or by asking ToothPick to do it : `ToothPick.inject( foo, s )`. 
+In the case 2 and 4, the developer will have to assign the field `s` to a scope, the developer can do it manually or by asking ToothPick to do it : `ToothPick.inject(foo, s)`. 
 
 ## Binding overrides in children scopes
 
