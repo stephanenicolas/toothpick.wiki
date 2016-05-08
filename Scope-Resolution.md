@@ -28,7 +28,7 @@ At runtime, when ToothPick will create the injection graph to create an instance
 ```
 
 Let's define : 
-```
+```java
 class DisplayImpl1 {@Inject Scope scope}
 class DisplayImpl2 {@Inject Scope scope}
 @Singleton class FooSingleton {@Inject IDisplay display; @Inject Scope scope}
@@ -37,7 +37,7 @@ class DisplayImpl2 {@Inject Scope scope}
 ```
 
 Below, we detail the result of the statement 
-```
+```java
  scope.getInstance(obj);  
 ```
 where both obj and scope vary.
