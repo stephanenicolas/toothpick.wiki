@@ -35,19 +35,63 @@ class DisplayImpl2 {@Inject Scope scope}
 @Singleton class FooSingletonError {@Inject FooActivitySingleton foo;}
 ```
 
-In the table below, we 
-| obj | getInstance(obj, application scope) | getInstance(obj, activity scope) |
-| --- | --- | --- |
-| new Scope()    | git status | List all new or modified files |
-|     | git diff | Show file differences that haven't been staged |
+Below, we detail the result of the statement 
+```
+ scope.getInstance(obj);  
+```
+where both obj and scope vary.
 
-* class `Foo` is not bound to a scope (un-scoped). It can be used in any scope. `ToothPick.inject(foo, s)` will always return `foo.scope = s`.
-* `FooSingleton` can use an un-scoped dependency such as `Foo`. `ToothPick.inject(fooSingleton, s)` will always return `fooSingleton.foo.scope = application scope`.
-* `FooSingleton2` can use a dependency in its own scope.
-* `FooActivitySingleton` can use an un-scoped dependency such as `Foo`. `ToothPick.inject(fooActivitySingleton, s)` will always return `fooActivitySingleton.foo.scope = activity scope`.
-* `FooActivitySingleton2` can use a dependency in its own scope.
-* `FooActivitySingleton3` can use a dependency in any parent scope of its own scope. `ToothPick.inject(fooActivitySingleton, s)` will always return `fooActivitySingleton3.foo.scope = activity scope` but also `fooActivitySingleton3.fooSingleton.scope = application scope`
+__scope = application Scope__ 
+All dependencies will be resolved in the @Singleton resolution space.
 
-Indeed, there are 2 DAGs in Toothpick : 
-* the injection dependency relation between classes is oriented (a class `Foo` uses an injected instance of class `Bar` = `class Foo {@Inject Bar}`);
-* the parent relation between scopes is oriented (an activity scope uses the parent application scope).
+* `obj = scope.getInstance(Scope.class)` 
+ * obj = application scope.
+
+* `obj = scope.getInstance(IDisplay.class)`
+ * `obj` is an instance of `Display1Impl`
+ * `obj.scope` = application scope
+ * `obj` is not a singleton, an extra call to `getInstance` would produce a new instance of `DisplayImpl1`
+
+* `obj = scope.getInstance(FooSingleton.class)`
+ * `obj` is an instance of `FooSingleton`
+ * `obj` is a singleton, an extra call to `getInstance` would return the same instance of `FooSingleton` in this scope and any child scope
+ * `obj.scope` = application scope
+ * `obj.display` is an instance of Display1Impl
+ * `obj.display.scope` = application scope
+
+* `obj = scope.getInstance(FooActivitySingleton.class)`
+ * would crash as `FooActivitySingleton` is annotated with `@ActivitySingleton` and the application scope
+(or its parents) do not support this annotation.
+
+* `obj = scope.getInstance(FooSingletonError.class)`
+ * would crash as `FooActivitySingleton` is annotated with `@ActivitySingleton` and the application scope
+(or its parents) do not support this annotation.
+
+
+__scope = activity Scope__ 
+All dependencies will be resolved in the activity scope resolution space.
+
+* `obj = scope.getInstance(Scope.class)` 
+ * obj = activity scope.
+
+* `obj = scope.getInstance(IDisplay.class)`
+ * `obj` is an instance of `Display2Impl`
+ * `obj.scope` = activity scope
+ * `obj` is not a singleton, an extra call to `getInstance` would produce a new instance of `DisplayImpl2`
+
+* `obj = scope.getInstance(FooSingleton.class)`
+ * `obj` is the same singleton instance produced by `applicationScope.getInstance(FooSingleton.class)`
+ * `obj.scope` = application scope
+ * `obj.display` is an instance of Display1Impl
+ * `obj.display.scope` = application scope
+
+* `obj = scope.getInstance(FooActivitySingleton.class)`
+ * `obj` is an instance of `FooActivitySingleton`
+ * `obj` is a singleton, the same instance of `FooActivitySingleton` would be returned with an extra call of `getInstance`, in this scope and any child scope
+ * `obj.scope` = activity scope
+ * `obj.display` is an instance of Display2Impl
+ * `obj.display.scope` = activity scope
+
+* `obj = scope.getInstance(FooSingletonError.class)`
+ * would crash as `FooActivitySingleton` is annotated with `@ActivitySingleton` and the application scope
+(or its parents) do not support this annotation. Though we are in the activity scope, `FooSingletonError` is annotated with `@Singleton` and will be created in the application scope. 
