@@ -5,16 +5,16 @@ This page summarizes the ascii art language we have developed. We suggest develo
 ```
 //a typical Toothpick scope tree during the execution of an Android app.
 
-       application = @Singleton   // a scope by the name 'application', 
-          /             |   \     //bound to @Singleton (scope annotation)
+       application = @Singleton          // a scope by the name 'application', 
+          /             |   \            //bound to @Singleton (scope annotation)
          /              |    \  
         /               |     \
- @PresenterSingleton    |      \      //a scope by the name & bound to @PresenterSingleton
+ @PresenterSingleton    |      \         //a scope by the name & bound to @PresenterSingleton
           /             |       \
          /              |      Service 2 // a scope by the name 'service 2'
         /            Service 1  
        /            
- Activity 1 : {Module 1, Module 2}   // a scope with 2 modules
+ Activity 1 : {Module 1, Module 2}       // a scope with 2 modules
     /   \
    /   Fragment 2 : Scope --> (fragment 2)  // a scoped binding of `Scope` to the instance `fragment 2`
   /
