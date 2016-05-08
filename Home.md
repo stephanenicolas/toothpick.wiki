@@ -26,6 +26,8 @@ This wiki is part of our effort.
 
 Please browse the main pages of the wiki via the sidebar on the right side of this page. ---->
 
+----
+
 A few rules to keep it mind : 
 * Injections and instance creations take place within scopes
 * If ToothPick creates an instance, it will always inject its dependencies.
