@@ -14,7 +14,8 @@
 * [A scope can be bound to a scope annotation.](https://github.com/stephanenicolas/toothpick/wiki/Scope-Annotations)
 * [Using a scope annotation is the same as scoping a binding.](https://github.com/stephanenicolas/toothpick/wiki/Scope-Annotations#scope-annotations-and-scoped-bindings)
 
-Please browse the main pages of the wiki via the sidebar on the right side of this page. ---->
+***Please browse the main pages of the wiki via the sidebar on the right side of this page.*** ---->
+
 ---
 ```
 //a typical Toothpick scope tree during the execution of an Android app.
