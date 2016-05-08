@@ -29,13 +29,13 @@ Please browse the main pages of the wiki via the sidebar on the right side of th
 ----
 
 A few rules to keep it mind : 
-* [Injections and instance creations take place within scopes](https://github.com/stephanenicolas/toothpick/wiki/Scopes#scopes-instances-creation-and-injections)
-* If ToothPick creates an instance, it will always inject its dependencies.
-* TP always bubbles up the tree of scopes, never down
-* A scope contains bindings and scoped instances
-* Children scopes inherit bindings, they can override them
-* Children scopes can access their parents scoped instances
-* Bindings can be either scoped or unscoped
-* Scoped binding depedencies are either unscoped or scoped in the scope or its parents.
-* A scope can be bound to a scope annotation
-* Using a scope annotation is the same as scoping a binding
+* [Injections and instance creations take place within scopes.](https://github.com/stephanenicolas/toothpick/wiki/Scopes#scopes-instances-creation-and-injections)
+* [If ToothPick creates an instance, it will always inject its dependencies.](https://github.com/stephanenicolas/toothpick/wiki/Scopes#creating-an-instance-within-a-scope)
+* [TP always bubbles up the tree of scopes, never down.]()
+* [A scope contains bindings and scoped instances.]()
+* [Children scopes inherit bindings, they can override them.]()
+* [Children scopes can access their parents scoped instances.]()
+* [Bindings can be either scoped or unscoped.]()
+* [Scoped binding depedencies are either unscoped or scoped in the scope or its parents.]()
+* [A scope can be bound to a scope annotation.]()
+* [Using a scope annotation is the same as scoping a binding.]()
