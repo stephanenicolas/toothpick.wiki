@@ -82,6 +82,8 @@ So, we ended up creating Toothpick. And we like it a lot and are happy to publis
 
 And yes, migrating an app that used RoboGuice to ToothPick is not that hard compared to switching to Dagger.
 
+However, Toothpick is not a 'RoboGuice 5', or as much as it is a 'dagger 3'. We wanted to take the most interesting features of both and make a different compromise than Daggers. We wanted more simplicity, less boiler plate and more testing support, and a decent to fast speed.
+
 #### Where does the name `ToothPick` come from ?
 Toothpick & smoothie are puns in different ways: 
 * it is sharper than a dagger, and yes, we also find the name funny :)
