@@ -106,6 +106,13 @@ ToothPick will enforce this constraint and will check that a scoped binding does
 
 In a module, not all bindings can be scoped. Only the bindings that imply that ToothPick will need a scope to create instances can be scoped. 
 
+```
+bind(IFoo.class).to(Foo.class); // can be scoped
+bind(IFoo.class).to(new Foo()); // cannot be scoped (it is indeed scoped)
+bind(IFoo.class).toProvider(FooProvider.class); // can be scoped, will scope both the provider and produced instances
+bind(IFoo.class).toProvider(new FooProvider()); // cannot be scoped (the provider is scoped)
+bind(Foo.class); // can be scoped
+```
 
 ## Links
 
