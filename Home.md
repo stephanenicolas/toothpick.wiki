@@ -38,4 +38,4 @@ A few rules to keep it mind :
 * [Bindings can be either scoped or unscoped.](https://github.com/stephanenicolas/toothpick/wiki/Scoped-&-Unscoped%20Bindings)
 * [Scoped binding dependencies are either unscoped or scoped in the scope or its parents.](https://github.com/stephanenicolas/toothpick/wiki/Scoped-&-Unscoped%20Bindings#scoped-bindings)
 * [A scope can be bound to a scope annotation.](https://github.com/stephanenicolas/toothpick/wiki/Scope-Annotations)
-* [Using a scope annotation is the same as scoping a binding.]()
+* [Using a scope annotation is the same as scoping a binding.](https://github.com/stephanenicolas/toothpick/wiki/Scope-Annotations#scope-annotations-and-scoped-bindings)
