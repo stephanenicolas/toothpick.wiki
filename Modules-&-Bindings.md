@@ -11,16 +11,13 @@ s.installModules(new Module() {{
 }});
 ```
 
-This will setup the 2 bindings in the scope `s` of name `obj`:
-* `IFoo --> Foo instance` 
-* `IBar --> Bar` 
-
-Graphically, we represent this situation by 
+This will setup the 2 bindings in the scope `s`.
+Graphically, we represent this situation by:
 ```
-Scope  : IFoo --> new Foo & IBar --> Bar
+Scope s : IFoo --> new Foo & IBar --> Bar
 ```
 
-It means that if we define 
+Now, let's define:
 
 ```
 class A {
