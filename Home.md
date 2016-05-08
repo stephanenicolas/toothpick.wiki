@@ -1,6 +1,6 @@
 Toothpick (alias TP) in a one sentence : 
 
-> ***TP is a tree scope based Dependency Injection (DI) library.***
+> ***TP is a scope tree based Dependency Injection (DI) library.***
 
 
 ```
