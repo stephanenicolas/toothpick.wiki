@@ -4,7 +4,7 @@ In toothpick there are 2 kinds of bindings :
 
 In the 2 following sections, we will use a common example class and see how scoped and unscoped bindings differ when injecting it : 
 
-```
+```java
 class A {
   @Inject IFoo foo1;
   @Inject IFoo foo2;
@@ -106,7 +106,7 @@ ToothPick will enforce this constraint and will check that a scoped binding does
 
 In a module, not all bindings can be scoped. Only the bindings that imply that ToothPick will need a scope to create instances can be scoped. 
 
-```
+```java
 bind(IFoo.class).to(Foo.class); // can be scoped
 bind(IFoo.class).to(new Foo()); // cannot be scoped (it is indeed scoped)
 bind(IFoo.class).toProvider(FooProvider.class); // can be scoped, will scope both the provider and produced instances
