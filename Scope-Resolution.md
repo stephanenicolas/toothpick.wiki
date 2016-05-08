@@ -12,18 +12,18 @@ Here is an example :
 ```
 //Example of scopes during the life of an Android application
 
-+-----------------------------------------------------------------------------------------+  Resolution
-| +----------------------------------------------------------------------+                |  space
-| |  application scope = @Singleton :                                    | Resolution     |  for Activity
-| |        /                           - Scope --> (application)         | space          |  scope
-| |       /                            - IDisplay --> DisplayImpl1       | for @Singleton |
-| |      /                             - FooSingleton --> (FooSingleton) | scope          |  
-| +-----/----------------------------------------------------------------+                |
-|   activity scope = @ActivitySingleton :                                                 |
-|                                      - Scope --> (activity)                             |
-|                                      - IDisplay --> DisplayImpl2                        |
-|                                      - FooActivitySingleton --> (FooActivitySingleton)  |
-+-----------------------------------------------------------------------------------------+
++----------------------------------------------------------------------------------+  Resolution
+| +---------------------------------------------------------------+                |  space
+| |  application scope = @Singleton :                             | Resolution     |  for Activity
+| |        /                    - Scope --> (application)         | space          |  scope
+| |       /                     - IDisplay --> DisplayImpl1       | for @Singleton |
+| |      /                      - FooSingleton --> (FooSingleton) | scope          |  
+| +-----/---------------------------------------------------------+                |
+|   activity scope = @ActivitySingleton :                                          |
+|                               - Scope --> (activity)                             |
+|                               - IDisplay --> DisplayImpl2                        |
+|                               - FooActivitySingleton --> (FooActivitySingleton)  |
++----------------------------------------------------------------------------------+
 ```
 
 Let's define : 
