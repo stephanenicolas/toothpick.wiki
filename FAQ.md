@@ -56,7 +56,7 @@ So, we ended up creating Toothpick. And we like it a lot and are happy to publis
 * Toothpick stack traces are clear and simple. Generated code is simple too.
 
 ```
-  //testing with Toothpick
+  //testing with Toothpick, supports both mockito and easymock
   @Mock private Computer mockComputer;
   @Mock private Computer2 mockComputer2;
   //do not use test subject from easymock, it by passes toothpick injection
