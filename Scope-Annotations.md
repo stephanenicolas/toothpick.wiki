@@ -165,4 +165,8 @@ Toothpick.inject(new Qurtz(), s1);
 
 In the example above, the `Qurtz` instance will receive a new `Bar` instance created in the scope `s1`, and the `Foo` instance will be the singleton that lives in the scope `s0`.
 
+## Links
 
+* [[Scopes]]
+* [[Scoped & Unscoped Bindings]]
+* [[Scope resolution]]
