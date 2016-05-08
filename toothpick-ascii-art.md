@@ -23,4 +23,17 @@ Fragment 1 : IFoo --> Foo                  //an unscoped binding of `IFoo` to `F
 
 Bindings can be represented graphically too : 
 ```
+//unscoped bindings
+bind(IFoo.class).to(Foo.class);  // IFoo --> Foo
+bind(IFoo.class).to(new Foo()); //  IFoo --> new Foo or alternative below
+bind(IFoo.class).toProvider(FooProvider.class); // IFoo --> P<Foo>
+bind(IFoo.class).toProvider(new FooProvider()); // IFoo --> new P<Foo> or alternative below
+bind(Foo.class); // Foo --> Foo
+
+//scoped bindings
+bind(IFoo.class).to(Foo.class).scope();  // IFoo --> (Foo)
+bind(IFoo.class).to(new Foo()); //  IFoo --> (new Foo) or alternative above
+bind(IFoo.class).toProvider(FooProvider.class).scope(); // IFoo --> (P<Foo>)
+bind(IFoo.class).toProvider(new FooProvider()); // IFoo --> (new P<Foo>) or alternative above
+bind(Foo.class).scope(); // Foo --> (Foo)
 ```
