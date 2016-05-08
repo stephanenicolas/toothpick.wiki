@@ -50,8 +50,6 @@ A scope contains bindings & scoped instances :
 * **a binding** : is way to express that a class `Foo` is associated to an implementation `Bar`, which we denote `Foo --> Bar`. It means that writing `@Inject Foo a;` will return a `Bar`. Bindings are valid for the scope where there are defined, and are inherited by children scopes. Children scopes can also override any binding inherited from of a parent. 
 * **scoped instances** : a scoped instance is an instance that is reused for all injections of a given class. Scoped instances are "singletons" in their scope, and can be accessed from children scopes. Not all bindings create scoped instances. Binding `Foo.class` to an instance or to a `Provider` instance means that those instances will be recycled every time we inject {@code Foo} from this scope and children scopes. Note that in the case of the provider, the provider itself is recycled, not the instances it produces. 
 
-We will see XXX, how to define bindings and scoped instances in Toothpick.
-
 ## The scope Tree and the `ToothPick` class
 
 In Toothpick, scopes create a tree (actually a disjoint forest, a.k.a a directed acyclic graph - DAG-). Each scope can have children scopes. 
@@ -89,3 +87,8 @@ ToothPick.openScopes(application, service2);
 It's intuitive to use the objects having a life cycle as names. When the object starts its life cycle, create a scope `ToothPick.openScope(object)` and when the object dies, close its associated scope `ToothPick.closeScope(object)`. These object are generally not created by a DI framework, but can be injected and be an entry point of a dependency injection graph. 
 
 Opening multiple Scopes is possible, the opened scopes are then the children from each other, in order. This method will return the last open scope.
+
+## Links
+
+* [[Modules & Bindings]]
+* [[Scope annotations]]
