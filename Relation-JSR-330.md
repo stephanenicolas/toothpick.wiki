@@ -8,3 +8,7 @@ The key features of this implementation are:
 * definition of custom scopes;
 * qualified/named injections using annotation or string names
 * thread safety, not only in places prescribed by the JSR 330.
+
+Regarding JSR 330, Toothpick brings some new aspects by: 
+* defining a DAG of scopes, understood as a constraint checking system to prevent memory leaks.
+* toothpick internally delegates everything to providers. We consider that providers are the key indirection layer of dependency injection. Besides injection itself, providing the injected value is the hard question in DI and providers are the answers in TP, providers that maybe scoped.
