@@ -4,7 +4,7 @@ Scope annotations apply to classes in Toothpick.
 
 The most famous scope annotation is probably the `@javax.inject.Singleton` annotation. 
 
-```
+```java
 //a class using the scope annotation @Singleton
 @Singleton
 class Foo {...}
@@ -15,7 +15,7 @@ This annotation is simply understood as "I want a single instance of the `Foo`",
 But the JSR 330 defines a mechanism to go beyond this simple example and allows the creation of custom scope annotations. 
 
 Note : In the JSR 330 standard classes, `@Singleton` is defined as 
-```
+```java
 @Scope 
 interface @Singleton {}
 ```
@@ -23,7 +23,7 @@ being annotated with `@Scope` is the reason why `@Singleton` is understood as a 
 
 # Custom scope annotations
 
-```
+```java
 //a custom scope annotation
 @javax.inject.Scope
 interface @ActivitySingleton {}
@@ -70,7 +70,7 @@ When the statement `@Inject Foo foo;` is executed in the scope `scope` or its ch
 # Scope annotated classes ...are scoped !
 
 Note that, by design, using a scope annotation to annotate a class as in : 
-```
+```java
 @ActivitySingleton class Foo {...}
 ```
 
@@ -117,7 +117,7 @@ Nevertheless, this is the way we can migrate apps that were using the `ContextSi
 # Scope annotations and scope names
 
 A scope has a name in ToothPick. It is required to open it : 
-```
+```java
 Scope s = Toothpick.open(<any object>);
 ```
 
@@ -125,7 +125,7 @@ The name can be of any type.
 
 If the name of a scope is an scope annotation class, then this scope is automatically bound to this scope annotation.
 
-```
+```java
 //custom scope annotation
 @Scope
 interface @ActivitySingleton {}
@@ -136,7 +136,7 @@ Scope s0 = Toothpick.open(ActivitySingleton.class);
 
 The scope `s0` will automatically be associated to the scope annotation `@ActivitySingleton`. It is strictly equivalent to 
 
-```
+```java
 //bind a scope to a scope annotation, by name
 Scope s0 = Toothpick.open(<any object>);
 s0.bindToAnnotationScope(ActivitySingleton.class);
@@ -152,7 +152,7 @@ Scope s0 = @ActivitySingleton
   Scope s1
 ```
 
-```
+```java
 @ActivitySingleton class Foo {...}
 class Bar {...}
 
