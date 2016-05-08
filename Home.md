@@ -32,7 +32,7 @@ A few rules to keep it mind :
 * [Injections and instance creations take place within scopes.](https://github.com/stephanenicolas/toothpick/wiki/Scopes#scopes-instances-creation-and-injections)
 * [If ToothPick creates an instance, it will always inject its dependencies.](https://github.com/stephanenicolas/toothpick/wiki/Scopes#creating-an-instance-within-a-scope)
 * [TP always bubbles up the tree of scopes, never down.](https://github.com/stephanenicolas/toothpick/wiki/Scope-Resolution#scope-resolution)
-* [A scope contains bindings and scoped instances.]()
+* [A scope contains bindings and scoped instances.](https://github.com/stephanenicolas/toothpick/wiki/Scopes#toothpick-scopes)
 * [Children scopes inherit bindings, they can override them.]()
 * [Children scopes can access their parents scoped instances.]()
 * [Bindings can be either scoped or unscoped.]()
