@@ -84,10 +84,12 @@ And yes, migrating an app that used RoboGuice to ToothPick is not that hard comp
 
 However, Toothpick is not a 'RoboGuice 5', or as much as it is a 'dagger 3'. We wanted to take the most interesting features of both and make a different compromise than Daggers. We wanted more simplicity, less boiler plate and more testing support, and a decent to fast speed.
 
+Toothpick is the result of an odyssey of 3 years around dependency injection, it was initiated by Stephane Nicolas and Daniel Molinero Reguera, the version 1.0.0 was coded in 6 weeks, starting May 27th 2016, tests & docs included, with a port of a 35 K LOC app to test it. Thx to all who supported this effort, and for enduring so many DI talks :)
+
 #### Where does the name `ToothPick` come from ?
 Toothpick & smoothie are puns in different ways: 
-* it is sharper than a dagger, and yes, we also find the name funny :)
+* a toothpick is sharper than a dagger, and yes, we also find the name funny :)
 * Toothpick is definitely less square than dagger 2, see its simpler rules and concepts
-* it is made of wood, trees are made of wood
-* Toothpick exposes 2 dags (scope trees and injection graph), it is a dag square
+* it is made of wood, trees are made of wood, toothpick main feature is its scope tree
+* Toothpick exposes 2 dags (scope tree and injection graph), it is a dag square
 * Smoothie is the best of Guice, RoboGuice and Blender (the annotation processor of RoboGuice).
