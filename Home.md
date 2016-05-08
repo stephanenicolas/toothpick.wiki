@@ -36,6 +36,6 @@ A few rules to keep it mind :
 * [Children scopes inherit bindings, they can override them.](https://github.com/stephanenicolas/toothpick/wiki/Modules-&-Bindings#binding-overrides-in-children-scopes)
 * [Children scopes can access their parents scoped instances.](https://github.com/stephanenicolas/toothpick/wiki/Scope-Resolution#scope-resolution)
 * [Bindings can be either scoped or unscoped.](https://github.com/stephanenicolas/toothpick/wiki/Scoped-&-Unscoped%20Bindings)
-* [Scoped binding dependencies are either unscoped or scoped in the scope or its parents.]()
+* [Scoped binding dependencies are either unscoped or scoped in the scope or its parents.](https://github.com/stephanenicolas/toothpick/wiki/Scoped-&-Unscoped%20Bindings#scoped-bindings)
 * [A scope can be bound to a scope annotation.]()
 * [Using a scope annotation is the same as scoping a binding.]()
