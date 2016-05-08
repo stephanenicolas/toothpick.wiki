@@ -11,6 +11,7 @@ Key Concepts
 Setup, configuration and usages
 * [Annotation processor options](https://github.com/stephanenicolas/toothpick/wiki/Annotation-processor-options)
 * [Configurations](https://github.com/stephanenicolas/toothpick/wiki/Configurations)
+
 ----
 Other docs : 
 
