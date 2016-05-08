@@ -15,13 +15,13 @@ class Foo {
 }
 ```
 
-# Unscoped Bindings 
+## Unscoped Bindings 
 
 `bind(IFoo.class).to(Foo.class)` is a simple association `IFoo --> Foo`. An unscoped binding expresses no constraints on the creation of the `Foo` instances, as opposed to a scope binding. An unscoped binding is said to belong to a given scope.
 
 Basically, when a scope defines `bind(IFoo.class).to(Foo.class)`, it means that in this scope and its children scopes : `@Inject IFoo foo` will return a `Foo`.
 
-## Examples of unscoped bindings: 
+### Examples of unscoped bindings: 
 
 The scope tree used in this example will be : 
 ```
@@ -46,7 +46,7 @@ Then using the classes `A` & `Foo` & the scope tree defined above, we would have
  * `a.foo2` will be an instance of `Foo`, different from `a.foo1`;
  * `a.foo1.scope` & `a.foo2.scope` will be `S2`.
 
-# Scoped Bindings
+## Scoped Bindings
 
 A binding is scoped when we call its method `scope()`. `bind(IFoo.class).to(Foo.class).scope()` 
 express more than the simple association `IFoo --> Foo`. A scoped bindings means : 
@@ -56,7 +56,7 @@ express more than the simple association `IFoo --> Foo`. A scoped bindings means
 
 A scoped binding is said to be scoped in a given scope. We note scoped bindings `IFoo --> (Foo)` with the target of the binding in parenthesis.
 
-## Examples of scoped bindings: 
+### Examples of scoped bindings: 
 
 
 The scope tree used in this example will be : 
@@ -102,7 +102,7 @@ All the bindings defined in children scopes of S1 are not taken into account : `
 
 ToothPick will enforce this constraint and will check that a scoped binding doesn't require any dependency that is scoped in a children scope.
 
-### which bindings can be scoped ?
+## Which bindings can be scoped ?
 
 In a module, not all bindings can be scoped. Only the bindings that imply that ToothPick will need a scope to create instances can be scoped. 
 
