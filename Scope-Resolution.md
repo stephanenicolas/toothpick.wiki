@@ -8,7 +8,8 @@ Scope resolution is one of the most important part of ToothPick. It's intuitive 
 At runtime, when ToothPick will create the injection graph to create an instance of a class and its dependencies, Toothpick will crash if a dependency of this class can't be found in the scope itself or its parent scopes.
 
 
-Here is an example : 
+### Example 
+
 ```
 //Example of scopes during the life of an Android application
 
@@ -41,8 +42,9 @@ Below, we detail the result of the statement
 ```
 where both obj and scope vary.
 
-__scope = application Scope__ 
-All dependencies will be resolved in the @Singleton resolution space.
+### __scope = application Scope__ 
+
+**All dependencies will be resolved in the @Singleton resolution space.**
 
 * `obj = scope.getInstance(Scope.class)` 
  * obj = application scope.
@@ -68,8 +70,9 @@ All dependencies will be resolved in the @Singleton resolution space.
 (or its parents) do not support this annotation.
 
 
-__scope = activity Scope__ 
-All dependencies will be resolved in the activity scope resolution space.
+### __scope = activity Scope__ 
+
+**All dependencies will be resolved in the activity scope resolution space.**
 
 * `obj = scope.getInstance(Scope.class)` 
  * obj = activity scope.
