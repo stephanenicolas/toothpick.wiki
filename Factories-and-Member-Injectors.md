@@ -32,7 +32,7 @@ public final class Foo$$Factory implements Factory<Foo> {
 
 As opposed to compile-time DI libraries, Toothpick bindings are defined at runtime. Thus, Toothpick cannot know at compilation time wether or not a class will actually be instanciated via DI. 
 
-```
+```java
 //binding information is available at runtime
 new Module() {{
  bind(IFoo.class).to(Foo.class); 
@@ -53,7 +53,7 @@ The constructor must be at least `package visible`.
 ### Classes with `@Inject` annotated members (fields or methods)
 
 If a class has a `@Inject` annotated members such as 
-```
+```java
 class Foo {
  @Inject Bar bar;
 }
@@ -66,7 +66,7 @@ Then Toothpick will create a factory:
 ### Constructors with parameters
 
 If a class has a `@Inject` annotated constructor with parameters such as 
-```
+```java
 class Foo {
  @Inject Foo(Bar bar);
 }
@@ -79,7 +79,7 @@ Then Toothpick will create a factory:
 ### Scope annotated class 
 
 If a class is annotated with a [scope annotation](https://github.com/stephanenicolas/toothpick/wiki/Scope-annotations) such as 
-```
+```java
 @Singleton
 class Foo {
 }
@@ -93,7 +93,7 @@ Then Toothpick will create a factory:
 When a class is annotated with a [scope annotation](https://github.com/stephanenicolas/toothpick/wiki/Scope-annotations), the generated factory will be scoped. 
 
 Example:
-```
+```java
 @ActivitySingleton
 class Foo {
  @Inject Bar bar;
@@ -185,7 +185,7 @@ This mechanism also enforces that all dependencies of the scope annotated classe
 Inheritance is taken into account by member injectors. A member injector of a class `Foo` will use member injectors of the super classes of `Foo` if needed.
 
 Example:
-```
+```java
 class Foo {
   @Inject Bar bar;
 }
