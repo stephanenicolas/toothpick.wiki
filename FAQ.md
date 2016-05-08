@@ -10,7 +10,7 @@ No, Toothpick only allows to inject classes and interfaces. This is a design dec
 Probably not. Toothpick has been designed to remain simple. Simple to code, simple to maintain, simple to use. And we largely favor this over any feature. But, hey, it's an OSS project, take it where you want..
 
 #### Why creating ToothPick ?
-Since the inception of the JSR 330 by Crazy Bob, many DI libraries were created. We start the history of Toothpick were we saw it started from our point of view : on Android. 
+Since the inception of the [JSR 330](https://code.google.com/archive/p/atinject/) by Crazy Bob & al, many DI libraries were created. We start the history of Toothpick were we saw it started from our point of view : on Android. 
 
 Mike Burton has created RoboGuice in [August 2009](https://github.com/roboguice/roboguice/commits/master?page=31). At that time, the early days of Android, it was just great to enjoy Dependency Injection on Android. Though, the library had several problems that became more and more important as Android development was getting more and more mature:
 * Guice is slow, at least it didn't match any more the expected performance of Android apps.
@@ -79,6 +79,8 @@ So, we ended up creating Toothpick. And we like it a lot and are happy to publis
     verify(mockComputer);
   }
 ```
+
+And yes, migrating an app that used RoboGuice to ToothPick is not that hard compared to switching to Dagger.
 
 #### Where does the name `ToothPick` come from ?
 Toothpick & smoothie are puns in different ways: 
