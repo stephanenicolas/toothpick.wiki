@@ -102,6 +102,11 @@ All the bindings defined in children scopes of S1 are not taken into account : `
 
 ToothPick will enforce this constraint and will check that a scoped binding doesn't require any dependency that is scoped in a children scope.
 
+### which bindings can be scoped ?
+
+In a module, not all bindings can be scoped. Only the bindings that imply that ToothPick will need a scope to create instances can be scoped. 
+
+
 ## Links
 
 * [[Modules & Bindings]]
