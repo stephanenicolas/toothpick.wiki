@@ -12,7 +12,7 @@ Probably not. Toothpick has been designed to remain simple. Simple to code, simp
 #### Why creating ToothPick ?
 Since the inception of the [JSR 330](https://code.google.com/archive/p/atinject/) by Crazy Bob & al, many DI libraries were created. We start the history of Toothpick were we saw it started from our point of view : on Android. 
 
-Mike Burton has created RoboGuice in [August 2009](https://github.com/roboguice/roboguice/commits/master?page=31). At that time, the early days of Android, it was just great to enjoy Dependency Injection on Android. Though, the library had several problems that became more and more important as Android development was getting more and more mature:
+Mike Burton created RoboGuice in [August 2009](https://github.com/roboguice/roboguice/commits/master?page=31). At that time, the early days of Android, it was just great to enjoy Dependency Injection on Android. Though, the library had several problems that became more and more important as Android development was getting more and more mature:
 * Guice is slow, at least it didn't match any more the expected performance of Android apps.
 * Guice 4 uses guava which contains tens of thousands of methods that contribute to multidex issues and heavy apks
 * Guice uses reflection and reflection is especially slow on Android. Mostly because there is no JIT of reflection code as opposed to PC JVMs.
