@@ -37,7 +37,7 @@ class Foo {
 }
 
 //injecting an object in a scope
-Toothpick.inject(Foo.class, scope);
+scope.getInstance(Foo.class);
 ```
 
 The statement above is also an entry point of a dependency graph in ToothPick. It will create an instance of the class `Foo` and inject all its members as in the previous injection example. The creation of the instance of `Foo` will use the `@Inject` annotated constructor and all required parameters, if any, will also be created within the scope `scope`.
