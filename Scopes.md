@@ -36,7 +36,7 @@ class Foo {
   @Inject void setQurtz(Qurtz qurtz) {...}
 }
 
-//injecting an object in a scope
+//creating an instance in a scope
 scope.getInstance(Foo.class);
 ```
 
