@@ -70,5 +70,7 @@ For 6 400 injections, which is probably too high a number to be realistic, the p
 
 thus, the actual cost of using Toothpick compared to Dagger 2 for 6 400 injections is 24 ms. 
 
+## Conclusion
+
 If your application needs incredibly fast performances, and you think it's worth sacrificing testing and add some extra boiler plate code, then you should use Dagger 2. Otherwise, we think that Toothpick is quite a reasonable option. And it can even be better than Dagger 2 for all the parts of your app that use only a small number of injections (like the view holders of a recycler view, secondary activities outside of startup, etc..).
 
