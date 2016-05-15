@@ -50,7 +50,7 @@ On an average of 50 runs, the cost of setting up the injection system, i.e creat
 
 ![Comparison of DI libs on Android](https://raw.github.com/stephanenicolas/toothpick/master/assets/Android-DI-libs-comparision.png)
 
-As we can see on this chart, RoboGuice is clearly slower than all other libraries. Although, we consider this graph to be interesting to get an idea of performances with a large number of injections (from 100 to 55 000 injections), we think the highest end is not very realistic and prefer the following graph were the number of injections fits into a more realistic range:
+As we can see on this chart, RoboGuice is clearly slower than all other libraries. Although, we consider this graph to be interesting to get an idea of performances with a large number of injections (from 100 to 55 000 injections), we think the highest end is not very realistic and prefer the following graph were the number of injections fit into a more realistic range:
 
  
 ![Comparison of DI libs on Android in a reasonable range](https://raw.github.com/stephanenicolas/toothpick/master/assets/Android-DI-libs-comparison-reasonable-range.png)
