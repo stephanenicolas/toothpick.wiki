@@ -10,6 +10,7 @@ To benchmark, we have used:
 * 100 different classes to inject, 
 * each time an injection is requested, a new instance of these classes is created, they are not singletons (not scoped in TP language).
 * all benchmarks have been performed locally on a stock Nexus 5. It would have been too long to compare them on a cloud of devices like NimbleDroid. 
+* each entry in the table is the average of 50 launches
 * we compared the DI libraries using a variable number of injections. NimbleDroid only compares the DI frameworks using 55 000 injections, which is not realistic. We provide more data and the injection count used is 51 120 / 2^(i in 9..0).
 * we have compared the following librairies: 
  * RoboGuice 4
@@ -46,6 +47,26 @@ thus, the actual cost of using Toothpick compared to Dagger 2 for 6 400 injectio
 
 If your application needs incredibly fast performances, and you think it's worth sacrificing testing and add some extra boiler plate code, then you should use Dagger 2. Otherwise, we think that Toothpick is quite a reasonable option. And it can even be better than Dagger 2 for all the parts of your app that use only a small number of injections (like the view holders of a recycler view, secondary activities outside of startup, etc..).
 
+## Benchmark raw data
 
+All durations below are in milliseconds, they are the average of 50 launches on a Nexus 5 device.
 
+|Injections     | RG 4   |Dagger1|Dagger2|Tootpick|
+|---------------|--------|-------|-------|--------|
+|100		|242.93	 |29.34	 |30.02	 |28.30|
+|200		|274.68	 |30.14	 |30.36	 |28.07|
+|400		|277.75	 |30.89	 |31.66	 |31.30|
+|800		|291.05	 |33.36	 |32.82	 |35.44|
+|1600		|338.95	 |34.32	 |34.86	 |47.56|
+|3200		|413.59	 |38.66	 |38.00	 |53.33|
+|6400		|526.93	 |45.05	 |42.45	 |65.93|
+|12800		|694.30	 |61.23	 |54.48	 |104.49|
+|25600		|1013.59 |98.59	 |76.50	 |205.37|
+|51200		|1691.72 |136.89 |120.98 |335.40|
+
+On an average of 50 runs, the cost of setting up the injection system, i.e creating an injector (RG), a component (Daggers), and a scope (Toothpick) are:
+* RoboGuice 4: 105 ms
+* Dagger 1: 20 ms
+* Dagger 2: 22 ms
+* Toothpick: 1 ms
 
