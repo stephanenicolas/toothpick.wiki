@@ -2,7 +2,7 @@
 
 For sure, that is an important question: **how does Toothpick compare to other DI libraries, and especially the Daggers ?**
 
-In order to clearly compare the performances of Toothpick, we have setup an experiment, derived from the experiment of [NimbleDroid](http://blog.nimbledroid.com/2016/03/07/performance-of-dependency-injection-libraries.html). This experiment emphasis startup times, with a large number of injections.
+In order to clearly compare the performances of Toothpick, we have setup an experiment, derived from the experiment of [NimbleDroid](http://blog.nimbledroid.com/2016/03/07/performance-of-dependency-injection-libraries.html). This experiment emphasizes startup times, with a large number of injections.
 
 ## Benchmark setup
 
@@ -11,7 +11,8 @@ To benchmark, we have used:
 * each time an injection is requested, a new instance of these classes is created, they are not singletons (not scoped in TP language).
 * all benchmarks have been performed locally on a stock Nexus 5. It would have been too long to compare them on a cloud of devices like NimbleDroid. 
 * each entry in the table is the average of 50 launches
-* we compared the DI libraries using a variable number of injections. NimbleDroid only compares the DI frameworks using 55 000 injections, which is not realistic. We provide more data and the injection count used is 51 120 / 2^(i in 9..0).
+* we compared the DI libraries using a variable number of injections. NimbleDroid only compares the DI frameworks using 55 000 injections, which is not realistic. We provide more data and the injection counts used are 51 120 / 2^(i in 9..0): 100, 200, 400, 800, 1 600, 3 200, 6 400, 12 800, 25 600, 51 200. Note that the injection counts grow exponentially.
+
 * we have compared the following librairies: 
  * RoboGuice 4
  * Dagger 1
