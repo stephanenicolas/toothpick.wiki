@@ -6,7 +6,7 @@ We provide a [full benchmark of DI librairies, detailed in great length](https:/
 Yes, just call `rootScope.toString()` and print it.
 
 #### Can I inject generics like in Guice / Dagger
-No, Toothpick only allows to inject classes and interfaces. This is a design decision that allows Toothpick to use `IdentityHashMap` and get better performances.
+No, Toothpick only allows to inject classes and interfaces. 
 
 #### Will Toothpick soon support advanced DI techniques like assisted injections, sets, etc, etc, etc. ?
 Probably not. Toothpick has been designed to remain simple. Simple to code, simple to maintain, simple to use. And we largely favor this over any feature. But, hey, it's an OSS project, take it where you want..
