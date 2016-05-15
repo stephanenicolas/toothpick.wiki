@@ -13,7 +13,7 @@ To benchmark, we have used:
 * each entry in the table is the average of 50 launches
 * we compared the DI libraries using a variable number of injections. NimbleDroid only compares the DI frameworks using 55 000 injections, which is not realistic. We provide more data and the injection counts used are 51 120 / 2^(i in 9..0): 100, 200, 400, 800, 1 600, 3 200, 6 400, 12 800, 25 600, 51 200. Note that the injection counts grow exponentially.
 
-* we have compared the following librairies: 
+* we have compared the following libraries: 
  * RoboGuice 4
  * Dagger 1
  * Dagger 2
@@ -50,12 +50,12 @@ On an average of 50 runs, the cost of setting up the injection system, i.e creat
 
 ![Comparison of DI libs on Android](https://raw.github.com/stephanenicolas/toothpick/master/assets/Android-DI-libs-comparision.png)
 
-As we can see on this chart, RoboGuice is clearly slower than all other librairies. But though we consider this graph to be interesting to get an idea of performances with a large number of injections (from 100 to 55 000 injections), we think the highest end is not very realistic and prefer the following graph were the number of injections fits into a more realistic range:
+As we can see on this chart, RoboGuice is clearly slower than all other libraries. But though we consider this graph to be interesting to get an idea of performances with a large number of injections (from 100 to 55 000 injections), we think the highest end is not very realistic and prefer the following graph were the number of injections fits into a more realistic range:
 
  
 ![Comparison of DI libs on Android in a reasonable range](https://raw.github.com/stephanenicolas/toothpick/master/assets/Android-DI-libs-comparison-reasonable-range.png)
 
-Already, 6 400 injections is huge. According to our experience, an application with 1 000 injections is already a very large app. Most applications should use between 100 and 1 000 injections at startup. For 1 000 injections, RoboGuice is already much slower than other DI librairies. So we can discard it to see clearly how the other libs perform. Indeed, the simple cost of creating the first injector in RoboGuice makes it slow compared to other librairies.
+Already, 6 400 injections is huge. According to our experience, an application with 1 000 injections is already a very large app. Most applications should use between 100 and 1 000 injections at startup. For 1 000 injections, RoboGuice is already much slower than other DI libraries. So we can discard it to see clearly how the other libs perform. Indeed, the simple cost of creating the first injector in RoboGuice makes it slow compared to other libraries.
 
 ![Comparison of DI libs on Android](https://raw.github.com/stephanenicolas/toothpick/master/assets/Android-DI-libs-without-RG-comparison-reasonable-range.png)
 
