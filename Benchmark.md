@@ -19,6 +19,9 @@ To benchmark, we have used:
  * Dagger 2
  * Toothpick
 
+## Benchmark reproducibility 
+
+We provide a fork of the Nimble Droid experiment that we have used for benchmarking the DI libraries: https://github.com/stephanenicolas/DIDemoApps.
 
 ## Benchmark raw data
 
@@ -73,4 +76,3 @@ thus, the actual cost of using Toothpick compared to Dagger 2 for 6 400 injectio
 ## Conclusion
 
 If your application needs incredibly fast performances, and you think it's worth sacrificing testing and add some extra boiler plate code, then you should use Dagger 2. Otherwise, we think that Toothpick is quite a reasonable option. And it can even be better than Dagger 2 for all the parts of your app that use only a small number of injections (like the view holders of a recycler view, secondary activities outside of startup, etc..).
-
