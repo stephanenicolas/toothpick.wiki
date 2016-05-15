@@ -15,6 +15,7 @@ Setup, configuration and usages
 ----
 Other docs : 
 
+* [How fast is ToothPick](https://github.com/stephanenicolas/toothpick/wiki/Benchmark)
 * [FAQ](https://github.com/stephanenicolas/toothpick/wiki/FAQ)
 * [Relation to JSR 330](https://github.com/stephanenicolas/toothpick/wiki/Relation-to-JSR-330)
-* [Toothpick ascii art](https://github.com/stephanenicolas/toothpick/wiki/toothpick-ascii-art)
+* [Toothpick ascii art](https://github.com/stephanenicolas/toothpick/wiki/Toothpick-ascii-art)
