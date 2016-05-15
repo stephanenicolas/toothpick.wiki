@@ -1,5 +1,7 @@
 #### How does ToothPick perform compared to Dagger 2 ?
 
+We provide a [full benchmark of DI librairies, detailed in great length](https://github.com/stephanenicolas/toothpick/wiki/Benchmark).
+
 #### Can I dump the Toopick tree ?
 Yes, just call `rootScope.toString()` and print it.
 
