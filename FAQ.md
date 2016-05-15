@@ -22,8 +22,8 @@ Mike Burton created RoboGuice in [August 2009](https://github.com/roboguice/robo
 Jesse Wilson has created Dagger 1 in [June 2012](https://github.com/square/dagger/commits/master?page=20). Dagger bore radical change to DI : Guice and all other DI framework where doing a lot of things at runtime, Dagger does most of DI at compile time. In Dagger, reflection is fully replaced by annotation processing (an [old idea of crazy bob](https://www.reddit.com/r/java/comments/1y9e6t/ama_were_the_google_team_behind_guava_dagger)).
 
 Dagger 1 is a great progress conceptually for DI. But it also comes with a price tag: 
-* dagger syntax is a bit bloated with annotations, it's definitely harder than Guice to use
-* take care of the injection tree at compile time requires a lot of efforts from developers
+* dagger syntax is a bit bloated with annotations, java syntax is twisted to express what dagger requires to work. It's definitely harder than Guice to use
+* taking care of the injection tree at compile time requires a lot of efforts from developers
 * dagger syntax requires quite some boiler plate, we tend to forget it but it's not intuitive to write something like 
 ```
 @Provides @Singleton Heater provideHeater() {
@@ -31,6 +31,8 @@ Dagger 1 is a great progress conceptually for DI. But it also comes with a price
   }
 ```
 Developers do all the work even the simplest dependency creation.
+
+Nevertheless, DI performances of Dagger 1 were far, far a head than any other DI library.
 
 Dagger 2 pushes Dagger 1 approach even further. It is a joint effort of many developers to make DI even faster, and to generate code that is either to trace. Dagger 2 also makes the notion of scope much sharper than Dagger 1. But Dagger 2 also comes with a price to pay: 
 * DI graph is completely static and there is no support for using it for testing, which is one of the main motivation behind DI.
@@ -54,6 +56,8 @@ So, we ended up creating Toothpick. And we like it a lot and are happy to publis
 * Toothpick offers android support via Smoothie,
 * Toothpick offers advanced testing support via toothpick-testing
 * Toothpick stack traces are clear and simple. Generated code is simple too.
+
+With ToothPick, testing is back in DI, and powerful. 
 
 ```
   //testing with Toothpick, supports both mockito and easymock
