@@ -192,7 +192,7 @@ public final class Foo$$Factory implements Factory<Foo> {
 }
 ```
 
-This mechanism also enforces that all dependencies of the scope annotated classes are created in the right scope.
+This mechanism also enforces that all dependencies of the scope annotated classes are created in the right scope, when we combine this feature and scoped factories.
 
 ## Member Injectors and inheritance
 
@@ -215,9 +215,9 @@ In this case
 
 ### Factories & Member Injectors lookup
 
-Once Toothpick will generate the factories and member injectors, it will need to use them at runtime. As Toothpick doesn't use reflection, it cannot rely on `Class.forName("Foo$$Factory")` to find the factory class. 
+Once Toothpick will generate the factories and member injectors, it will need to use them at runtime. Using default [configurations](https://github.com/stephanenicolas/toothpick/wiki/Configurations), Toothpick will use reflection to load factories and member injectors.
 
-Toothpick uses registries to locate both the factories and member injectors. 
+Nevertheless, Toothpick is able to work without using reflection at all. In this case, it cannot rely on `Class.forName("Foo$$Factory")` to find the factory class. Toothpick will then use registries to locate both the factories and member injectors. 
 
 ## Links
 * [Factories & Member Injectors Registries](https://github.com/stephanenicolas/toothpick/wiki/Factory-and-MemberInjector-registries). 
