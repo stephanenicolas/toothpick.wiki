@@ -1,7 +1,7 @@
 
 ## Scope resolution
 
-Scope resolution is one of the most important part of ToothPick. It's intuitive in some extent. 
+Scope resolution is one of the most important part of ToothPick. It is an advanced feature that helps to design better layered or context aware applications, as on Android.
 
 **The core idea is that scopes are always bubbled up when resolving an injection, and looking up for a binding. Toothpick never goes down the scope tree.**
 
