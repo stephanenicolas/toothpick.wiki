@@ -221,3 +221,4 @@ Nevertheless, Toothpick is able to work without using reflection at all. In this
 
 ## Links
 * [Factories & Member Injectors Registries](https://github.com/stephanenicolas/toothpick/wiki/Factory-and-MemberInjector-registries). 
+* [Configurations](https://github.com/stephanenicolas/toothpick/wiki/Configurations). 
