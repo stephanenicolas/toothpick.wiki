@@ -49,7 +49,7 @@ On our side, we have been maintaining RoboGuice, trying to make it faster, under
 We have also investigated other techniques like byte code weaving, AST manipulations, etc. to make Guice faster. Though annotation processing helped, it has proved to be hard to change Guice, and we could only fork it, none of our PRs were accepted to make Guice faster. We perfectly understand this, Guice has its niche in DI where advanced features are required, and Dagger is there for the full speed use case.
 
 So, we ended up creating Toothpick. And we like it a lot and are happy to publish it as an Open Source project: 
-* Toothpick is fast, not as fast as Dagger 1 & 2 because it's runtime based, but much faster than Guice / RoboGuice.
+* Toothpick is [fast](https://github.com/stephanenicolas/toothpick/wiki/Benchmark), not as fast as Dagger 1 & 2 with large number of injections because it's runtime based, but much faster than Guice / RoboGuice. And even faster than the daggers in some cases.
 * Toothpick doesn't use reflection at all
 * Toothpick aims to be as simple as Guice, it's syntax is a charm, it has few rules.
 * Toothpick exposes scopes clearly, which makes it very powerful at a conceptual level. It is very well suited to work with context aware frameworks like web frameworks or android,
