@@ -87,7 +87,7 @@ The last line `a.foo1.scope = a.foo2.scope  = S1` is the most important.
 Defining a scoped binding `IFoo --> (Foo)` means that `Foo`, the target of the injection, must fulfill all its dependencies in the scope where it is scoped or the parents of this scopes OR the dependencies should be unscoped.
 
 ```
-//space of creation of `Foo` instances in the case of a scoped binding in `S1`.
+//space of creation of Foo instances in the case of a scoped binding in S1.
 +--------------------------------------------------------------------+
 |    Scope s0 : Scope --> S0                                         |
 |         \                                                          |
