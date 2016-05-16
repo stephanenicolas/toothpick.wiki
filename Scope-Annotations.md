@@ -10,16 +10,16 @@ The most famous scope annotation is probably the `@javax.inject.Singleton` annot
 class Foo {...}
 ```
 
-This annotation is simply understood as "I want a single instance of the `Foo`", and this remains true in Toothpick. `Foo` will have a single instance and will be available in the root scope and all its children.
+This annotation is simply understood as "I want a single instance of the `Foo` class", and this remains true in Toothpick. `Foo` will have a single instance and will be available in the root scope and all its children.
 
 But the JSR 330 defines a mechanism to go beyond this simple example and allows the creation of custom scope annotations. 
 
 Note : In the JSR 330 standard classes, `@Singleton` is defined as 
 ```java
-@Scope 
+@javax.inject.Scope 
 interface @Singleton {}
 ```
-being annotated with `@Scope` is the reason why `@Singleton` is understood as a scope annotation in all DI frameworks.
+being annotated with `@Scope` is the reason why `@Singleton` is understood as a scope annotation in all JSR 330 based DI frameworks.
 
 # Custom scope annotations
 
@@ -65,7 +65,7 @@ public class Foo {}
 When the statement `@Inject Foo foo;` is executed in the scope `scope` or its children scopes, it will : 
 * create an instance of `Foo` ;
 * recycle this instance for every `@Inject Foo` statement.
-* check that `Foo` only has either unscoped dependencies or dependencies scopes in the scope `scope` or its parents.
+* check that `Foo` only has either unscoped dependencies or dependencies scoped in the scope `scope` or its parents.
 
 # Scope annotated classes ...are scoped !
 
@@ -110,9 +110,9 @@ Scope S0 = @Singleton //bound to the scope annotation @Singleton
     @S2Singleton //a scope bound to the scope annotation @S2Singleton
 ```
 
-Note that it is possible to bind multiple annotations to a scope and to bind the same scope annotation to multiple scopes. Though, neither of these practices is advisable and they should be avoided.
+Note that it is possible to bind multiple annotations to a scope and to bind the same scope annotation to multiple scopes. Though, neither of these practices are advisable and they should be avoided.
 
-Nevertheless, this is the way we can migrate apps that were using the `ContextSingleton` of [RoboGuice](https://github.com/roboguice/roboguice). But remember, this is a bad practice, as it doesn't take advantage of scope resolution, or blurs it and make it leak-prone.
+Nevertheless, this is the way we can migrate apps that were using the infamous `ContextSingleton` of [RoboGuice](https://github.com/roboguice/roboguice). But remember, this is a bad practice, as it doesn't take advantage of scope resolution, or blurs it and make it leak-prone.
 
 # Scope annotations and scope names
 
