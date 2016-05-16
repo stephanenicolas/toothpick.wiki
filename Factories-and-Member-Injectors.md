@@ -30,7 +30,15 @@ public final class Foo$$Factory implements Factory<Foo> {
 
 ## Optimistic Factory creation
 
-As opposed to compile-time DI libraries, Toothpick bindings are defined at runtime. Thus, Toothpick cannot know at compilation time wether or not a class will actually be instanciated via DI. 
+As opposed to compile-time DI libraries, Toothpick bindings are defined at runtime. Thus, Toothpick cannot know at compilation time wether or not a class will actually be instantiated via DI. 
+
+```java
+class Bar { 
+  @Inject IFoo iFoo;
+}
+```
+
+When Toothpick annotation processors compile class `Bar`, they can't know whether or not a binding will be defined at runtime for `IFoo`. 2 scenarios are possible: either a binding will be defined such as:
 
 ```java
 //binding information is available at runtime
@@ -38,10 +46,11 @@ new Module() {{
  bind(IFoo.class).to(Foo.class); 
 }};
 ```
+OR no binding will be defined at all. This case is perfectly appropriate, it implies that `IFoo --> IFoo` (`IFoo` would be bound to itself). This case is common, as it allows to use DI in a general way, and makes unit testing easier.
 
-Thus, in order to make things easier for developers, Toothpick try to 'predict' which classes will be injected, and creates factories in an optimistic way.
+> Optimistic factory creation is the creation of (normal) factory classes, but in an optimistic way: we hope that we have all information at compile time and that no binding will be defined. Tootpick will optimistically try to create a Factory for the class `IFoo`. 
 
-Of course, when Toothpick creates a factory for a class, the class needs to be instantiable (i.e. non `private`, non `abstract` classes, if it's an inner class, it must be `static`). 
+Of course, when Toothpick creates an optimistic factory for a class, the class needs to be instantiable (i.e. non `private`, non `abstract` classes, if it's an inner class, it must be `static`). 
 
 Those classes must have either: 
 * an annotated constructor --> it will be used to create instances via the factory
@@ -49,6 +58,8 @@ Those classes must have either:
 * a default constructor    --> it will be used to create instances via the factory
 
 The constructor must be at least `package visible`.
+
+You can turn off optimistic factory creation using [Toothpick annotation processor options](https://github.com/stephanenicolas/toothpick/wiki/Annotation-processor-options). We didn't provide a flag to turn off optimistic factory creation per say, and this could make sense as it will lead to a significant increase in the number of generated classes. Please, fill an issue or even better submit a PR if such feature happens to be needed in your case.
 
 ### Classes with `@Inject` annotated members (fields or methods)
 
