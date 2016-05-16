@@ -8,7 +8,7 @@ Key Concepts
 * [Factories & Member Injectors](https://github.com/stephanenicolas/toothpick/wiki/Factories-and-Member-Injectors)
 * [Registries](https://github.com/stephanenicolas/toothpick/wiki/Factory-and-Member-Injector-registries)
 
-Setup, configuration and usages
+Setup & configuration
 * [Annotation processor options](https://github.com/stephanenicolas/toothpick/wiki/Annotation-processor-options)
 * [Configurations](https://github.com/stephanenicolas/toothpick/wiki/Configurations)
 
