@@ -50,7 +50,7 @@ OR no binding will be defined at all. This case is perfectly appropriate, it imp
 
 Toothpick doesn't know what will happen at runtime, but it tries to help developers. When compiling `Bar`, it will try to create a factory to `IFoo`, which means that the developer doesn't have anything to do to make `IFoo` instantiable by DI. No need for an `@Inject` annotated constructor, Toothpick will act as if there was one in the class `IFoo`. This is what we call "Optimistic Factory Creation".
 
-> Optimistic factory creation is the creation of (normal) factory classes, but in an optimistic way: Toothpick hopes that we have all information at compile time and that no binding will be defined at runtime. Toothpick will optimistically try to create a Factory for the class `IFoo`. 
+> Optimistic factory creation is the creation of (normal) factory classes, but in an optimistic way: Toothpick hopes that we have all information at compile time and that no binding will be defined at runtime. Toothpick will optimistically try to create a Factory for classes that are not explicitely marked as instantiable via DI. 
 
 Of course, when Toothpick creates an optimistic factory for a class, the class needs to be instantiable (i.e. non `private`, non `abstract` classes, if it's an inner class, it must be `static`). 
 
