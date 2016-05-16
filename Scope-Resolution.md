@@ -99,4 +99,4 @@ where both obj and scope vary.
  * would crash as `FooActivitySingleton` is annotated with `@ActivitySingleton` and the application scope
 (or its parents) do not support this annotation. Though we are in the activity scope, `FooSingletonError` is annotated with `@Singleton` and will be created in the application scope. 
 
-> ***When, in a scope `s` we scope a binding `IFoo` --> `Foo`, we are setting up the possibility of creating instances of `Foo` in the scope `s` : all dependencies of `Foo`, included their transitive dependencies, must exist into `s` and the scope above it OR be unscoped. `Foo` can never ever use any dependency that would belong to a children scope.***
+> ***When, in a scope `s` we scope a binding `IFoo --> (Foo)`, we are setting up the possibility of creating instances of `Foo` in the scope `s` : all dependencies of `Foo`, included their transitive dependencies, must exist into `s` and the scope above it OR be unscoped. `Foo` can never ever use any dependency that would belong to a children scope.***
