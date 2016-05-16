@@ -100,3 +100,15 @@ where both obj and scope vary.
 (or its parents) do not support this annotation. Though we are in the activity scope, `FooSingletonError` is annotated with `@Singleton` and will be created in the application scope. 
 
 > ***When, in a scope `s` we scope a binding `IFoo --> (Foo)`, we are setting up the possibility of creating instances of `Foo` in the scope `s` : all dependencies of `Foo`, included their transitive dependencies, must exist into `s` and the scope above it OR be unscoped. `Foo` can never ever use any dependency that would belong to a children scope.***
+
+Note that this applies to a scoped binding, not to a normal unscoped binding `IFoo --> Foo`.
+
+## Scope Resolution and memory leaks
+
+The scope resolution mechanism in Toothpick is actually a constraint checking system. It obeys to a simple rule: 
+
+> In Toothpick, the scope tree is always bubbled up, never down.
+
+This simple rule makes sure that a scope **never expects a given child to fulfill the dependencies of one of its bindings or one of its scoped instance.** A scope only knows about its parents and should only depend on them (or on unscoped bindings). 
+
+Let's take a simple example on Android: the scoped bindings of the application scope will only be able to use entities define in itself. They will not be allowed to use dependencies scoped in the activity scope, indeed, the activities scopes, the children of the application scope are not even visible during scope resolution. This ensure that it is not possible to hold a reference on an activity (or an entity in its scope) at the application level. Because as soon as this would become true, it would mean that the activity would not be garbage collected, even after its scope is closed: because the application scope would hold a reference on it.
