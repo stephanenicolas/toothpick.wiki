@@ -59,33 +59,6 @@ So, we ended up creating Toothpick. And we like it a lot and are happy to publis
 * Toothpick offers advanced testing support via toothpick-testing
 * Toothpick stack traces are clear and simple. Generated code is simple too.
 
-With ToothPick, testing is back in DI, and powerful. 
-
-```
-  //testing with Toothpick, supports both mockito and easymock
-  @Mock private Computer mockComputer;
-  @Mock private Computer2 mockComputer2;
-  //do not use test subject from easymock, it by passes toothpick injection
-  private SimpleEntryPoint simpleEntryPointUnderTest = new SimpleEntryPoint();
-
-  @Test
-  public void testMultiply() throws Exception {
-    //GIVEN
-    expect(mockComputer.compute()).andReturn(4);
-    expect(mockComputer2.compute()).andReturn(4);
-    replay(mockComputer, mockComputer2);
-
-    toothPickRule.inject(simpleEntryPointUnderTest);
-
-    //WHEN
-    int result = simpleEntryPointUnderTest.multiply();
-
-    //THEN
-    assertThat(result, is(48));
-    verify(mockComputer);
-  }
-```
-
 And yes, migrating an app that used RoboGuice to ToothPick is not that hard compared to switching to Dagger.
 
 However, Toothpick is not a 'RoboGuice 5', or as much as it is a 'dagger 3'. We wanted to take the most interesting features of both and make a different compromise than Daggers. We wanted more simplicity, less boiler plate and more testing support, and a decent to fast speed.
