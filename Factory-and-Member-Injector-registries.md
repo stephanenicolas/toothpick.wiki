@@ -35,4 +35,4 @@ Each type of registry is organized in a tree. Typically the application ...
 Everything needs to be compiled with Toothpick TODO
 
 ## Links
-* [Configuration](https://github.com/stephanenicolas/toothpick/wiki/Configuration). 
+* [Configurations](https://github.com/stephanenicolas/toothpick/wiki/Configurations). 
