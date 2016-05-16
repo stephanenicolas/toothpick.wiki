@@ -59,7 +59,7 @@ Those classes must have either:
 * no constructors          --> the default constructor will be used to create instances via the factory
 * a default constructor    --> it will be used to create instances via the factory
 
-The constructor must be at least `package visible`. If no optimistic factory creation is possible, Toothpick will not fail or even emit a warning, it understands that a binding will be defined at runtime, and it will then know which factory to use to creation instances of `IFoo` when instantiating `Bar`.
+The constructor must be at least `package visible`. If no optimistic factory creation is possible, Toothpick will not fail or even emit a warning, it understands that a binding will be defined at runtime, and it will then know which factory to use to create instances of `IFoo` when instantiating `Bar`.
 
 You can turn off optimistic factory creation using [Toothpick annotation processor options](https://github.com/stephanenicolas/toothpick/wiki/Annotation-processor-options). We didn't provide a flag to turn off optimistic factory creation per say, and this could make sense as it will lead to a significant increase in the number of generated classes. Please, fill an issue or even better submit a PR if such feature happens to be needed in your case.
 
