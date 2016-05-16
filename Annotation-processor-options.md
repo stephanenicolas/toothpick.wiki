@@ -6,7 +6,7 @@ This option indicates to Toothpick in which package both Factory & Member Inject
 
 It can be useful, when using registries instead of reflection (see [Configurations](https://github.com/stephanenicolas/toothpick/wiki/Configurations) for more details).
 
-Example : `-Atoothpick_registry_package_name="com.foo"
+Example : `-Atoothpick_registry_package_name="com.foo"`
 
 ### toothpick_registry_children_package_names
 
@@ -16,7 +16,7 @@ It can be useful, when using registries instead of reflection (see [Configuratio
 
 Children registries packages are expressed as a comma separated list of package names.
 
-Example : `-Atoothpick_registry_children_package_names="com.bar,com.baz"
+Example : `-Atoothpick_registry_children_package_names="com.bar,com.baz"`
 
 ### toothpick_excludes
 
