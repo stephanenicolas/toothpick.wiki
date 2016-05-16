@@ -19,3 +19,6 @@ To enable this configuration, developers will have to setup their registries loc
 ### Benchmark of reflection vs registries
 
 TODO
+
+## Links
+* [Factories & Member Injectors Registries](https://github.com/stephanenicolas/toothpick/wiki/Factory-and-MemberInjector-registries). 
