@@ -197,7 +197,6 @@ class FooChild extends Foo {
 In this case
 * the member injector of `FooChild` will use the member injector of `Foo`. Any instance of `FooChild` will be injected both by the member injector of `FooChild` AND by the member injector of `Foo`.
 * this mechanism takes into account the overrides of methods: an injected method that overrides an injected method will only be called once by ToothPick, it is the responsibility of the developer to consider invoking the super version of this method or not.
-* WARNING : field masking (giving the same name to a field in both a super class and a sub class) is a bad practice, but with ToothPick, it leads to duplicate injections. The field will be injected twice, once by each member injector along the hierarchy of the super classes of `FooChild`.
 
 ### Factories & Member Injectors lookup
 
