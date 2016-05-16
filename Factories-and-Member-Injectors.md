@@ -144,7 +144,7 @@ public final class Foo$$MemberInjector implements  MemberInjector<Foo> {
   @Override
   public void inject(Foo foo, Scope s) {
     Bar bar = Toothpick.getInstance(Bar.class);
-    return new Foo(bar);
+    return foo.m(bar);
   }
 }
 ```
