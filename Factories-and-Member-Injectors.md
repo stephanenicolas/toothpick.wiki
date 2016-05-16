@@ -132,6 +132,8 @@ As a consequence, it is impossible to use a scope annotated class outside of its
 
 Also, the instance created by a scoped factory will not only be created inside the scope, it will also be reused inside the scope and its children scopes.
 
+Scoped factories are a key component of [Scope Resolution](https://github.com/stephanenicolas/toothpick/wiki/Scope-Resolution). Please refer to this page to understand how scoped factories and scope resolution indeed create a scope verification system that contributes to decrease memory leaks in applications.
+
 # Member Injectors
 In Toothpick, a `MemberInjector<Foo>` is a class that injects the fields of the instances of `Foo`. It can either assign injected fields or invoke injected methods.
 
