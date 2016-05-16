@@ -2,7 +2,7 @@ In toothpick there are 2 kinds of bindings :
 * unscoped bindings 
 * scoped bindings
 
-In the 2 following sections, we will use a common example class and see how scoped and unscoped bindings differ when injecting it : 
+In the 2 following sections, we will use a common example class and see how scoped and unscoped bindings differ when injecting them : 
 
 ```java
 class A {
@@ -17,7 +17,7 @@ class Foo {
 
 ## Unscoped Bindings 
 
-`bind(IFoo.class).to(Foo.class)` is a simple association `IFoo --> Foo`. An unscoped binding expresses no constraints on the creation of the `Foo` instances, as opposed to a scope binding. An unscoped binding is said to belong to a given scope.
+`bind(IFoo.class).to(Foo.class)` is a simple association `IFoo --> Foo`. An unscoped binding expresses no constraints on the creation of the `Foo` instances, as opposed to a scope binding. An unscoped binding is said to belong to a given scope (in which it will be installed via a Module).
 
 Basically, when a scope defines `bind(IFoo.class).to(Foo.class)`, it means that in this scope and its children scopes : `@Inject IFoo foo` will return a `Foo`.
 
