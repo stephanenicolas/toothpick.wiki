@@ -32,7 +32,7 @@ Each type of registry is organized in a tree. Typically the application ...
 
 ### Limitation of the approach 
 
-Everything needs to be compiled with Toothpick
+Everything needs to be compiled with Toothpick TODO
 
-### Benchmark of registries VS reflection
-
+## Links
+* [Configuration](https://github.com/stephanenicolas/toothpick/wiki/Configuration). 
