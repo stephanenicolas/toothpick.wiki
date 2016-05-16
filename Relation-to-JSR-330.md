@@ -12,4 +12,4 @@ The key features of this implementation are:
 Regarding JSR 330, Toothpick brings some new aspects by: 
 * defining a DAG of scopes, understood as a constraint checking system to prevent memory leaks.
 * toothpick injector is stateless, scope agnostic. Generated code is scope aware.
-* toothpick internally delegates everything to providers. We consider that providers are the key indirection layer of dependency injection. Besides injection itself, providing the injected value is the hard question in DI and providers are the answers in TP, providers that maybe scoped.
+* toothpick internally delegates everything to providers. We consider that providers are the key indirection layer of dependency injection. Besides injection itself (i.e. field assignment, method and constructor calls), providing the right injected value is the hard question in DI and providers are the answers in TP, providers that maybe scoped.
