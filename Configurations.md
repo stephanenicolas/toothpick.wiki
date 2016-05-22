@@ -19,7 +19,8 @@ To enable this configuration, developers will have to setup their registries loc
 ### Benchmark of reflection vs registries
 
 On a Nexus 5, running Android 6.0.1, we have benchmarked the following performances when accessing and creating an instance of a Factory. 
-|# of factories|Registries|Reflection|
+
+|#of factories|Registries|Reflection|
 |-----|---------|---------|
 |  100|0.6 ms   |4 ms     | 
 |1000 |4.6 ms   | 29.7 ms | 
