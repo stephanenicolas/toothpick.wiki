@@ -12,6 +12,7 @@ To benchmark, we have used:
 * all benchmarks have been performed locally on a stock Nexus 5, running Android 6.0.1. It would have been too long to compare them on a cloud of devices like NimbleDroid. 
 * each entry in the table is the average of 50 launches
 * we compared the DI libraries using a variable number of injections. NimbleDroid only compares the DI frameworks using 55 000 injections, which is not realistic. We provide more data and the injection counts used are 51 120 / 2^(i in 9..0): 100, 200, 400, 800, 1 600, 3 200, 6 400, 12 800, 25 600, 51 200. Note that the injection counts grow exponentially.
+* Toothpick was configured to use registries, no reflection at all.
 
 * we have compared the following libraries: 
  * RoboGuice 4
@@ -65,6 +66,8 @@ For 1 000 injections, which seems to us a very reasonable number of injections, 
 * Dagger 1: 33 ms
 * Dagger 2: 31 ms
 * Toothpick: 35 ms
+
+thus, the actual cost of using Toothpick compared to Dagger 2 for 4 ms. 
 
 For 6 400 injections, which is probably too high a number to be realistic, the performances are: 
 * Dagger 1: 45 ms
