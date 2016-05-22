@@ -9,7 +9,7 @@ In order to clearly compare the performances of Toothpick, we have setup an expe
 To benchmark, we have used: 
 * 100 different classes to inject, 
 * each time an injection is requested, a new instance of these classes is created, they are not singletons (not scoped in TP language. Note that with singletons TP performs even far better..).
-* all benchmarks have been performed locally on a stock Nexus 5. It would have been too long to compare them on a cloud of devices like NimbleDroid. 
+* all benchmarks have been performed locally on a stock Nexus 5, running Android 6.0.1. It would have been too long to compare them on a cloud of devices like NimbleDroid. 
 * each entry in the table is the average of 50 launches
 * we compared the DI libraries using a variable number of injections. NimbleDroid only compares the DI frameworks using 55 000 injections, which is not realistic. We provide more data and the injection counts used are 51 120 / 2^(i in 9..0): 100, 200, 400, 800, 1 600, 3 200, 6 400, 12 800, 25 600, 51 200. Note that the injection counts grow exponentially.
 
