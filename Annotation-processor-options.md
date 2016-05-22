@@ -25,3 +25,4 @@ This option can be used to exclude classes for which a MemberInjector or a Facto
 Excludes are defined using java regular expressions, comma separated.
 
 Example : `-Atoothpick_excludes="java.*,android.*"`
+(default value)
