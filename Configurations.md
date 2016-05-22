@@ -29,4 +29,4 @@ On a Nexus 5, running Android 6.0.1, we have benchmarked the following performan
 Thus, Toothpick offers a mechanism to also bypass reflection when creating factories. Reflection is offered as an easy way to configure Toothpick, but applications looking for more speed should use registries.
 
 ## Links
-* [Factories & Member Injectors Registries](https://github.com/stephanenicolas/toothpick/wiki/Factory-and-MemberInjector-registries). 
+* [Factories & Member Injectors Registries](https://github.com/stephanenicolas/toothpick/wiki/Factory-and-Member-Injector-registries). 
