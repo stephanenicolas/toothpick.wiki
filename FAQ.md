@@ -36,7 +36,7 @@ Developers do all the work even the simplest dependency creation.
 
 Nevertheless, DI performances of Dagger 1 were far, far ahead of any other DI library.
 
-Dagger 2 pushes Dagger 1 approach even further. It is a joint effort of many developers to make DI even faster, and to generate code that is either to trace. Dagger 2 also makes the notion of scope much sharper than Dagger 1. But Dagger 2 also comes with a price to pay: 
+Dagger 2 pushes Dagger 1 approach even further. It is a joint effort of many developers to make DI even faster, and to generate code that is easier to trace. Dagger 2 also makes the notion of scope much sharper than Dagger 1. But Dagger 2 also comes with a price to pay: 
 * DI graph is completely static and there is no support for using it for testing, which is one of the main motivation behind DI.
 * Dagger 2 requires as much boiler plate
 * Dagger 2 introduces the notion of component which is new from a JSR 330 perspective
