@@ -74,7 +74,7 @@ Note that, by design, using a scope annotation to annotate a class as in :
 @ActivitySingleton class Foo {...}
 ```
 
-makes it mandatory for `Foo` to be created in a scope that is bound to the annotation `@ActivitySingleton`. It is not possible to create a `Foo` instance via ToothPick outside of such a scope, nor is it possible to bind the `Foo` class in a binding, in any module of any scope. 
+makes it mandatory for `Foo` to be created in a scope that is bound to the annotation `@ActivitySingleton`. It is not possible to create a `Foo` instance via Toothpick outside of such a scope, nor is it possible to bind the `Foo` class in a binding, in any module of any scope. 
 
 # Scope annotations and scoped bindings
 
@@ -116,7 +116,7 @@ Nevertheless, this is the way we can migrate apps that were using the infamous `
 
 # Scope annotations and scope names
 
-A scope has a name in ToothPick. It is required to open it : 
+A scope has a name in Toothpick. It is required to open it : 
 ```java
 Scope s = Toothpick.open(<any object>);
 ```
