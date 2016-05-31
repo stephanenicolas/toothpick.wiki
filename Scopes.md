@@ -50,7 +50,7 @@ A scope contains bindings & scoped instances :
 * **a binding** : is way to express that a class (or interface) `IFoo` is associated to an implementation `Foo`, which we denote `IFoo --> Foo`. It means that writing `@Inject IFoo a;` will return a `Foo`. Bindings are valid for the scope where there are defined, and are inherited by children scopes. Children scopes can also override any binding inherited from of a parent. 
 * **scoped instances** : a scoped instance is an instance that is reused for all injections of a given class. Scoped instances are "singletons" in their scope, and are visible to children scopes. 
 
-Not all bindings create scoped instances. Binding `IFoo.class` to `Foo.class` will not create scoped instances. Instead, every time we inject `@Inject IFoo iFoo`, a new instance of `Foo.class` will be created, they will be no recycled instance. 
+Not all bindings create scoped instances. Binding `IFoo.class` to `Foo.class` will not create scoped instances. Instead, every time we inject `@Inject IFoo iFoo`, a new instance of `Foo.class` will be created, there will be no recycled instance. 
 
 In the same way, if we bind `IFoo.class` to a `Provider<IFoo>` instance, it means that a new instance of `IFoo` be created every time we inject `@Inject IFoo iFoo` from this scope and children scopes. Note that in the case of the provider, the provider itself is scoped = recycled, not the instances it produces. 
 
