@@ -4,7 +4,7 @@ Modules define bindings.
 Setting up the bindings in a scope is performed via installation of modules in a scope. A module defines a set of  bindings. 
 
 ```java
-Scope s = ToothPick.openScope(obj);
+Scope s = Toothpick.openScope(obj);
 s.installModules(new Module() {{ 
   bind(IFoo.class).to(new Foo()); 
   bind(IBar.class).to(Bar.class); 
@@ -68,7 +68,7 @@ The various binding modes are :
 
 ## Named/Qualified bindings
 
-It is possible to name injections & bindings in ToothPick to distinguish 2 bindings that bind the same class.
+It is possible to name injections & bindings in Toothpick to distinguish 2 bindings that bind the same class.
 The name used to qualify an injection or a binding can be either: 
 * a string
 * an annotation class
@@ -102,13 +102,13 @@ TootPick.getInstance(IFoo.class, "my.MyAnnotation") // named binding, with name 
 
 ## Bindings, instance creations and injections
 
-In the example above, in the cases 1, 3 and 5, ToothPick is responsible for creating the instances during injection. Whereas in cases 2 and 4, the developer herself is creating the instances of Foo, either directly or via a provider that she defines.
+In the example above, in the cases 1, 3 and 5, Toothpick is responsible for creating the instances during injection. Whereas in cases 2 and 4, the developer herself is creating the instances of Foo, either directly or via a provider that she defines.
 
 A good rule to remember is : 
-> ***As soon as ToothPick creates an object, its dependencies will be injected.***
+> ***As soon as Toothpick creates an object, its dependencies will be injected.***
 
 which also implies that :
-> ***As soon as a developer creates an object with ToothPick, she has to take care of injecting this object dependencies.***
+> ***As soon as a developer creates an object with Toothpick, she has to take care of injecting this object dependencies.***
 
 This means that if we define the class : 
 ```java
@@ -117,9 +117,9 @@ class Foo {
 }
 ```
 
-In the cases 1, 3 and 5, all instances of `Foo` that are created during injection by ToothPick will themselves be injected. All injected methods and fields will be called/assigned and their annotated constructor or the default constructor will be used to create the instances of `Foo`.
+In the cases 1, 3 and 5, all instances of `Foo` that are created during injection by Toothpick will themselves be injected. All injected methods and fields will be called/assigned and their annotated constructor or the default constructor will be used to create the instances of `Foo`.
 
-In the case 2 and 4, the developer will have to assign the field `s` to a scope, the developer can do it manually or by asking ToothPick to do it : `ToothPick.inject(foo, s)`. 
+In the case 2 and 4, the developer will have to assign the field `s` to a scope, the developer can do it manually or by asking Toothpick to do it : `Toothpick.inject(foo, s)`. 
 
 ## Binding overrides in children scopes
 
@@ -147,9 +147,9 @@ class A {
 Then 
 
 ```java
-ToothPick.inject(a, s0); // => a.foo is an instance of Foo1
-ToothPick.inject(a, s1); // => a.foo is an instance of Foo2
-ToothPick.inject(a, s2); // => a.foo is an instance of Foo2
+Toothpick.inject(a, s0); // => a.foo is an instance of Foo1
+Toothpick.inject(a, s1); // => a.foo is an instance of Foo2
+Toothpick.inject(a, s2); // => a.foo is an instance of Foo2
 ```
 
 **Example** As an example, in all scopes `s` of Toothpick, there is always a binding of the `toothpick.Scope` class to `s` (as a singleton of scope `s`). This binding is overridden by all scopes.
