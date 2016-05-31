@@ -1,11 +1,11 @@
 
 ## Scope resolution
 
-Scope resolution is one of the most important part of ToothPick. It is an advanced feature that helps to design better layered or context aware applications, as on Android.
+Scope resolution is one of the most important part of Toothpick. It is an advanced feature that helps to design better layered or context aware applications, as on Android.
 
 **The core idea is that scopes are always bubbled up when resolving an injection, and looking up for a binding. Toothpick never goes down the scope tree.**
 
-At runtime, when ToothPick will create the injection graph to create an instance of a class and its dependencies, Toothpick will crash if a dependency of this class can't be found in the scope itself or its parent scopes.
+At runtime, when Toothpick will create the injection graph to create an instance of a class and its dependencies, Toothpick will crash if a dependency of this class can't be found in the scope itself or its parent scopes.
 
 
 ### Example 
