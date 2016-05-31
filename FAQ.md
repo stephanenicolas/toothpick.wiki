@@ -1,4 +1,4 @@
-#### How does ToothPick perform compared to Dagger 2 ?
+#### How does Toothpick perform compared to Dagger 2 ?
 
 We provide a [full benchmark of DI librairies, detailed in great length](https://github.com/stephanenicolas/toothpick/wiki/Benchmark).
 
@@ -11,7 +11,7 @@ No, Toothpick only allows to inject classes and interfaces.
 #### Will Toothpick soon support advanced DI techniques like assisted injections, sets, etc, etc, etc. ?
 Probably not. Toothpick has been designed to remain simple. Simple to code, simple to maintain, simple to use. And we largely favor this over any feature. But, hey, it's an OSS project, take it where you want..
 
-#### Why creating ToothPick ?
+#### Why creating Toothpick ?
 Since the inception of the [JSR 330](https://code.google.com/archive/p/atinject/) by Crazy Bob & al, many DI libraries were created. We start the history of Toothpick were we saw it started from our point of view : on Android. 
 
 Mike Burton created RoboGuice in [August 2009](https://github.com/roboguice/roboguice/commits/master?page=31). At that time, the early days of Android, it was just great to enjoy Dependency Injection on Android. Though, the library had several problems that became more and more important as Android development was getting more and more mature:
