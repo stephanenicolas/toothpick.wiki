@@ -128,7 +128,7 @@ public final class Foo$$Factory implements Factory<Foo> {
 ```
 The factory will create all the dependencies of the instance of `Foo` inside the scope that is bound to the annotation scope. This ensures that such classes can only be produced within the adequate scope.
 
-As a consequence, it is impossible to use a scope annotated class outside of its scope via ToothPick, no binding can override this scope declaration. The only workaround, which is not a good practice, is to create an instance of this class manually, when possible.
+As a consequence, it is impossible to use a scope annotated class outside of its scope via Toothpick, no binding can override this scope declaration. The only workaround, which is not a good practice, is to create an instance of this class manually, when possible.
 
 Also, the instance created by a scoped factory will not only be created inside the scope, it will also be reused inside the scope and its children scopes.
 
@@ -211,7 +211,7 @@ class FooChild extends Foo {
 ```
 In this case
 * the member injector of `FooChild` will use the member injector of `Foo`. Any instance of `FooChild` will be injected both by the member injector of `FooChild` AND by the member injector of `Foo`.
-* this mechanism takes into account the overrides of methods: an injected method that overrides an injected method will only be called once by ToothPick, it is the responsibility of the developer to consider invoking the super version of this method or not.
+* this mechanism takes into account the overrides of methods: an injected method that overrides an injected method will only be called once by Toothpick, it is the responsibility of the developer to consider invoking the super version of this method or not.
 
 ### Factories & Member Injectors lookup
 
