@@ -1,8 +1,8 @@
-A scope is one of the most important concept in ToothPick. It is actually important in Dependency Injection (DI) at large but Toothpick clearly exposes it to developers.
+A scope is one of the most important concept in Toothpick. It is actually important in Dependency Injection (DI) at large but Toothpick clearly exposes it to developers.
 
 ## Scopes, instances creation and injections
 
-In ToothPick, injections and instances creation always take place within a given scope. 
+In Toothpick, injections and instances creation always take place within a given scope. 
 
 ### Injecting within a scope
 
@@ -18,7 +18,7 @@ class Foo {
 Toothpick.inject(new Foo(), scope);
 ```
 
-The statement above is an entry point of a dependency graph in ToothPick. It will inject `new Foo()`, which means that : 
+The statement above is an entry point of a dependency graph in Toothpick. It will inject `new Foo()`, which means that : 
 * all `@Inject` annotated fields of the instance of `Foo` will be assigned;
 * all `@Inject` annotated methods of the instance of `Foo` will be called; 
 
@@ -40,9 +40,9 @@ class Foo {
 scope.getInstance(Foo.class);
 ```
 
-The statement above is also an entry point of a dependency graph in ToothPick. It will create an instance of the class `Foo` and inject all its members as in the previous injection example. The creation of the instance of `Foo` will use the `@Inject` annotated constructor and all required parameters, if any, will also be created within the scope `scope`.
+The statement above is also an entry point of a dependency graph in Toothpick. It will create an instance of the class `Foo` and inject all its members as in the previous injection example. The creation of the instance of `Foo` will use the `@Inject` annotated constructor and all required parameters, if any, will also be created within the scope `scope`.
 
-> ***If ToothPick creates an instance, it will always inject its dependencies.***
+> ***If Toothpick creates an instance, it will always inject its dependencies.***
 
 ## Toothpick scopes
 
@@ -56,7 +56,7 @@ In the same way, if we bind `IFoo.class` to a `Provider<IFoo>` instance, it mean
 
 Finally, some bindings are implicitly scoped. For instance, binding `Foo.class` to an instance of `Foo` implicitly tells Toothpick to recycle this instance every time we inject `@Inject Foo foo`, in this scope and its children scopes.
 
-## The scope Tree and the `ToothPick` class
+## The scope Tree and the `Toothpick` class
 
 In Toothpick, scopes create a tree (actually a disjoint forest, a.k.a a directed acyclic graph - DAG-). Each scope can have children scopes. 
 
@@ -71,26 +71,26 @@ Activity Scope     \   Service 2 Scope
    /
 Fragment Scope
 ```
-With the scope tree, ToothPick is a DI framework that exposes 2 DAGs (which makes it a square dag :P) : 
+With the scope tree, Toothpick is a DI framework that exposes 2 DAGs (which makes it a square dag :P) : 
 * the DAG of injections (class `A` uses an injected dependency `B`)
 * the DAG of scopes (`Fragment Scope` is a child of `Activity Scope`)
 
-Being a DAG has a direct impact on the ToothPick scope tree : 
+Being a DAG has a direct impact on the Toothpick scope tree : 
 
-> ***ToothPick will always bubble up the scope tree.***
+> ***Toothpick will always bubble up the scope tree.***
 It will *never go down* the scope tree. 
 
-Operations on the scope tree (adding / removing children, etc.) should be performed via the `ToothPick` class that wraps these operations. 
+Operations on the scope tree (adding / removing children, etc.) should be performed via the `Toothpick` class that wraps these operations. 
 
 Scopes have a name, which can be any object. Here is the code to create the scope tree above.
 
 ```java
-ToothPick.openScopes(application, activity, fragment);
-ToothPick.openScopes(application, service1);
+Toothpick.openScopes(application, activity, fragment);
+Toothpick.openScopes(application, service1);
 ToothPick.openScopes(application, service2);
 ``` 
 
-It's intuitive to use the objects having a life cycle as names. When the object starts its life cycle, create a scope `ToothPick.openScope(object)` and when the object dies, close its associated scope `ToothPick.closeScope(object)`. These object are generally not created by a DI framework, but can be injected and be an entry point of a dependency injection graph. 
+It's intuitive to use the objects having a life cycle as names. When the object starts its life cycle, create a scope `Toothpick.openScope(object)` and when the object dies, close its associated scope `Toothpick.closeScope(object)`. These object are generally not created by a DI framework, but can be injected and be an entry point of a dependency injection graph. 
 
 Opening multiple scopes is possible, the opened scopes will then be the children from each other, in left-to-right order. This method will return the last open scope.
 
