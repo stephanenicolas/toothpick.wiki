@@ -65,7 +65,7 @@ However, Toothpick is not a 'RoboGuice 5', or as much as it is a 'dagger 3'. We 
 
 Toothpick is the result of an odyssey of 3 years around dependency injection, it was initiated by Stephane Nicolas and Daniel Molinero Reguera, the version 1.0.0 was coded in 6 weeks, starting March 27th 2016, tests & docs included, with a port of a 35 K LOC app to test it. Thx to all who supported this effort, and for enduring so many DI talks :)
 
-#### Where does the name `ToothPick` come from ?
+#### Where does the name `Toothpick` come from ?
 Toothpick & smoothie are puns in different ways: 
 * a toothpick is sharper than a dagger, and yes, we also find the name funny :)
 * Toothpick is definitely less square than dagger 2, see its simpler rules and concepts
