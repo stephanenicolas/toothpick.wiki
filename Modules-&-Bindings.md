@@ -147,7 +147,7 @@ class A {
 Then 
 
 ```java
-Toothpick.inject(a, s0); // => a.foo is an instance of Foo1
+Toothpick.inject(a, s0); // => a.foo is an instance of Foo
 Toothpick.inject(a, s1); // => a.foo is an instance of Foo2
 Toothpick.inject(a, s2); // => a.foo is an instance of Foo2
 ```
