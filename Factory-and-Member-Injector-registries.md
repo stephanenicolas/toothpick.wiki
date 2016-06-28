@@ -42,15 +42,15 @@ dependencies {
 Toothpick only needs the annotation processor option `toothpick_registry_package_name` to point to the package where the registries for this application will be used. 
 
 Then, at runtime, we need to indicate to Toothpick where to find the registries for the application : 
-```
+```java
 Toothpick.setConfiguration(Configuration.reflectionFree());
 FactoryRegistryLocator.setRootRegistry(new <package>.FactoryRegistry());
-MemberInjectorRegistryLocator.setRootRegistry(new <package>.FactoryRegistry());
+MemberInjectorRegistryLocator.setRootRegistry(new <package>.MemberInjectorRegistry());
 ```
 where the package is the same package that was provided to the annotation processor. 
 
 
-### Example : Application with 3 librairies
+### Example : Application with 3 libraries
 
 Now, let's take the example of an application that uses 3 libraries. All of them use Toothpick. The application uses directly lib 1 and lib 2. And lib 2, in turn, uses lib3. As we will see, Toothpick registries are also organized as a tree.
 
@@ -121,10 +121,10 @@ dependencies {
 ```
 
 Then, at runtime, we need to indicate to Toothpick where to find the registries for the application : 
-```
+```java
 Toothpick.setConfiguration(Configuration.reflectionFree());
 FactoryRegistryLocator.setRootRegistry(new <package app>.FactoryRegistry());
-MemberInjectorRegistryLocator.setRootRegistry(new <package app>.FactoryRegistry());
+MemberInjectorRegistryLocator.setRootRegistry(new <package app>.MemberInjectorRegistry());
 ```
 where the package is the same package that was provided to the annotation processor for the application.
 
