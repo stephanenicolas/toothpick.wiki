@@ -74,7 +74,6 @@ class Foo {
 
 Then Toothpick will create a factory: 
 * for the class `Foo` (optimistic)
-* for the class `Bar` (optimistic)
 
 ### Constructors with parameters
 
@@ -87,7 +86,6 @@ class Foo {
 
 Then Toothpick will create a factory: 
 * for the class `Foo` (non optimistic factory, this is the normal case)
-* for the class `Bar` (optimistic)
 
 ### Scope annotated class 
 
