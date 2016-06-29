@@ -5,6 +5,9 @@ We provide a [full benchmark of DI librairies, detailed in great length](https:/
 #### Can I dump the Toopick tree ?
 Yes, just call `rootScope.toString()` and print it.
 
+#### What version of Java is supported ?
+JDK 7+
+
 #### Can I inject generics like in Guice / Dagger
 No, Toothpick only allows to inject classes and interfaces. 
 
