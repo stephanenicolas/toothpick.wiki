@@ -6,7 +6,7 @@ Setting up the bindings in a scope is performed via installation of modules in a
 ```java
 Scope s = Toothpick.openScope(obj);
 s.installModules(new Module() {{ 
-  bind(IFoo.class).to(new Foo()); 
+  bind(IFoo.class).toInstance(new Foo()); 
   bind(IBar.class).to(Bar.class); 
 }});
 ```
@@ -51,9 +51,9 @@ The class `toothpick.config.Module` defines a small DSL to conveniently express 
 class SimpleModule extends Module {
   SimpleModule() {
     bind(IFoo.class).to(Foo.class); // case 1
-    bind(IFoo.class).to(new Foo()); // case 2
+    bind(IFoo.class).toInstance(new Foo()); // case 2
     bind(IFoo.class).toProvider(FooProvider.class); // case 3
-    bind(IFoo.class).toProvider(new FooProvider()); // case 4
+    bind(IFoo.class).toProviderInstance(new FooProvider()); // case 4
     bind(Foo.class); // case 5
   }
 }
@@ -82,10 +82,10 @@ Qualified injections can be used when injecting :
 
 Example : 
 ```java
-bind(IFoo.class).to(new Foo()) // un named binding
-bind(IFoo.class).withName("name").to(new Foo()) // named binding, with name "name"
-bind(IFoo.class).withName(my.MyAnnotation.class).to(new Foo()) // named binding, with name "@my.MyAnnotation"
-bind(IFoo.class).withName("my.MyAnnotation").to(new Foo()) // named binding, with name "my.MyAnnotation"
+bind(IFoo.class).toInstance(new Foo()) // un named binding
+bind(IFoo.class).withName("name").toInstance(new Foo()) // named binding, with name "name"
+bind(IFoo.class).withName(my.MyAnnotation.class).toInstance(new Foo()) // named binding, with name "@my.MyAnnotation"
+bind(IFoo.class).withName("my.MyAnnotation").toInstance(new Foo()) // named binding, with name "my.MyAnnotation"
 //the 2 last bindings are equivalent and require the annotation :
 package my;
 @Qualifier
