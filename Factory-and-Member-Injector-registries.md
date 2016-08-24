@@ -1,6 +1,6 @@
 ###Notice: 
 
-This document only applies if an application uses a `reflectionFree` [configuration](https://github.com/stephanenicolas/toothpick/wiki/Configurations). By default Toothpick uses reflection to retrieve factories and member injectors. But a more advanced configuration allows to gain more speed. See [configurations](https://github.com/stephanenicolas/toothpick/wiki/Configurations) for a detailed benchmark.
+This document only applies if an application uses `disableReflection` [configuration](https://github.com/stephanenicolas/toothpick/wiki/Configurations). By default Toothpick uses reflection to retrieve factories and member injectors. But a more advanced configuration allows to gain more speed. See [configurations](https://github.com/stephanenicolas/toothpick/wiki/Configurations) for a detailed benchmark.
 
 ---
 
