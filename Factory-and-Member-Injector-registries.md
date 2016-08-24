@@ -122,7 +122,7 @@ dependencies {
 
 Then, at runtime, we need to indicate to Toothpick where to find the registries for the application : 
 ```java
-Toothpick.setConfiguration(Configuration.reflectionFree());
+Toothpick.setConfiguration(Configuration.forProduction().disableReflection());
 FactoryRegistryLocator.setRootRegistry(new <package app>.FactoryRegistry());
 MemberInjectorRegistryLocator.setRootRegistry(new <package app>.MemberInjectorRegistry());
 ```
