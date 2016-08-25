@@ -43,7 +43,7 @@ Toothpick only needs the annotation processor option `toothpick_registry_package
 
 Then, at runtime, we need to indicate to Toothpick where to find the registries for the application : 
 ```java
-Toothpick.setConfiguration(Configuration.forProduction().disableReflection());
+Toothpick.setConfiguration(Configuration.forProduction().disableReflection()); // Production
 FactoryRegistryLocator.setRootRegistry(new <package>.FactoryRegistry());
 MemberInjectorRegistryLocator.setRootRegistry(new <package>.MemberInjectorRegistry());
 ```
@@ -122,7 +122,7 @@ dependencies {
 
 Then, at runtime, we need to indicate to Toothpick where to find the registries for the application : 
 ```java
-Toothpick.setConfiguration(Configuration.forProduction().disableReflection());
+Toothpick.setConfiguration(Configuration.forProduction().disableReflection()); // Production
 FactoryRegistryLocator.setRootRegistry(new <package app>.FactoryRegistry());
 MemberInjectorRegistryLocator.setRootRegistry(new <package app>.MemberInjectorRegistry());
 ```
