@@ -32,7 +32,7 @@ This settings allow to get started faster. Though, for those who are interested 
 
 ```java
 Toothpick.setConfiguration(Configuration.forProduction().disableReflection())
-or
+// or
 Toothpick.setConfiguration(Configuration.forDevelopment().disableReflection())
 ```
 
