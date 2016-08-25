@@ -4,6 +4,22 @@ The class `toothpick.Configuration` allows to change Toothpick internal behavior
 
 This wiki page will not detail in much length all possible configurations, we simply invite developers to browse the javadoc of this class to get more details. The documentation is available on maven central and your IDE should let you browse it during edition of java source files. 
 
+### Runtime Checks
+
+Toothpick includes two main configurations: development and production.
+
+Development contains runtime checks to detect cycles and invalid binding. These checks make Toothpick injections slower, however they are really useful to find issues in advance. Thus, this configuration is recommended during development (Android - Debug builds).
+
+```java
+Toothpick.setConfiguration(Configuration.forDevelopment())
+```
+
+Production does not have runtime checks. This is the default configuration.
+
+```java
+Toothpick.setConfiguration(Configuration.forProduction())
+```
+
 ### One word on reflection
 
 Toothpick is completely reflection free. But not by default. 
