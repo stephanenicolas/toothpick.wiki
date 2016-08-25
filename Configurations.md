@@ -2,7 +2,7 @@
 
 The class `toothpick.Configuration` allows to change Toothpick internal behaviors.
 
-Although this wiki page will detail all possible configurations, we invite developers to browse the javadoc of this class to get more details. The documentation is available on maven central and your IDE should let you browse it during edition of java source files. 
+Although this wiki page will detail some possible configurations, we invite developers to browse the javadoc of this class to get more details. The documentation is available on maven central and your IDE should let you browse it during edition of java source files. 
 
 ### Runtime Checks
 
