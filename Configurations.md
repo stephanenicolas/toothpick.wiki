@@ -14,7 +14,7 @@ Development contains runtime checks to detect cycles and invalid binding. These 
 Toothpick.setConfiguration(Configuration.forDevelopment())
 ```
 
-Production does not have runtime checks and is recommended for production. This is the default configuration.
+Production does not have runtime checks and is recommended for production environments. This is the default configuration.
 
 ```java
 Toothpick.setConfiguration(Configuration.forProduction())
