@@ -28,7 +28,7 @@ By default Toothpick will use a very limited amount of reflection to:
 * load factories 
 * load member injectors
 
-This settings allow to get started faster. Though, for those who are interested in getting a slight performance increase, Toothpick also provides a `disableReflection` configuration based on registries to load both factories and injectors. In this more advanced configuration, Toothpick works without using any reflection code at all. 
+These settings allow to get started faster. Though, we encourage to go reflection free for a substantial performance increase. Toothpick provides a `disableReflection` configuration based on registries to load both factories and injectors. In this more advanced configuration, Toothpick works without using any reflection code at all. 
 
 ```java
 Toothpick.setConfiguration(Configuration.forProduction().disableReflection())
@@ -36,7 +36,7 @@ Toothpick.setConfiguration(Configuration.forProduction().disableReflection())
 Toothpick.setConfiguration(Configuration.forDevelopment().disableReflection())
 ```
 
-To enable this configuration, developers will have to setup their registries locations correctly for each compile unit as detailed in [Registries](https://github.com/stephanenicolas/toothpick/wiki/Factory-and-Member-Injector-registries) as well.
+To enable this configuration, developers will also have to setup their registries locations correctly for each compile unit as detailed in [Registries](https://github.com/stephanenicolas/toothpick/wiki/Factory-and-Member-Injector-registries).
 
 ### Benchmark of reflection vs registries
 
