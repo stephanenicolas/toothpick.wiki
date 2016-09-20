@@ -11,10 +11,16 @@ Sometimes, when the class is a DI graph root, that is the desired behavior. To r
 @SuppressWarning("Injectable")
 class MyView {
   ...
-  public init() {
+  public MyView() {
     ...
     Toothpick.inject(this, scope);
   }
   ...
 }
 ```
+
+-----
+
+Note : `warning: File for type '<class name>' created in the last round will not be subject to annotation processing.`
+
+This warning will be emitted by Javac when it finishes processing annotations of a compile unit. There is nothing we can do to prevent this warning to be emitted. See [issue #85](https://github.com/stephanenicolas/toothpick/issues/85) for more details.
