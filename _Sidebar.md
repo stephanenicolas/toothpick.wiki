@@ -11,7 +11,7 @@ Key Concepts
 Setup & configuration
 * [Annotation processor options](https://github.com/stephanenicolas/toothpick/wiki/Annotation-processor-options)
 * [Configurations](https://github.com/stephanenicolas/toothpick/wiki/Configurations)
-
+* [Suppress compilation warnings](https://github.com/stephanenicolas/toothpick/wiki/Suppressing-compilation-warnings)
 ----
 Other docs : 
 
