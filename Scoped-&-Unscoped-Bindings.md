@@ -75,7 +75,7 @@ express more than the simple association `IFoo --> Foo`. Such a scoped bindings 
 
 * `bind(IFoo.class).toProvider(FooProvider.class).providesSingletonInScope()` 
 express more than the simple association `IFoo --> Foo`. Such a scoped bindings means : 
-  * same as `singletonInScope()`, but applied to the object provided by the providers. The provider will provide only one singleton of `IFoo`, and it will be created inside the scope where the binding is defined.
+  * same as `singletonInScope()`, but applied to the object provided by the providers. The provider will provide only one instance of `IFoo`, and it will be created inside the scope where the binding is defined.
 
 
 A scoped binding is said to be scoped in a given scope. We note scoped bindings in the following ways:
