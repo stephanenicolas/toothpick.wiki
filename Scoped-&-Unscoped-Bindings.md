@@ -78,7 +78,10 @@ express more than the simple association `IFoo --> Foo`. Such a scoped bindings 
   * same as `singletonInScope()`, but applied to the object provided by the providers. The provider will provide only one singleton of `IFoo`, and it will be created inside the scope where the binding is defined.
 
 
-A scoped binding is said to be scoped in a given scope. We note scoped bindings `IFoo --> (Foo)` with the target of the binding in parenthesis.
+A scoped binding is said to be scoped in a given scope. We note scoped bindings in the following ways:
+* `instancesInScope()` scoped bindings are noted `IFoo --> (Foo)` with the target of the binding in parenthesis; 
+* `singletonInScope()` scoped bindings are noted `IFoo --> (new Foo)`;
+* `providesSingletonInScope()` scoped bindings are noted `IFoo --> (P<new Foo>)`.
 
 ### Examples of scoped bindings: 
 
