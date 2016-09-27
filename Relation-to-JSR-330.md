@@ -2,7 +2,7 @@ Toothpick fully implements the [JSR 330](https://jcp.org/en/jsr/detail?id=330).
 
 The key features of this implementation are: 
 
-* usage `javax.inject` annotations. Toothpick only add the `@ScopeInstances` annotation to indicate the a provider's instances are scoped, not only the provider instance;
+* usage `javax.inject` annotations. Toothpick only add the `@ProvidesSingletonInScope` annotation to indicate that a provider's instances are scoped, not only the provider instance;
 * support of field injections, method injections, constructor injections;
 * support of scopes, i.e. instance recycling. Toothpick also adds constraint checking;
 * definition of custom scopes;
