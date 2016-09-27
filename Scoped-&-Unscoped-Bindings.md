@@ -57,7 +57,7 @@ A binding is scoped when we call one of its method `xxxInScope()`:
 All together these methods provide a feature rich API that lets developers have fine grained control over the way instances are created and recycled during injection. 
 
 First, let's highlight an important property of bindings that are not scoped:
- `bind(IFoo.class).to(Foo.class)` is defined in a module that will be installed in a Scope `S1`. However, the instance `Foo` will not be created using that Scope `S1`, but the scope that is used to get the instance `S2`: `s2.getInstance(IFoo.class)`). 
+ `bind(IFoo.class).to(Foo.class)` is defined in a module that will be installed in a Scope `S1`. However, the instance `Foo` will not be created using that Scope `S1`, but the scope that is used to get the instance `S2`: `s2.getInstance(IFoo.class)`. 
 
 On the opposite, the `xxxInScope()` methods will ensure that the scope used to create instances of `IFoo` will be the  one where the binding is defined, and not the current scope. 
 
