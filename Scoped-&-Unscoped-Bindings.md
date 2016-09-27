@@ -81,7 +81,7 @@ express more than the simple association `IFoo --> Foo`. Such a scoped bindings 
 A scoped binding is said to be scoped in a given scope. We note scoped bindings in the following ways:
 * `instancesInScope()` scoped bindings are noted `IFoo --> (Foo)` with the target of the binding in parenthesis; 
 * `singletonInScope()` scoped bindings are noted `IFoo --> (new Foo)`;
-* `providesSingletonInScope()` scoped bindings are noted `IFoo --> (new P<Foo>)`.
+* `providesSingletonInScope()` scoped bindings are noted `IFoo --> (P<new Foo>)`.
 
 ### Examples of scoped bindings: 
 
