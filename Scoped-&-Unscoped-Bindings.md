@@ -61,7 +61,7 @@ First, let's highlight an important property of bindings that are not scoped:
 
 On the opposite, the `xxxInScope()` methods will ensure that the scope used to create instances of `IFoo` will use the scope where the binding is actually defined, and not the current scope. 
 
-Here is the exact meaning of this methods: 
+Here is the exact meaning of these methods: 
 
 * `bind(IFoo.class).to(Foo.class).instancesInScope()` 
 express more than the simple association `IFoo --> Foo`. Such a scoped bindings means : 
