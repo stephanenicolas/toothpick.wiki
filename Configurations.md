@@ -8,7 +8,7 @@ Although this wiki page will detail some possible configurations, we invite deve
 
 Toothpick includes two main configurations: development and production.
 
-Development contains runtime checks to detect cycles and invalid binding. These checks make Toothpick injections slower, however they are useful to find issues ahead of time. Thus, this configuration is recommended during development (Android - Debug builds).
+Development contains runtime checks to detect cycles and invalid bindings. These checks make Toothpick injections slower, however they are useful to find issues ahead of time. Thus, this configuration is recommended during development (Android - Debug builds).
 
 ```java
 Toothpick.setConfiguration(Configuration.forDevelopment())
