@@ -62,19 +62,20 @@ First, let's highlight an important property of bindings that are not scoped:
 On the opposite, the `xxxInScope()` methods will ensure that the scope used to create instances of `IFoo` will use the scope where the binding is actually defined, and not the current scope. 
 
 Here is the exact meaning of this methods: 
- `bind(IFoo.class).to(Foo.class).instancesInScope()` 
-express more than the simple association `IFoo --> Foo`. Such a scoped bindings means : 
-* there is an association `IFoo --> Foo`, in the same way as an unscoped binding does;
-* AND the instance of `Foo` will be created inside the scope that defines this binding. All the dependencies of `Foo` will have to be found at runtime in the scope where the binding is scoped or in its parent scopes.
 
- `bind(IFoo.class).to(Foo.class).singletonInScope()` 
+* `bind(IFoo.class).to(Foo.class).instancesInScope()` 
 express more than the simple association `IFoo --> Foo`. Such a scoped bindings means : 
-* same as `instancesInScope()`
-* AND the same instance of `Foo` is recycled/reused for each injection of `IFoo` 
+  * there is an association `IFoo --> Foo`, in the same way as an unscoped binding does;
+  * AND the instance of `Foo` will be created inside the scope that defines this binding. All the dependencies of `Foo` will have to be found at runtime in the scope where the binding is scoped or in its parent scopes.
 
- `bind(IFoo.class).toProvider(FooProvider.class).providesSingletonInScope()` 
+* `bind(IFoo.class).to(Foo.class).singletonInScope()` 
 express more than the simple association `IFoo --> Foo`. Such a scoped bindings means : 
-* same as `singletonInScope()`, but applied to the object provided by the providers. The provider will provide only one singleton of `IFoo`, and it will be created inside the scope where the binding is defined.
+  * same as `instancesInScope()`
+  * AND the same instance of `Foo` is recycled/reused for each injection of `IFoo` 
+
+* `bind(IFoo.class).toProvider(FooProvider.class).providesSingletonInScope()` 
+express more than the simple association `IFoo --> Foo`. Such a scoped bindings means : 
+  * same as `singletonInScope()`, but applied to the object provided by the providers. The provider will provide only one singleton of `IFoo`, and it will be created inside the scope where the binding is defined.
 
 
 A scoped binding is said to be scoped in a given scope. We note scoped bindings `IFoo --> (Foo)` with the target of the binding in parenthesis.
