@@ -67,22 +67,23 @@ When the statement `@Inject Foo foo;` is executed in the scope `scope` or its ch
 * recycle this instance for every `@Inject Foo` statement.
 * check that `Foo` only has either unscoped dependencies or dependencies scoped in the scope `scope` or its parents.
 
-# Scope annotated classes ...are scoped !
+# Scope annotated classes ...are singleton scoped !
 
 Note that, by design, using a scope annotation to annotate a class as in : 
 ```java
 @ActivitySingleton class Foo {...}
 ```
 
-makes it mandatory for `Foo` to be created in a scope that is bound to the annotation `@ActivitySingleton`. It is not possible to create a `Foo` instance via Toothpick outside of such a scope, nor is it possible to bind the `Foo` class in a binding, in any module of any scope. 
+makes it mandatory for `Foo` to be created in a scope that is bound to the annotation `@ActivitySingleton`. It is not possible to create a `Foo` instance via Toothpick outside of such a scope, nor is it possible to bind the `Foo` class in a binding, in any module, except if the module is bound to the scope annotation `@ActivitySingleton`. 
 
 # Scope annotations and scoped bindings
 
 Scope annotations allow to : 
 * create a binding
 * AND scope the binding in a given scope 
+* AND recycle the instance between injections (creating a scoped singleton).
 
-> ***Using scope annotations is exactly the same as defining a scoped binding.***
+> ***Using scope annotations is exactly the same as defining a singleton scoped binding.***
 
 The annotation way is more expressive, it is generally useful for more static scopes, that have a constant name.
 
