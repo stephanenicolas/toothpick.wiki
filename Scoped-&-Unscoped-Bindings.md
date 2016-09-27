@@ -54,7 +54,7 @@ A binding is scoped when we call one of its method `xxxInScope()`:
 * singletonInScope()
 * providesSingletonInScope()
 
-All together this methods provide a feature rich API that lets developers have fine grained control over the way instances are created and recycled during injection. 
+All together these methods provide a feature rich API that lets developers have fine grained control over the way instances are created and recycled during injection. 
 
 First, let's highlight an important property of bindings that are not scoped:
  `bind(IFoo.class).to(Foo.class)` is defined in a module that will be installed in a Scope `S`. Whatever scope is used to create an instance of `IFoo` (via `scope.getInstance(IFoo.class)`), the current scope will be used to create this instance of `IFoo`. 
