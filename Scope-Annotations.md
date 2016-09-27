@@ -200,7 +200,7 @@ It is equivalent to using the following binding:
 ```java
 bind(Foo.class).toProvider(FooProvider.class).providesSingletonInScope();
 ```
-Using the binding above, `FooProvider` doesn't need to be annotated.
+Using the binding above, `FooProvider` doesn't need to be annotated with any of the annotation.
 
 ## Links
 
