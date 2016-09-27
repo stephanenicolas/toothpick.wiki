@@ -59,7 +59,7 @@ All together these methods provide a feature rich API that lets developers have 
 First, let's highlight an important property of bindings that are not scoped:
  `bind(IFoo.class).to(Foo.class)` is defined in a module that will be installed in a Scope `S`. Whatever scope is used to create an instance of `IFoo` (via `scope.getInstance(IFoo.class)`), the current scope will be used to create this instance of `IFoo`. 
 
-On the opposite, the `xxxInScope()` methods will ensure that the scope used to create instances of `IFoo` will use the scope where the binding is actually defined, and not the current scope. 
+On the opposite, the `xxxInScope()` methods will ensure that the scope used to create instances of `IFoo` will be the  one where the binding is defined, and not the current scope. 
 
 Here is the exact meaning of these methods: 
 
