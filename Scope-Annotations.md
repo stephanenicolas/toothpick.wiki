@@ -166,6 +166,42 @@ Toothpick.inject(new Qurtz(), s1);
 
 In the example above, the `Qurtz` instance will receive a new `Bar` instance created in the scope `s1`, and the `Foo` instance will be the singleton that lives in the scope `s0`.
 
+# Scope annotations and providers
+
+Provider classes can be annotated:
+
+```java
+@ActivitySingleton class FooProvider implements Provider<Foo> {...}
+```
+
+```java
+bind(Foo.class).toProvider(FooProvider.class);
+```
+
+```java
+scope.getInstance(Foo.class);
+```
+
+In this case, the scope verification mechanism is enforced for creating a singleton instance of the `FooProvider` class. The same provider instance will be reused to create all injected instances of `Foo`. 
+
+It is equivalent to using the following binding: 
+```java
+bind(Foo.class).toProvider(FooProvider.class).singletonInScope();
+```
+Using the binding above, `FooProvider` doesn't need to be annotated.
+
+If we want to indicate that not only the provider will be a singleton but also the produced `Foo` instance itself, we can use the extra annotation: 
+```java
+@ActivitySingleton @ProvidesSingletonInScope 
+class FooProvider implements Provider<Foo> {...}
+```
+
+It is equivalent to using the following binding: 
+```java
+bind(Foo.class).toProvider(FooProvider.class).providesSingletonInScope();
+```
+Using the binding above, `FooProvider` doesn't need to be annotated.
+
 ## Links
 
 * [[Scopes]]
