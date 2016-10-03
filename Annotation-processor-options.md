@@ -26,3 +26,14 @@ Excludes are defined using java regular expressions, comma separated.
 
 Example : `-Atoothpick_excludes="java.*,android.*"`
 (default value)
+
+### toothpick_annotations
+
+This option can be used to let Toothpick know about custom scope annotation classes.
+So, factories can be created for the classes annotated with these custom annotations without the need of containing any @Inject annotated member or constructor. The same way it happens for @Singleton and @ProvidesSingletonInScope. This option is needed only in the case where a custom scope annotation is used on a class, and this
+If you use custom scope annotations, it is a good practice to always use this option so that developers can use the new scope annotation in a very free way without having to consider the annotation processing internals.
+
+Custom scope annotations are expressed as a comma separated list.
+
+Example : `-Atoothpick_annotations="com.bar.ActivitySingleton,com.bar.PresenterSingleton"`
+(default value)
