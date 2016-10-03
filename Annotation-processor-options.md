@@ -31,7 +31,7 @@ Example : `-Atoothpick_excludes="java.*,android.*"`
 
 This option can be used to let Toothpick know about custom scope annotation classes.
 
-So, factories can be created for the classes annotated with these custom annotations without the need of containing any @Inject annotated member or constructor. The same way it happens for @Singleton and @ProvidesSingletonInScope. 
+This way, factories can be created for the classes annotated with these custom annotations without the need of containing any @Inject annotated member or constructor. The same way it happens for @Singleton and @ProvidesSingletonInScope. 
 
 If you use custom scope annotations, it is a good practice to always use this option so that developers can use the new scope annotation in a very free way without having to consider the annotation processing internals.
 
