@@ -38,4 +38,3 @@ If you use custom scope annotations, it is a good practice to always use this op
 Custom scope annotations are expressed as a comma separated list.
 
 Example : `-Atoothpick_annotations="com.bar.ActivitySingleton,com.bar.PresenterSingleton"`
-(default value)
