@@ -20,7 +20,9 @@ class MyView {
 ```
 
 -----
+```bash
+@Inject annotated methods should have protect visibility: class#method
+```
 
-Note : `warning: File for type '<class name>' created in the last round will not be subject to annotation processing.`
-
-This warning will be emitted by Javac when it finishes processing annotations of a compile unit. There is nothing we can do to prevent this warning to be emitted. See [issue #85](https://github.com/stephanenicolas/toothpick/issues/85) for more details.
+This warning is emitted when an `@Inject` annotated method has a visibility modifier different from *package-private* (no explicit visibility modifier). See issue [#119](https://github.com/stephanenicolas/toothpick/issues/119), as you will see, doing so allows to override injected
+methods and this can quickly lead to highly complex situation. TP will warn you, and we don't provide any way to suppress this warning, we are open to any PR fixing this if anyone needs this feature.
