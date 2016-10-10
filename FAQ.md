@@ -8,7 +8,7 @@ Yes, just call `rootScope.toString()` and print it.
 #### What version of Java is supported ?
 JDK 7+
 
-### Is Toothpick compatible with Kotlin?
+#### Is Toothpick compatible with Kotlin?
 Yes, it is! Simply use `kapt` instead of `apt`.
 
 #### Can I inject generics like in Guice / Dagger
