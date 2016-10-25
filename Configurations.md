@@ -42,6 +42,10 @@ To enable this configuration, developers will also have to setup their registrie
 
 In versions 1.0.1 + of TP, `configuration.preventMultipleRootScopes` allows to restrict the TP scopes to be arranged into a tree and prevent the creation of a forest (i.e: multiple root scopes are not allowed). This method can be called on any configuration. Any infringement to this rule will crash the application with a clear error message.
 
+```java
+Toothpick.setConfiguration(Configuration.forDevelopment().preventMultipleRootScopes())
+```
+
 This can, for instance, be useful on Android as a common issue is that asynchronous tasks can open a scope in a background thread while this scope has been recently killed (on the UI thread, during `onDestroy` as suggested by the TP best practices and in the samples).
 
 The problem with this scope opening is that the `openScope` statement will not return the previous scope, as it has been already destroyed, but create a new scope that, in turn, will never get destroyed. And as we recommend to use the activity as a key for opening scopes, it means that this key, the actual instance of the activity, is going to be kept in the TP internal map key--> scope. Thus, it will leak the activity that is used a key and actually the whole newly created scope.
