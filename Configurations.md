@@ -38,6 +38,19 @@ Toothpick.setConfiguration(Configuration.forDevelopment().disableReflection())
 
 To enable this configuration, developers will also have to setup their registries locations correctly for each compile unit as detailed in [Registries](https://github.com/stephanenicolas/toothpick/wiki/Factory-and-Member-Injector-registries).
 
+### Multiple root detection (version 1.0.1+)
+
+In versions 1.0.1 + of TP, `configuration.preventMultipleRootScopes` allows to restrict the TP scopes to be arranged into a tree and prevent the creation of a forest (i.e: multiple root scopes are not allowed). This method can be called on any configuration. Any infringement to this rule will crash the application with a clear error message.
+
+This can, for instance, be useful on Android as a common issue is that asynchronous tasks can open a scope in a background thread while this scope has been recently killed (on the UI thread, during `onDestroy` as suggested by the TP best practices and in the samples).
+
+The problem with this scope opening is that the `openScope` statement will not return the previous scope, as it has been already destroyed, but create a new scope that, in turn, will never get destroyed. And as we recommend to use the activity as a key for opening scopes, it means that this key, the actual instance of the activity, is going to be kept in the TP internal map key--> scope. Thus, it will leak the activity that is used a key and actually the whole newly created scope.
+
+The solution to this issue can actually be split into 2 parts: detection and fix. 
+
+* Fixing the issue is mostly about detecting that an activity has been destroyed prior to using it as a key to open a scope. 
+* Detecting this kind of problems can be hard as a leak detector will simply report the activity being leaked but doesn't explain when this happens. To assist developers with this issue, we provide this configuration option that allows to detect the creation of scopes that are not linked to the application scope and thus create secondary root scopes. 
+
 ### Benchmark of reflection vs registries
 
 On a Nexus 5, running Android 6.0.1, we have benchmarked the following performances when accessing and creating an instance of a Factory. 
