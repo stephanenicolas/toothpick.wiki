@@ -17,6 +17,8 @@ But the JSR 330 defines a mechanism to go beyond this simple example and allows 
 Note : In the JSR 330 standard classes, `@Singleton` is defined as 
 ```java
 @javax.inject.Scope 
+@Documented
+@Retention(RUNTIME)
 interface @Singleton {}
 ```
 being annotated with `@Scope` is the reason why `@Singleton` is understood as a scope annotation in all JSR 330 based DI frameworks.
