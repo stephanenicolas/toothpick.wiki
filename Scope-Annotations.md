@@ -26,6 +26,8 @@ being annotated with `@Scope` is the reason why `@Singleton` is understood as a 
 ```java
 //a custom scope annotation
 @javax.inject.Scope
+@Documented
+@Retention(RUNTIME)
 interface @ActivitySingleton {}
 
 //a class using the custom scope annotation @ActivitySingleton
@@ -35,6 +37,8 @@ class Bar {...}
 A scope annotation is an annotation class that is qualified by the `javax.inject.Scope` annotation, such as the `@ActivitySingleton` scope above.
 
 Annotating `Bar` with `@ActivitySingleton`  means "I want a single instance of Bar in the scope that supports the scope annotation `@ActivitySingleton`".
+
+Scope annotations must have RUNTIME retention. This is needed to perform runtime checks to ensure the right usage of Toothpick.
 
 # Binding a scope to a scope annotation
 Scopes can be associated or bound to a scope annotation. (Note: we use the same word 'bind' but it's not related to binding `Foo` --> `Bar`). 
