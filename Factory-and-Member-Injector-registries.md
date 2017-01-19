@@ -77,15 +77,21 @@ In this case, the configuration of the registries will be as follow (for Android
 For lib3, which has no dependencies on any library using Toothpick:
 ```groovy
 //configure a library application without any dependency
-//on a library using Toothpick. Uses apt gradle plugin.
-apt {
-    arguments {
-        toothpick_registry_package_name "<package lib3>"
+//on a library using Toothpick.
+android {
+  ...
+  defaultConfig {
+    ...
+    javaCompileOptions {
+      annotationProcessorOptions {
+        arguments = [ toothpick_registry_package_name : '<package lib3>' ]
+      }
     }
+  }
 }
 
 dependencies {
-    apt 'com.github.stephanenicolas:toothpick-compiler:x.y.z'
+    annotationProcessor 'com.github.stephanenicolas:toothpick-compiler:x.y.z'
     compile 'com.github.stephanenicolas:toothpick-runtime:x.y.z'
 }
 ```
@@ -95,16 +101,22 @@ The same would apply to lib1 has it doesn't depend on any library using Toothpic
 For lib2, which has one dependency on lib3:
 ```groovy
 //configure a library application without any dependency
-//on a library using Toothpick. Uses apt gradle plugin.
-apt {
-    arguments {
-        toothpick_registry_package_name "<package lib2>"
-        toothpick_registry_children_package_names "<package lib3>"
+//on a library using Toothpick.
+android {
+  ...
+  defaultConfig {
+    ...
+    javaCompileOptions {
+      annotationProcessorOptions {
+        arguments = [ toothpick_registry_package_name : '<package lib2>',
+                      toothpick_registry_children_package_names : "<package lib3>" ]
+      }
     }
+  }
 }
 
 dependencies {
-    apt 'com.github.stephanenicolas:toothpick-compiler:x.y.z'
+    annotationProcessor 'com.github.stephanenicolas:toothpick-compiler:x.y.z'
     compile 'com.github.stephanenicolas:toothpick-runtime:x.y.z'
 }
 ```
@@ -112,16 +124,22 @@ dependencies {
 And finally, for the application itself, Toothpick annotation processors would need to be configured with:
 ```groovy
 //configure a library application without any dependency
-//on a library using Toothpick. Uses apt gradle plugin.
-apt {
-    arguments {
-        toothpick_registry_package_name "<package app>"
-        toothpick_registry_children_package_names "<package lib1>,<package lib2>" //not lib3
+//on a library using Toothpick.
+android {
+  ...
+  defaultConfig {
+    ...
+    javaCompileOptions {
+      annotationProcessorOptions {
+        arguments = [ toothpick_registry_package_name : '<package app>',
+                      toothpick_registry_children_package_names : "<package lib1>,<package lib2>" ] //not lib3
+      }
     }
+  }
 }
 
 dependencies {
-    apt 'com.github.stephanenicolas:toothpick-compiler:x.y.z'
+    annotationProcessor 'com.github.stephanenicolas:toothpick-compiler:x.y.z'
     compile 'com.github.stephanenicolas:toothpick-runtime:x.y.z'
 }
 ```
