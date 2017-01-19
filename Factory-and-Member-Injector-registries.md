@@ -26,15 +26,21 @@ Application
 In this case, the configuration of the registries will be as follow (for Android):
 ```groovy
 //configure a simple Android application without any dependency
-//on a library using Toothpick. Uses apt gradle plugin.
-apt {
-    arguments {
-        toothpick_registry_package_name "<package>"
+//on a library using Toothpick.
+android {
+  ...
+  defaultConfig {
+    ...
+    javaCompileOptions {
+      annotationProcessorOptions {
+        arguments = [ toothpick_registry_package_name : '<package>' ]
+      }
     }
+  }
 }
 
 dependencies {
-    apt 'com.github.stephanenicolas:toothpick-compiler:x.y.z'
+    annotationProcessor 'com.github.stephanenicolas:toothpick-compiler:x.y.z'
     compile 'com.github.stephanenicolas:toothpick-runtime:x.y.z'
 }
 ```
