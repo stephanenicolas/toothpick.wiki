@@ -14,7 +14,7 @@ com.github.stephanenicolas.toothpick:toothpick-javax-annotations:1.0.4
 
 To be able to use these "new" set of annotations, it is important to exclude any transitive dependency to the original ones. 
 
-There are 2 Toothpick artifacts including it are: `toothpick-runtime` and `toothpick:smoothie`. Setting up Toothpick using `toothpick-javax-annotations` should look like this:
+There are 2 Toothpick artifacts including it: `toothpick-runtime` and `toothpick:smoothie`. Setting up Toothpick using `toothpick-javax-annotations` should look like this:
 
 ```groovy
 dependencies {
