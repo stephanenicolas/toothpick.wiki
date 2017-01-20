@@ -6,7 +6,7 @@ However, all classes required during startup must be provided in the primary DEX
 
 On Android, all classes containing fields or methods with runtime retained annotations are included in the primary DEX. JSR 330 annotations, the ones used by Toothpick or Dagger, have runtime retention policy. Thus, all classes using those annotations (`@Inject`, `@Named`, ...) will be included in the primary DEX, contributing to exceed the limit. 
 
-Toothpick processes @Inject related annotations at compile time, hence the runtime retention is not needed for those annotations. For that reason, we provide an artifact with the same annotations but avoiding the runtime retention:
+Toothpick processes `@Inject` related annotations at compile time, hence the runtime retention is not needed for those annotations. For that reason, we provide an artifact with the same annotations but avoiding the runtime retention:
 
 ```
 com.github.stephanenicolas.toothpick:toothpick-javax-annotations:1.0.4
