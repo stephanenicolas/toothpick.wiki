@@ -40,4 +40,4 @@ dependencies {
 
 At compile time, by explicitly excluding the JSR 330 annotations, and using the TP annotations, we ensure a minimal first dex. 
 
-At test compile time, you can still use the JSR 330 annotations, they actually make your life easier to create tests. TP testing relies on using the JSR 330 annotations for creating named bindings of mocked dependencies.
+At test compile time, you can still use the JSR 330 annotations, they actually make your life easier to create tests. TP testing relies on using the JSR 330 annotations for creating named bindings of mocked dependencies. And yes, TP testing does use reflection, but TP runtime does not.
