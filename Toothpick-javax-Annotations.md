@@ -9,7 +9,7 @@ On Android, all classes containing fields or methods with runtime retained annot
 Toothpick processes `@Inject` related annotations at compile time, hence the runtime retention is not needed for them. For that reason, we provide an artifact with the same annotations but avoiding the runtime retention:
 
 ```
-com.github.stephanenicolas.toothpick:toothpick-javax-annotations:1.0.4
+com.github.stephanenicolas.toothpick:toothpick-javax-annotations:TP_VERSION
 ```
 
 To be able to use these "new" set of annotations, it is important to exclude any transitive dependency to the original ones. 
@@ -18,16 +18,16 @@ There are 2 Toothpick artifacts including it: `toothpick-runtime` and `toothpick
 
 ```groovy
 dependencies {
-  compile 'com.github.stephanenicolas.toothpick:toothpick-runtime:1.0.4' {
+  compile 'com.github.stephanenicolas.toothpick:toothpick-runtime:TP_VERSION' {
     exclude group: 'javax.inject'
   }
-  compile 'com.github.stephanenicolas.toothpick:smoothie:1.0.4' {
+  compile 'com.github.stephanenicolas.toothpick:smoothie:TP_VERSION' {
     exclude group: 'javax.inject'
   }
-  compile "com.github.stephanenicolas.toothpick:toothpick-javax-annotations:1.0.4"
-  annotationProcessor 'com.github.stephanenicolas.toothpick:toothpick-compiler:1.0.4'
+  compile "com.github.stephanenicolas.toothpick:toothpick-javax-annotations:TP_VERSION"
+  annotationProcessor 'com.github.stephanenicolas.toothpick:toothpick-compiler:TP_VERSION'
 
   // Test
-  testCompile 'com.github.stephanenicolas.toothpick:toothpick-testing:1.0.4'
+  testCompile 'com.github.stephanenicolas.toothpick:toothpick-testing:TP_VERSION'
 }
 ```
