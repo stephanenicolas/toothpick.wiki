@@ -12,6 +12,7 @@ Setup & configuration
 * [Annotation processor options](https://github.com/stephanenicolas/toothpick/wiki/Annotation-processor-options)
 * [Configurations](https://github.com/stephanenicolas/toothpick/wiki/Configurations)
 * [Suppress compilation warnings](https://github.com/stephanenicolas/toothpick/wiki/Suppressing-compilation-warnings)
+* [toothpick-javax-annotations](https://github.com/stephanenicolas/toothpick/wiki/Toothpick-javax-Annotations)
 * [Proguard & TP](https://github.com/stephanenicolas/toothpick/wiki/Proguard-&-TP)
 
 ----
