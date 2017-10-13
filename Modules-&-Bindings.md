@@ -78,7 +78,7 @@ The name used to qualify an injection or a binding can be either:
 Qualified injections can be used when injecting : 
 * fields
 * methods or constructor parameters
-* dynamically, via `TootPick.getInstance(Foo.class, "name")`
+* dynamically, via `scope.getInstance(Foo.class, "name")`
 
 Example : 
 ```java
@@ -95,9 +95,9 @@ package my;
 to use these bindings, one would use
 ```java
 @Inject IFoo foo; //use the unnamed binding
-TootPick.getInstance(IFoo.class, "name") // named binding, with name "name"
+scope.getInstance(IFoo.class, "name") // named binding, with name "name"
 @Inject @my.MyAnnotation IFoo foo; // named binding, with name "@my.MyAnnotation"
-TootPick.getInstance(IFoo.class, "my.MyAnnotation") // named binding, with name "@my.MyAnnotation"
+scope.getInstance(IFoo.class, "my.MyAnnotation") // named binding, with name "@my.MyAnnotation"
 ```
 
 ## Bindings, instance creations and injections
