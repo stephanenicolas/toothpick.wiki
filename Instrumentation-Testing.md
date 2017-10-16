@@ -1,12 +1,12 @@
 ### Android Instrumentation Testing Complications
 
-> The following isn't needed if you are using [Android Test Orchestrator](https://developer.android.com/training/testing/junit-runner.html#using-android-test-orchestrator)
+> The following isn't needed if you are using [Android Test Orchestrator](https://developer.android.com/training/testing/junit-runner.html#using-android-test-orchestrator). Orchestrator uses different application instances for each test, so tests using the orchestrator can be written in the same way as unit tests.
 
-One of the best benefits of using dependency injection, is replacing dependencies when testing. Toothpick makes this very easy for unit tests, but it gets a little more complicated with Android instrumentation tests.
+One of the best benefits of using dependency injection, is replacing dependencies when testing. Toothpick makes this very easy for unit tests, and we will see it makes it easy to create instrumentation tests as well, but a bit different.
 
-Android instrumentation tests reuse the same `Application` context when running multiple tests. This causes a problem because you can only add test modules once per scope, so when would you add them in a test? You can't use  `@Setup` as that'll run each time, and if you use `@Before` what happens if you run multiple test classes.
+In unit tests, every tests is independent. Hence, it is possible to create scopes for a tests, and wipe them out between 2 tests. On the other hand, Android instrumentation tests reuse the same `Application` instance when running multiple tests. In Toothpick, we usually create one scope for the application. Hence, we can't wipe out the application scope between tests because we actually want to reuse the scope in 2 different tests, but with different test modules.
 
-Toothpick solves this issue by allowing tests to reset the scope and reinitialize it with the appropriate modules.
+To achieve this in Toothpick, simply call `Toothpick.reset(appScope)` and reinitialize it with the appropriate test modules for each test.
 
 ### Solving it by Resetting Scopes
 
@@ -25,6 +25,4 @@ An example has been created as part of the Smoothie Sample application. See [Sim
 
 Resetting solves the problem of using Toothpick test modules with instrumentation tests, but there are a few gotchas to be aware of when using this approach. 
 
-Since the `Application` instance persists across tests, anything tied to it will also persist. For example, if you have a library that exposes itself via a singleton method (e.g., `MyLibrary.getInstance()`) it could end up persisting. Make sure any one-time operations (e.g., initialization) only occur once.
-
-Additionally, any dependencies injected into the `Application` instance will not change. This solution specifically solves the issue of injecting test module dependencies into the activities under test. If this does not work for your test suite, consider using [Android Test Orchestrator](https://developer.android.com/training/testing/junit-runner.html#using-android-test-orchestrator) for a more controlled creation/destruction of your instrumentation tests.
+WIP
