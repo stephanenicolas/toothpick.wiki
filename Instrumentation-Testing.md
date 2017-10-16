@@ -19,7 +19,7 @@ Reinstalling modules into the appropriate scope in the last step is important. R
 
 ### Example
 
-An example has been created as part of the Smoothie Sample application. See [SimpleActivityTest](smoothie-sample/src/androidTest/java/com/example/smoothie/SimpleActivityTest.java) for how the above flow was implemented to provide concrete as well as mocked dependencies for instrumentation tests.
+An example has been created as part of the Smoothie Sample application. See [SimpleActivityTest](https://github.com/stephanenicolas/toothpick/blob/master/smoothie-sample/src/androidTest/java/com/example/smoothie/SimpleActivityTest.java) for how the above flow was implemented to provide concrete as well as mocked dependencies for instrumentation tests.
 
 ### Gotchas
 
