@@ -98,7 +98,7 @@ Note: when using `openScope`, a developer can never know if such a scope already
 
 ## Links
 
-* [[Modules & Bindings]]
-* [[Scoped & Unscoped Bindings]]
+* [Modules & Bindings](https://github.com/stephanenicolas/toothpick/wiki/Modules-&-Bindings)
+* [Scoped & Unscoped Bindings](https://github.com/stephanenicolas/toothpick/wiki/Scoped-&-Unscoped-Bindings)
 * [[Scope annotations]]
 * [[Scope resolution]]
