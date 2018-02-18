@@ -164,4 +164,4 @@ Scope S0 : Scope.class --> S0
 ## Links
 
 * [[Scopes]]
-* [[Scoped & Unscoped Bindings]]
+* [Scoped & Unscoped Bindings](https://github.com/stephanenicolas/toothpick/wiki/Scoped-&-Unscoped-Bindings)
