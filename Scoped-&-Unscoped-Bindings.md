@@ -142,7 +142,6 @@ bind(Foo.class); // can be scoped
 ```
 
 ## Links
-
-* [[Modules & Bindings]]
+* [Modules & Bindings](https://github.com/stephanenicolas/toothpick/wiki/Modules-&-Bindings)
 * [[Scope annotations]]
 * [[Scope resolution]]
