@@ -211,5 +211,5 @@ Using the binding above, `FooProvider` doesn't need to be annotated with any of 
 ## Links
 
 * [[Scopes]]
-* [[Scoped & Unscoped Bindings]]
+* [Scoped & Unscoped Bindings](https://github.com/stephanenicolas/toothpick/wiki/Scoped-&-Unscoped-Bindings)
 * [[Scope resolution]]
