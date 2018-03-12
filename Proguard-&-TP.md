@@ -1,3 +1,5 @@
-As mentioned in [issue 146](https://github.com/stephanenicolas/toothpick/issues/146), if you need to use proguard during your build, you should not obfuscate classes using `@Inject` and related annotations. 
+Since version 1.1.3, TP is compatible with proguard/dexguard obfuscation. 
 
-Since TP 1.1.3, TP now fully supports obfuscation, even when using registries.
+To take advantage of this, you need to:
+* Set up the [configuration with registries](https://github.com/stephanenicolas/toothpick/wiki/Factory-and-Member-Injector-registries),
+* Add `adaptclassstrings **` to your proguard/dexguard config.
