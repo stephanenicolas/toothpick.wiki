@@ -57,7 +57,7 @@ public @interface ContextSingleton {}
 to bind a scope to this annotation : 
 ```java
 //Binding a scope to a scope annotation
-scope.bindScopeAnnotationClass(ContextSingleton.class);
+scope.bindScopeAnnotation(ContextSingleton.class);
 ```
 
 Then, to use the annotation : 
