@@ -62,6 +62,8 @@ implementation 'com.github.stephanenicolas.toothpick:toothpick-javax-annotations
 Why is it inside the Unit Testing section? Cause in order for the `ToothpickRule` to work, you need to get rid of `toothpick-javax-annotations` in your tests:
 
 ```
+// build.gradle
+
 configurations {
   // Make sure unit tests use only the real javax.inject annotations
   testImplementation.exclude module: 'toothpick-javax-annotations'
