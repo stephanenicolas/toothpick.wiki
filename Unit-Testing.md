@@ -49,6 +49,21 @@ The rule works in the following way:
 
 This approach works for field, method and construction injection.
 
-### Enjoy testing
+### Javax annotations and dex issues
 
-...
+Javax annotations have a runtime retention, this means that when creating the APK, all classes where these annotations are present will go to the first dex. This could overload the first dex by exceeding the number of methods references in it. This is an unlikely issue and we only know of one with this problem. Nevertheless, TP comes with one extra artifact where some of the javax annotations have a different retention: CLASS. 
+
+In order to use it, simply define the dependency on your `build.gradle` and make sure that the default javax annotation are not included.
+
+```
+implementation 'com.github.stephanenicolas.toothpick:toothpick-javax-annotations:1.1.3'
+```
+
+Why is it inside the Unit Testing section? Cause in order for the `ToothpickRule` to work, you need to get rid of `toothpick-javax-annotations` in your tests:
+
+```
+configurations {
+  // Make sure unit tests use only the real javax.inject annotations
+  testImplementation.exclude module: 'toothpick-javax-annotations'
+}
+```
