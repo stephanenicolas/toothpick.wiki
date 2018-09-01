@@ -56,13 +56,17 @@ Javax annotations have a runtime retention, this means that when creating the AP
 In order to use it, simply define the dependency on your `build.gradle` and make sure that the default javax annotation are not included.
 
 ```
+build.gradle
+------------
+
 implementation 'com.github.stephanenicolas.toothpick:toothpick-javax-annotations:1.1.3'
 ```
 
 Why is it inside the Unit Testing section? Cause in order for the `ToothpickRule` to work, you need to get rid of `toothpick-javax-annotations` in your tests:
 
 ```
-// build.gradle
+build.gradle
+------------
 
 configurations {
   // Make sure unit tests use only the real javax.inject annotations
