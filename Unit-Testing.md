@@ -51,9 +51,9 @@ This approach works for field, method and construction injection.
 
 ### Javax annotations and dex issues
 
-Javax annotations have a runtime retention, this means that when creating the APK, all classes where these annotations are present will go to the first dex. This could overload the first dex by exceeding the number of methods references in it. This is an unlikely issue and we only know of one with this problem. Nevertheless, TP comes with one extra artifact where some of the javax annotations have a different retention: CLASS. 
+Javax annotations have a runtime retention, this means that when creating the APK, all classes where these annotations are present will go to the first dex. This could overload the first dex by exceeding the number of methods references in it. This is an unlikely issue and we only know of one application with this problem. Nevertheless, to solve this issue, TP comes with one extra artifact where the retention for some of the javax annotation is changed.
 
-In order to use it, simply define the dependency on your `build.gradle` and make sure that the default javax annotation are not included.
+To use it, simply define the dependency on your `build.gradle` and make sure that the default javax annotation are not included.
 
 ```
 build.gradle
