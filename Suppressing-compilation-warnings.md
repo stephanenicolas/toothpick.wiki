@@ -21,6 +21,7 @@ class MyView {
 
 It is possible to make TP fail builds instead of issuing warnings: use 
 `-Atoothpick_crash_when_no_factory_can_be_created=true`. 
+
 -----
 ```bash
 @Inject annotated methods should have protect visibility: class#method
