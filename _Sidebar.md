@@ -6,6 +6,7 @@ Key Concepts
 * [Scope Annotations](https://github.com/stephanenicolas/toothpick/wiki/Scope-Annotations)
 * [Scope Resolution](https://github.com/stephanenicolas/toothpick/wiki/Scope-Resolution)
 * [Factories & Member Injectors](https://github.com/stephanenicolas/toothpick/wiki/Factories-and-Member-Injectors)
+* [Unit Testing](https://github.com/stephanenicolas/toothpick/wiki/Unit-Testing)
 * [~Registries (TP 1.X)~](https://github.com/stephanenicolas/toothpick/wiki/Factory-and-Member-Injector-registries)
 
 Setup & configuration
