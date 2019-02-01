@@ -1,4 +1,6 @@
-###Notice: 
+### Notice: 
+
+This only applies to TP 1.X. TP 2 does not use registries anymore.
 
 This document only applies if an application uses `disableReflection` [configuration](https://github.com/stephanenicolas/toothpick/wiki/Configurations). By default Toothpick uses reflection to retrieve factories and member injectors. But a more advanced configuration allows to gain more speed. See [configurations](https://github.com/stephanenicolas/toothpick/wiki/Configurations) for a detailed benchmark.
 
