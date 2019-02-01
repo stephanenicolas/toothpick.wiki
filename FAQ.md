@@ -56,7 +56,7 @@ We have also investigated other techniques like byte code weaving, AST manipulat
 
 So, we ended up creating Toothpick. And we like it a lot and are happy to publish it as an Open Source project: 
 * Toothpick is [fast](https://github.com/stephanenicolas/toothpick/wiki/Benchmark), not as fast as Dagger 1 & 2 with large number of injections because it's runtime based, but much faster than Guice / RoboGuice. And even faster than the daggers in some cases.
-* Toothpick doesn't use reflection at all
+* Toothpick uses reflection in a minimal way. Exactly in the same way as butterknife or Dagger. Reflection is only used to load classes that is not very impacting on the Android JVM.
 * Toothpick aims to be as simple as Guice, it's syntax is a charm, it has few rules.
 * Toothpick exposes scopes clearly, which makes it very powerful at a conceptual level. It is very well suited to work with context aware frameworks like web frameworks or android,
 * Toothpick scopes make it easier to use advanced programming techniques like MVP on Android, or a set of shared objects in scopes that span over multiple activities,
