@@ -22,6 +22,8 @@ Toothpick.setConfiguration(Configuration.forProduction())
 
 ### Reflection
 
+**Only applies to TP 1.X. TP 2 use reflection only.**
+
 Toothpick is completely reflection free. But not by default. 
 
 By default Toothpick will use a very limited amount of reflection to:
@@ -54,18 +56,3 @@ The solution to this issue can actually be split into 2 parts: detection and fix
 
 * Fixing the issue is mostly about detecting that an activity has been destroyed prior to using it as a key to open a scope. 
 * Detecting this kind of problems can be hard as a leak detector will simply report the activity being leaked but doesn't explain when this happens. To assist developers with this issue, we provide this configuration option that allows to detect the creation of scopes that are not linked to the application scope and thus create secondary root scopes. 
-
-### Benchmark of reflection vs registries
-
-On a Nexus 5, running Android 6.0.1, we have benchmarked the following performances when accessing and creating an instance of a Factory. 
-
-|#of factories|Registries|Reflection|
-|-----|---------|---------|
-|  100|0.6 ms   |4 ms     | 
-|1000 |4.6 ms   | 29.7 ms | 
-|51120|102 ms   |1130 ms  | 
-
-Thus, Toothpick offers a mechanism to also bypass reflection when creating factories. Reflection is offered as an easy way to configure Toothpick, but applications looking for more speed should use registries.
-
-## Links
-* [Factories & Member Injectors Registries](https://github.com/stephanenicolas/toothpick/wiki/Factory-and-Member-Injector-registries). 
