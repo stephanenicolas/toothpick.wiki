@@ -1,5 +1,7 @@
 # How fast is Toothpick ?
 
+**These benchmarks were captured using 1.X.**
+
 For sure, that is an important question: **how does Toothpick compare to other DI libraries, and especially the Daggers ?**
 
 In order to clearly compare the performances of Toothpick, we have setup an experiment, derived from the experiment of [NimbleDroid](http://blog.nimbledroid.com/2016/03/07/performance-of-dependency-injection-libraries.html). This experiment emphasizes startup times, with a large number of injections.
