@@ -174,13 +174,11 @@ class FooChild extends Foo {
 In this case
 * the member injector of `FooChild` will use the member injector of `Foo`. Any instance of `FooChild` will be injected both by the member injector of `FooChild` AND by the member injector of `Foo`.
 * this mechanism takes into account the overrides of methods: an injected method that overrides an injected method will only be called once by Toothpick, it is the responsibility of the developer to consider invoking the super version of this method or not.
+* inheritance is also supported across modules.
 
 ### Factories & Member Injectors lookup
 
-Once Toothpick will generate the factories and member injectors, it will need to use them at runtime. Using default [configurations](https://github.com/stephanenicolas/toothpick/wiki/Configurations), Toothpick will use reflection to load factories and member injectors.
-
-Nevertheless, Toothpick is able to work without using reflection at all. In this case, it cannot rely on `Class.forName("Foo$$Factory")` to find the factory class. Toothpick will then use registries to locate both the factories and member injectors. 
+Once Toothpick will generate the factories and member injectors, it will need to use them at runtime.
 
 ## Links
-* [Factories & Member Injectors Registries](https://github.com/stephanenicolas/toothpick/wiki/Factory-and-MemberInjector-registries). 
 * [Configurations](https://github.com/stephanenicolas/toothpick/wiki/Configurations). 
