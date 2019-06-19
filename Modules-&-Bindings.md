@@ -95,9 +95,19 @@ package my;
 to use these bindings, one would use
 ```java
 @Inject IFoo foo; //use the unnamed binding
+@Inject @Named("name) IFoo foo; //use the unnamed binding
 scope.getInstance(IFoo.class, "name") // named binding, with name "name"
 @Inject @my.MyAnnotation IFoo foo; // named binding, with name "@my.MyAnnotation"
 scope.getInstance(IFoo.class, "my.MyAnnotation") // named binding, with name "@my.MyAnnotation"
+```
+
+Note that in kotlin, names and scope annotations must use the kotlin `field` qualifier to state that a property's field is annotated:
+```kotlin
+@Inject lateinit var IFoo foo; //use the unnamed binding
+@Inject @field:Named("name) lateinit var IFoo foo; //use the unnamed binding
+scope.getInstance(IFoo::class.java, "name") // named binding, with name "name"
+@Inject @field:my.MyAnnotation IFoo foo; // named binding, with name "@my.MyAnnotation"
+scope.getInstance(IFoo::class.java, "my.MyAnnotation") // named binding, with name "@my.MyAnnotation"
 ```
 
 ## Bindings, instance creations and injections
