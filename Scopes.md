@@ -101,8 +101,8 @@ Note: when using `openScope`, a developer can never know if such a scope already
 The methods to open and close scopes take a parameter : the scope name, not the scope object itself. A scope name can be any object. We highly recommend, when an object has a life cycle and an associated scope, to use this object directly as the name of its associated scope.
 
 ````java
-TP.openScope(activity);
-TP.closeScope(activity);
+Toothpick.openScope(activity);
+Toothpick.closeScope(activity);
 ````
 
 ## Links
