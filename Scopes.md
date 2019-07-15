@@ -90,11 +90,20 @@ Toothpick.openScopes(application, service1);
 ToothPick.openScopes(application, service2);
 ``` 
 
-It's intuitive to use the objects having a life cycle as names. When the object starts its life cycle, create a scope `Toothpick.openScope(object)` and when the object dies, close its associated scope `Toothpick.closeScope(object)`. These object are generally not created by a DI framework, but can be injected and be an entry point of a dependency injection graph. 
+It's intuitive to use the objects having a life cycle as names. When the object starts its life cycle, create a scope `Toothpick.openScope(scopeName)` and when the object dies, close its associated scope `Toothpick.closeScope(scopeName)`. These object are generally not created by a DI framework, but can be injected and be an entry point of a dependency injection graph. 
 
 Opening multiple scopes is possible, the opened scopes will then be the children from each other, in left-to-right order. This method will return the last open scope.
 
 Note: when using `openScope`, a developer can never know if such a scope already existed or not. If a scope by this name already existed, it is returned, otherwise, it is created. This feature enables advanced programming techniques when used together with [scope annotations](https://github.com/stephanenicolas/toothpick/wiki/Scope-Annotations).
+
+## A small note on opening & closing
+
+The methods to open and close scopes take a parameter : the scope name, not the scope object itself. A scope name can be any object. We highly recommend, when an object has a life cycle and an associated scope, to use this object directly as the name of its associated scope.
+
+````java
+TP.openScope(activity);
+TP.closeScope(activity);
+````
 
 ## Links
 
