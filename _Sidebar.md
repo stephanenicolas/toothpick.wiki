@@ -4,6 +4,7 @@ Key Concepts
 * [Modules & Bindings](https://github.com/stephanenicolas/toothpick/wiki/Modules-&-Bindings)
 * [Scoped & Unscoped Bindings](https://github.com/stephanenicolas/toothpick/wiki/Scoped-&-Unscoped-Bindings)
 * [Scope Annotations](https://github.com/stephanenicolas/toothpick/wiki/Scope-Annotations)
+* [Releasable Singletons](https://github.com/stephanenicolas/toothpick/wiki/Releasable-Singletons)
 * [Scope Resolution](https://github.com/stephanenicolas/toothpick/wiki/Scope-Resolution)
 * [Factories & Member Injectors](https://github.com/stephanenicolas/toothpick/wiki/Factories-and-Member-Injectors)
 * [Unit Testing](https://github.com/stephanenicolas/toothpick/wiki/Unit-Testing)
