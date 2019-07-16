@@ -1,5 +1,30 @@
 A scope is one of the most important concept in Toothpick. It is actually important in Dependency Injection (DI) at large but Toothpick clearly exposes it to developers.
 
+## What is a scope ? 
+
+When reading the [JSR 330 specifications](https://www.jcp.org/en/jsr/detail?id=330), it's not very clear what a [scope](https://docs.oracle.com/javaee/6/api/javax/inject/Scope.html) is. 
+
+In toothpick, and especially in TP 3, scopes are more stricly defined. Scopes are a tool to organize memory when an application is running. A scope is a space in memory that is associated to a duration, it has a lifecycle. Scopes make sure that you can fully garbage collect all things created in a given part of then memory when they are not needed anymore. Scopes also enforce design between different parts of an application, and prevent memory leaks.
+
+Let's take an example on Android. On Android, an instance of the application class exists as soon and as long as your app is running. When the app will run = when the instance of the application lives, multiple activities will live and die. 
+
+````
+   -----------------------------------------
+   |         Application lives             |
+   -----------------------------------------
+   -------------------- --------------------
+   | Activity 0 lives | | Activity 1 lives |
+   -------------------- --------------------
+````
+
+In the app above, it would be very convenient to create a space in memory for what belongs to the application, and a space in memory for what belongs to each activity. It would:
+* make sure that things that belong to the application do not know about activities. If they would, it would leak an activity, preventing it from being garbage collected after it is not displayed anymore on screen.
+* let the activity use things associated to the application, there is no issue there. Such entities do always exist when the activity is alive.
+* allow to garbage collect all things related to each activity when they are closed.
+* enforce the isolation of activities with respect to each other. The only dependencies they can share in this case, are related to the application.
+
+Scopes do exactly that. A typical Android app using TP will create a scope for the application instance, and one for each activity. And the concept can be pushed much further, one can create as many scopes as you want in TP.
+
 ## Scopes, instances creation and injections
 
 In Toothpick, injections and instances creation always take place within a given scope. 
@@ -40,7 +65,7 @@ class Foo {
 scope.getInstance(Foo.class);
 ```
 
-The statement above is also an entry point of a dependency graph in Toothpick. It will create an instance of the class `Foo` and inject all its members as in the previous injection example. The creation of the instance of `Foo` will use the `@Inject` annotated constructor and all required parameters, if any, will also be created within the scope `scope`.
+The statement above is also an entry point of a dependency graph in Toothpick. It will create an instance of the class `Foo` and inject all its members in the same way as in the previous injection example. The creation of the instance of `Foo` will use the `@Inject` annotated constructor and all required parameters, if any, will also be created within the scope `scope`.
 
 > ***If Toothpick creates an instance, it will always inject its dependencies.***
 
@@ -48,13 +73,13 @@ The statement above is also an entry point of a dependency graph in Toothpick. I
 
 A scope contains bindings & scoped instances :
 * **a binding** : is way to express that a class (or interface) `IFoo` is associated to an implementation `Foo`, which we denote `IFoo --> Foo`. It means that writing `@Inject IFoo a;` will return a `Foo`. Bindings are valid for the scope where there are defined, and are inherited by children scopes. Children scopes can also override any binding inherited from of a parent. 
-* **scoped instances** : a scoped instance is an instance that is reused for all injections of a given class. Scoped instances are "singletons" in their scope, and are visible to children scopes. 
+* **scope singletons** : a scope singleton is an instance that is reused for all injections of a given class in a given scope. Scope singletons are "singletons" in their scope, and are visible to children scopes. (Note that this is really emphasized in TP3.)
 
-Not all bindings create scoped instances. Binding `IFoo.class` to `Foo.class` will not create scoped instances. Instead, every time we inject `@Inject IFoo iFoo`, a new instance of `Foo.class` will be created, there will be no recycled instance. 
+Not all bindings create scope singletons. Binding `IFoo.class` to `Foo.class` will not create a scope singleton. Instead, every time we inject `@Inject IFoo iFoo`, a new instance of `Foo.class` will be created, there will be no recycled instance, no singleton of `Foo`. 
 
-In the same way, if we bind `IFoo.class` to a `Provider<IFoo>` instance, it means that a new instance of `IFoo` be created every time we inject `@Inject IFoo iFoo` from this scope and children scopes. Note that in the case of the provider, the provider itself is scoped = recycled, not the instances it produces. 
+In the same way, if we bind `IFoo.class` to a `Provider<IFoo>` instance, it means that a new instance of `IFoo` be created every time we inject `@Inject IFoo iFoo` from this scope and children scopes. Note that in the case of a provider, the provider itself could be a singleton or not, same goes for the instanes it produces. This can be fine customized when defining a binding. 
 
-Finally, some bindings are implicitly scoped. For instance, binding `Foo.class` to an instance of `Foo` implicitly tells Toothpick to recycle this instance every time we inject `@Inject Foo foo`, in this scope and its children scopes.
+Finally, some bindings are implicitly singletons. For instance, binding `Foo.class` to an instance of `Foo` implicitly tells Toothpick to recycle this instance every time we inject `@Inject Foo foo`, in this scope and its children scopes.
 
 ## The scope Tree and the `Toothpick` class
 
@@ -70,6 +95,7 @@ Activity Scope     \   Service 2 Scope
     /          Service1 Scope
    /
 Fragment Scope
+
 ```
 With the scope tree, Toothpick is a DI framework that exposes 2 DAGs (which makes it a square dag :P) : 
 * the DAG of injections (class `A` uses an injected dependency `B`)
@@ -90,11 +116,11 @@ Toothpick.openScopes(application, service1);
 ToothPick.openScopes(application, service2);
 ``` 
 
-It's intuitive to use the objects having a life cycle as names. When the object starts its life cycle, create a scope `Toothpick.openScope(scopeName)` and when the object dies, close its associated scope `Toothpick.closeScope(scopeName)`. These object are generally not created by a DI framework, but can be injected and be an entry point of a dependency injection graph. 
+It's intuitive to use the objects having a life cycle as names. When the object starts its life cycle, create a scope `Toothpick.openScope(scopeName)` and when the object dies, close its associated scope `Toothpick.closeScope(scopeName)`. These objects are generally not created by a DI framework, but can be injected and be an entry point of a dependency injection (sub)graph. 
 
-Opening multiple scopes is possible, the opened scopes will then be the children from each other, in left-to-right order. This method will return the last open scope.
+Opening multiple scopes is possible, the opened scopes will then be children from each other, in left-to-right order. This method will return the last open scope.
 
-Note: when using `openScope`, a developer can never know if such a scope already existed or not. If a scope by this name already existed, it is returned, otherwise, it is created. This feature enables advanced programming techniques when used together with [scope annotations](https://github.com/stephanenicolas/toothpick/wiki/Scope-Annotations).
+Note: when using `openScope`, it will always work whether or not such a scope already existed. If a scope by this name already existed, it is returned, otherwise, it is created. This feature enables advanced programming techniques when used together with [scope annotations](https://github.com/stephanenicolas/toothpick/wiki/Scope-Annotations).
 
 ## A small note on opening & closing
 
