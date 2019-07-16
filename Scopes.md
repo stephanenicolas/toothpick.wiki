@@ -6,7 +6,7 @@ When reading the [JSR 330 specifications](https://www.jcp.org/en/jsr/detail?id=3
 
 In toothpick, and especially in TP 3, scopes are more stricly defined. Scopes are a tool to organize memory when an application is running. A scope is a space in memory that is associated to a duration, it has a lifecycle. Scopes make sure that you can fully garbage collect all things created in a given part of then memory when they are not needed anymore. Scopes also enforce design between different parts of an application, and prevent memory leaks.
 
-Let's take an example on Android. On Android, an instance of the application class exists as soon and as long as your app is running. When the app will run = when the instance of the application lives, multiple activities will live and die. 
+Let's take an example on Android. On Android, an instance of the application class exists as soon and as long as your app is running. While the app will run = while the instance of the application lives, multiple activities will live and die. 
 
 ````
    -----------------------------------------
