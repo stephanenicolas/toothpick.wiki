@@ -18,3 +18,8 @@ In both cases, it is the entire responsibility of the developer to make sure tha
 singletons prevent their garbage collection. If it would happen, the scope would contain 2 instances of the `singleton`.
 
 Generally speaking, releasable singletons are very convenient for stateless classes. They allow to gain speed by recycling an instance of such a class, and preventing the creation of similar objects, while still allowing to release the RAM that they are using.
+
+## Links
+
+* [Scopes & Bindings]((https://github.com/stephanenicolas/toothpick/wiki/Scope-&-Bindings))
+* [Scope Annotations](https://github.com/stephanenicolas/toothpick/wiki/Scope-Annotations)
