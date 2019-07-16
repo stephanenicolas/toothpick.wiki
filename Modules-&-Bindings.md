@@ -1,4 +1,4 @@
-Modules define bindings. In TP 3, bindings can be expressed both programmatically via bindings or via annotations (see [Scope Annotations]). Both are equivalent.
+Modules define bindings. In TP 3, bindings can be expressed both programmatically via bindings or via annotations (see [Scope Annotations](https://github.com/stephanenicolas/toothpick/wiki/Scope-Annotations)). Both are equivalent.
 
 ## Setting up bindings in a scope
 Setting up the bindings in a scope is performed via installation of modules in a scope. A module defines a set of  bindings. 
@@ -174,4 +174,5 @@ Scope S0 : Scope.class --> S0
 ## Links
 
 * [[Scopes]]
+* [Scope Annotations](https://github.com/stephanenicolas/toothpick/wiki/Scope-Annotations)
 * [Scoped & Unscoped Bindings](https://github.com/stephanenicolas/toothpick/wiki/Scoped-&-Unscoped-Bindings)
