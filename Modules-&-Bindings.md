@@ -73,22 +73,22 @@ The name used to qualify an injection or a binding can be either:
 * a string
 * an annotation class
 
-> ***Using an annotation class as a qualifier is the exact same thing as using a string with the value of the Fully Qualified Name of the annotation.***
+> ***Using an annotation class as a qualifier is the exact same thing as using a string with the value of the canonical name (~Fully Qualified Name) of the annotation class.***
 
 Qualified injections can be used when injecting : 
 * fields
 * methods or constructor parameters
-* dynamically, via `scope.getInstance(Foo.class, "name")`
+* programmatically, via `scope.getInstance(Foo.class, "name")`
 
 Example : 
 ```java
-bind(IFoo.class).toInstance(new Foo()) // un named binding
+bind(IFoo.class).toInstance(new Foo()) // unnamed binding
 bind(IFoo.class).withName("name").toInstance(new Foo()) // named binding, with name "name"
 bind(IFoo.class).withName(my.MyAnnotation.class).toInstance(new Foo()) // named binding, with name "@my.MyAnnotation"
 bind(IFoo.class).withName("my.MyAnnotation").toInstance(new Foo()) // named binding, with name "my.MyAnnotation"
 //the 2 last bindings are equivalent and require the annotation :
 package my;
-@Qualifier
+@Qualifier //this annotation is needed to define a qualifier
 @interface MyAnnotation {}
 ```
 
@@ -97,8 +97,8 @@ to use these bindings, one would use
 @Inject IFoo foo; //use the unnamed binding
 @Inject @Named("name) IFoo foo; //use the unnamed binding
 scope.getInstance(IFoo.class, "name") // named binding, with name "name"
-@Inject @my.MyAnnotation IFoo foo; // named binding, with name "@my.MyAnnotation"
-scope.getInstance(IFoo.class, "my.MyAnnotation") // named binding, with name "@my.MyAnnotation"
+@Inject @my.MyAnnotation IFoo foo; // named binding, with name "my.MyAnnotation"
+scope.getInstance(IFoo.class, "my.MyAnnotation") // named binding, with name "my.MyAnnotation"
 ```
 
 Note that in kotlin, names and scope annotations must use the kotlin `field` qualifier to state that a property's field is annotated:
@@ -118,22 +118,22 @@ A good rule to remember is :
 > ***As soon as Toothpick creates an object, its dependencies will be injected.***
 
 which also implies that :
-> ***As soon as a developer creates an object with Toothpick, she has to take care of injecting this object dependencies.***
+> ***As soon as a developer creates an object with Toothpick, she has to take care of injecting this object's dependencies.***
 
 This means that if we define the class : 
 ```java
 class Foo {
-  @Inject Scope s;
+  @Inject Bar b;
 }
 ```
 
 In the cases 1, 3 and 5, all instances of `Foo` that are created during injection by Toothpick will themselves be injected. All injected methods and fields will be called/assigned and their annotated constructor or the default constructor will be used to create the instances of `Foo`.
 
-In the case 2 and 4, the developer will have to assign the field `s` to a scope, the developer can do it manually or by asking Toothpick to do it : `Toothpick.inject(foo, s)`. 
+In the case 2 and 4, the developer will have to assign the field `bar` to an instance of `Bar`, the developer can do it manually or by asking Toothpick to do it : `Toothpick.inject(foo, scope)`. 
 
 ## Binding overrides in children scopes
 
-By default, scopes use the bindings defined in parent scopes. But they are allowed to override them. Such an override will impact the scope itself and its own children, hiding the binding defined in the parent.
+By default, scopes use the bindings defined in parent scopes. But they are allowed to override them. Such an override will impact the scope itself and its own children, hiding the binding defined in its parent.
 
 Here is an example : 
 ```
@@ -171,8 +171,21 @@ Scope S0 : Scope.class --> S0
   Scope S1 : Scope.class --> S1
 ```
 
+## Binding Fluent API
+
+In TP3, the binding definition language has been largely enhanced. It is now a fluent API and gives a developer as much granularity as using scope annotations. Bindings can:
+* create new instances every time, this is the default behavior.
+* create singletons using `.singleton()`
+* create releasable singletons using `.singleton().releasable()`
+* create singletons from a provider using `.ProvidesSingleton()`
+* create releasable singletons from a provider using `.providesSingleton().providesReleasable()`
+* a provider itself can also be a singleton or a releasable singleton by using `.singleton()` or `.singleton().releasable` on a provider binding.
+
+Releasable singletons will be discussed in [section Releasable Singletons](https://github.com/stephanenicolas/toothpick/wiki/Releasable-Singletons), while scope annotations are discussed in [section Scope Annotations](https://github.com/stephanenicolas/toothpick/wiki/Scope-Annotations)
+
 ## Links
 
 * [[Scopes]]
 * [Scope Annotations](https://github.com/stephanenicolas/toothpick/wiki/Scope-Annotations)
+* [Releasable Singletons](https://github.com/stephanenicolas/toothpick/wiki/Releasable-Singletons)
 * [Scoped & Unscoped Bindings](https://github.com/stephanenicolas/toothpick/wiki/Scoped-&-Unscoped-Bindings)
