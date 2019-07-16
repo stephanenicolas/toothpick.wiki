@@ -21,5 +21,5 @@ Generally speaking, releasable singletons are very convenient for stateless clas
 
 ## Links
 
-* [Modules & Bindings]((https://github.com/stephanenicolas/toothpick/wiki/Modules-&-Bindings))
+* [Modules & Bindings](https://github.com/stephanenicolas/toothpick/wiki/Modules-&-Bindings)
 * [Scope Annotations](https://github.com/stephanenicolas/toothpick/wiki/Scope-Annotations)
