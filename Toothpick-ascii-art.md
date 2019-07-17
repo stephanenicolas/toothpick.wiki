@@ -5,11 +5,11 @@ This page summarizes the ascii art language we have developed. We suggest develo
 ```
 //a typical Toothpick scope tree during the execution of an Android app.
 
-       application = @Singleton          // a scope by the name 'application', 
-          /             |   \            //bound to @Singleton (scope annotation)
+       application = @RootScope          // a scope by the name 'application', 
+          /             |   \            //bound to @RootScope (scope annotation)
          /              |    \  
         /               |     \
- @PresenterSingleton    |      \         //a scope by the name & bound to @PresenterSingleton
+ @PresenterScope        |      \         //a scope by the name & bound to @PresenterScope
           /             |       \
          /              |      Service 2 // a scope by the name 'service 2'
         /            Service 1  
@@ -24,20 +24,16 @@ Fragment 1 : IFoo --> Foo                  //an unscoped binding of `IFoo` to `F
 Bindings can be represented graphically too : 
 ```
 //unscoped bindings
-bind(IFoo.class).to(Foo.class);  // IFoo --> Foo
-bind(IFoo.class).toInstance(new Foo()); //  IFoo --> new Foo or alternative below
-bind(IFoo.class).toProvider(FooProvider.class); // IFoo --> P<Foo>
-bind(IFoo.class).toProviderIstance(new FooProvider()); // IFoo --> new P<Foo> or alternative below
 bind(Foo.class); // Foo --> Foo
 
 //scoped bindings
-bind(IFoo.class).to(Foo.class).instancesInScope();  // IFoo --> (Foo)
-bind(IFoo.class).to(Foo.class).singletonInScope();  // IFoo --> (new Foo)
+bind(IFoo.class).to(Foo.class);  // IFoo --> (Foo)
+bind(IFoo.class).to(Foo.class).singleton();  // IFoo --> (new Foo)
 bind(IFoo.class).toInstance(new Foo()); //  IFoo --> (new Foo) or alternative above
-bind(IFoo.class).toProvider(FooProvider.class).instancesInScope(); // IFoo --> (P<Foo>)
-bind(IFoo.class).toProvider(FooProvider.class).singletonInScope(); // IFoo --> (new P<Foo>)
-bind(IFoo.class).toProvider(FooProvider.class).providesSingletonInScope(); // IFoo --> (P<new Foo>)
-bind(IFoo.class).toProviderInstance(new FooProvider()).providesSingletonInScope(); // IFoo --> (new P<new Foo>) or alternative above
-bind(Foo.class).instancesInScope(); // Foo --> (Foo)
-bind(Foo.class).singletonInScope(); // Foo --> (new Foo)
+bind(IFoo.class).toProvider(FooProvider.class); // IFoo --> (P<Foo>)
+bind(IFoo.class).toProvider(FooProvider.class).singleton(); // IFoo --> (new P<Foo>)
+bind(IFoo.class).toProvider(FooProvider.class).providesSingleton(); // IFoo --> (P<new Foo>)
+bind(IFoo.class).toProviderInstance(new FooProvider()).providesSingleton().singleton() // IFoo --> (new P<new Foo>) or alternative above
+bind(Foo.class); // Foo --> (Foo)
+bind(Foo.class).singleton() // Foo --> (new Foo)
 ```
