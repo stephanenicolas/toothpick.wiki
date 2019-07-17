@@ -2,12 +2,21 @@ In toothpick there are 2 kinds of bindings :
 * unscoped bindings 
 * scoped bindings
 
-In the 2 following sections, we will use a common example class and see how scoped and unscoped bindings differ when injecting them : 
+## Unscoped Bindings 
 
+If we don't define any binding for ``Foo`, it is still possible to inject it (`@Inject Foo foo`). This is a simple binding `Foo --> Foo`, which is not scoped. An unscoped binding expresses no constraints on the creation of the `Foo` instances, as opposed to a scoped binding (see below). An unscoped binding is said to belong to all scopes.
+It is only possible to create unscoped bindings via annotations, more precisely via both the absence of any scope annotation and the absence of programmatic bindings (installed via modules).
+
+***A unscoped binding is the same as defining this binding in every single scope of your app.***
+
+In this case, any scope can use `@Inject Foo`, you can also use `scope.getInstance(Foo.class)` with any scope. The current scope will always be used to produce a `Foo` instance, and its dependencies (unless they are scoped, which is quite a smell that `Foo` itself should be scoped).
+
+### Examples of unscoped bindings: 
+
+Let's consider the 2 classes: 
 ```java
 class A {
-  @Inject IFoo foo1;
-  @Inject IFoo foo2;
+  @Inject Foo foo;
 }
 
 class Foo {
@@ -15,83 +24,67 @@ class Foo {
 }
 ```
 
-## Unscoped Bindings 
-
-`bind(IFoo.class).to(Foo.class)` is a simple association `IFoo --> Foo`. An unscoped binding expresses no constraints on the creation of the `Foo` instances, as opposed to a scoped binding. An unscoped binding is said to belong to a given scope (in which it will be installed via a Module).
-
-Basically, when a scope defines `bind(IFoo.class).to(Foo.class)`, it means that in this scope and its children scopes : `@Inject IFoo foo` will return a `Foo`.
-
-### Examples of unscoped bindings: 
-
 The scope tree used in this example will be : 
 ```
 Scope s0 : Scope --> S0
   \
    \
-  Scope S1 : Scope --> S1 & IFoo --> Foo
+  Scope S1 : Scope --> S1 
     \
      \
     Scope S2 : Scope --> S2
+
+And the unscoped binding: Foo --> Foo
 ```
 (Remember that the binding of class `Scope` is always overridden by all scopes.) 
 
 Then using the classes `A` & `Foo` & the scope tree defined above, we would have : 
-* `Toothpick.inject(new A(), S0)` : There is no binding to inject `IFoo` as the binding is only defined in child scope S1. The injection of `new A()` in `S0` will fail with an appropriate error message.
-* `Toothpick.inject(new A(), S1)` : The injection of `new A()` in `S1` will result in the following : 
- * `a.foo1` will be an instance of `Foo`;
- * `a.foo2` will be an instance of `Foo`, different from `a.foo1`;
- * `a.foo1.scope` &  `a.foo2.scope` will be `S1`.
-* `Toothpick.inject(new A(), S2)` : The injection of `new A()` in `S2` will result in the following : 
- * `a.foo1` will be an instance of `Foo`;
- * `a.foo2` will be an instance of `Foo`, different from `a.foo1`;
- * `a.foo1.scope` & `a.foo2.scope` will be `S2`.
+* `Toothpick.inject(new A(), S0)` : 
+  * `a.foo` will be created in `S0`, as well as all dependencies of `Foo`
+  * `a.foo.scope` will be `S0`.
+* `Toothpick.inject(new A(), S1)` : 
+ * `a.foo` will be an instance of `Foo`, different from above;
+ * `a.foo` will be created in `S1`, as well as all dependencies of `Foo`.
+ * `a.foo.scope` will be `S1`.
+* `Toothpick.inject(new A(), S2)` : 
+ * `a.foo` will be an instance of `Foo`, different from above;
+ * `a.foo` will be created in `S2`, as well as all dependencies of `Foo`.
+ * `a.foo.scope` will be `S2`.
+
+Note on TP implementation: unscoped bindings are implemented using a static binding map in TP, this allows to reuse their factories and avoids to pay the price of creating these factories. But this has no implication at a conceptual level: an unscoped binding belong to every single scope. 
 
 ## Scoped Bindings
 
-A binding is scoped when we call one of its method `xxxInScope()`: 
+A binding is scoped when we define programmatically a binding and install via a module OR when we use scope annotations: 
 
-* instancesInScope()
-* singletonInScope()
-* providesSingletonInScope()
+* `bind(Foo.class)`
+* `bind(IFoo.class).to(Foo.class)...`
+* `bind(IFoo.class).toProviderInstance(new FooProvider())...`
+* `bind(IFoo.class).toProvider(FooProvider.class)...`
 
-All together these methods provide a feature rich API that lets developers have fine grained control over the way instances are created and recycled during injection. 
+All of these bindings, when installed in a module are scoped and belong to the scope where the module is installed. These methods provide a feature rich API that lets developers have fine grained control over the way instances are created and recycled during injection. 
 
-First, let's highlight an important property of bindings that are not scoped:
- `bind(IFoo.class).to(Foo.class)` is defined in a module that will be installed in a Scope `S1`. However, the instance `Foo` will not be created using that Scope `S1`, but the scope that is used to get the instance `S2`: `s2.getInstance(IFoo.class)`. 
-
-On the opposite, the `xxxInScope()` methods will ensure that the scope used to create instances of `IFoo` will be the  one where the binding is defined, and not the current scope. 
-
-Here is the exact meaning of these methods: 
-
-* `bind(IFoo.class).to(Foo.class).instancesInScope()` 
-express more than the simple association `IFoo --> Foo`. Such a scoped bindings means : 
-  * there is an association `IFoo --> Foo`, in the same way as an unscoped binding does;
-  * AND the instance of `Foo` will be created inside the scope that defines this binding. All the dependencies of `Foo` will have to be found at runtime in the scope where the binding is scoped or in its parent scopes.
-
-* `bind(IFoo.class).to(Foo.class).singletonInScope()` 
-express more than the simple association `IFoo --> Foo`. Such a scoped bindings means : 
-  * same as `instancesInScope()`
-  * AND the same instance of `Foo` is recycled/reused for each injection of `IFoo` 
-
-* `bind(IFoo.class).toProvider(FooProvider.class).providesSingletonInScope()` 
-express more than the simple association `IFoo --> Foo`. Such a scoped bindings means : 
-  * same as `singletonInScope()`, but applied to the object provided by the providers. The provider will provide only one instance of `IFoo`, and it will be created inside the scope where the binding is defined.
-
-
-A scoped binding is said to be scoped in a given scope. We note scoped bindings in the following ways:
-* `instancesInScope()` scoped bindings are noted `IFoo --> (Foo)` with the target of the binding in parenthesis; 
-* `singletonInScope()` scoped bindings are noted `IFoo --> (new Foo)`;
-* `providesSingletonInScope()` scoped bindings are noted `IFoo --> (P<new Foo>)`.
+Note that the fluent binding API offers the exact same granularity and expressivity as using annotations. 
 
 ### Examples of scoped bindings: 
 
+Let's consider the 2 classes:
+```java
+class A {
+  @Inject IFoo foo;
+}
+
+class Foo {
+  @Inject Scope s;
+}
+```
 
 The scope tree used in this example will be : 
 ```
 Scope s0 : Scope --> S0
   \
    \
-  Scope S1 : Scope --> S1 & IFoo --> S(Foo)  // <-- scoped singleton binding
+  Scope S1 : Scope --> S1 & IFoo --> S(new Foo)  // <-- scoped singleton binding
     \
      \
     Scope S2 : Scope --> S2
@@ -99,19 +92,20 @@ Scope s0 : Scope --> S0
 (Remember that the binding of class `Scope` is always overridden by all scopes.) 
 
 Then using the classes `A` & `Foo` & the scope tree defined above, we would have : 
-* `Toothpick.inject(new A(), S0)` : There is no binding to inject `IFoo` as the binding is only defined in child scope S1. The injection of `new A()` in `S0` will fail with an appropriate error message.
-* `Toothpick.inject(new A(), S1)` : The injection of `new A()` in `S1` will result in the following : 
- * `a.foo1` will be an instance of `Foo`;
- * `a.foo2` will be the same instance of `Foo` as `a.foo1`;
- * `a.foo1.scope` &  `a.foo2.scope` will be `S1`.
-* `Toothpick.inject(new A(), S2)` : The injection of `new A()` in `S2` will result in the following : 
- * `a.foo1` will be an instance of `Foo`;
- * `a.foo2` will be the same instance of `Foo` as `a.foo1`, and the same instance as when `A` was injected in `S1`.
- * `a.foo1.scope` &  `a.foo2.scope` will be `S1`.
+* `Toothpick.inject(new A(), S0)` : 
+  * A cannot be instantiated because its dependency `IFoo` has no binding in S0 or a parent of S0.
+* `Toothpick.inject(new A(), S1)` : 
+ * `a.foo` will be an instance of `Foo`;
+ * `a.foo` will be created in `S1`, as well as all dependencies of `Foo`.
+ * `a.foo.scope` will be `S1`.
+* `Toothpick.inject(new A(), S2)` : 
+ * `a.foo` will be an instance of `Foo`, same instance as above;
+ * `a.foo` will be created in `S1`, as well as all dependencies of `Foo`.
+ * `a.foo.scope` will be `S1`.
 
-The last line `a.foo1.scope = a.foo2.scope  = S1` is the most important.
+The instance of `A` itself is created in the current scope. But `Foo` is always created in `S1` because it's the only scope that defines a binding for it. And because it is a singleton, the same instance is always returned.
 
-Defining a scoped binding `IFoo --> (Foo)` means that `Foo`, the target of the injection, must fulfill all its dependencies in the scope where it is scoped or the parents of this scopes OR the dependencies should be unscoped.
+Defining a scoped binding `IFoo --> (Foo)` means that `Foo`, the target of the injection, must fulfill all its dependencies in the scope where it is scoped or the parents of this scope OR these dependencies should be unscoped.
 
 ```
 //space of creation of Foo instances in the case of a scoped binding in S1.
@@ -129,16 +123,11 @@ All the bindings defined in children scopes of S1 are not taken into account : `
 
 Toothpick will enforce this constraint and will check that a scoped binding doesn't require any dependency that is scoped in a children scope.
 
-## Which bindings can be scoped ?
+## Final note
 
-In a module, not all bindings can be scoped. Only the bindings that imply that Toothpick will need a scope to create instances can be scoped. 
+Use scoping to create specific memory spaces that can be garbage collected (by closing the scope). Use them to enforce design constraint: scope dependencies to clearly mark the scope to which they belong. 
 
-```java
-bind(IFoo.class).to(Foo.class); // can be scoped
-bind(IFoo.class).to(new Foo()); // cannot be scoped (it is indeed scoped)
-bind(IFoo.class).toProvider(FooProvider.class); // can be scoped, will scope both the provider and produced instances
-bind(IFoo.class).toProvider(new FooProvider()); // can be scoped (the provider is always scoped, but the provided can also be scoped)
-bind(Foo.class); // can be scoped
+Use unscoped bindings when the above doesn't apply, for instance for util classes used everywhere throughout the app. Note that unscoped bindings cannot create singletons, hence they cannot leak their instances.
 ```
 
 ## Links
