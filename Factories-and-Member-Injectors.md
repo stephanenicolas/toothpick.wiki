@@ -65,7 +65,7 @@ Then Toothpick will create a factory:
 
 ## Factories and scopes 
 
-When a class is annotated with a custom [scope annotation](https://github.com/stephanenicolas/toothpick/wiki/Scope-annotations), the generated factory will be scoped. You will need to pass extra annotation processor parameters to TP for this to work, see section [[Annotation Processor parameters]].
+When a class is annotated with a custom [scope annotation](https://github.com/stephanenicolas/toothpick/wiki/Scope-annotations), the generated factory will be scoped. You will need to pass extra annotation processor parameters to TP for this to work, see section [[Annotation processor options]].
 
 Example:
 ```java
