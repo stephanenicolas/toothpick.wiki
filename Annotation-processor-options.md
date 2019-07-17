@@ -13,15 +13,15 @@ Example : `-Atoothpick_excludes="java.*,android.*"`
 
 This option can be used to let Toothpick know about custom scope annotation classes.
 
-This way, factories can be created for the classes annotated with these custom annotations without the need of containing any @Inject annotated member or constructor. The same way it happens for @Singleton and @ProvidesSingletonInScope. 
+This way, factories can be created for the classes annotated with these custom annotations without the need of containing any `@Inject` annotated members or constructors. The same way it happens for `@Singleton` and `@ProvidesSingleton`. 
 
 If you use custom scope annotations, it is a good practice to always use this option so that developers can use the new scope annotation in a very free way without having to consider the annotation processing internals.
 
 Custom scope annotations are expressed as a comma separated list.
 
-Example : `-Atoothpick_annotations="com.bar.ActivitySingleton,com.bar.PresenterSingleton"`
+Example : `-Atoothpick_annotations="com.bar.ActivityScope,com.bar.PresenterScope`
 
-## The options bellow only apply to TP 1.X. TP 2 does not use registries anymore.
+## The options bellow only apply to TP 1.X. TP 2 & 3 do not use registries anymore.
 
 ### toothpick_registry_package_name
 
