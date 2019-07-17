@@ -6,9 +6,9 @@
 * [Injections and instance creations take place within scopes.](https://github.com/stephanenicolas/toothpick/wiki/Scopes#scopes-instances-creation-and-injections)
 * [If ToothPick creates an instance, it will always inject its dependencies.](https://github.com/stephanenicolas/toothpick/wiki/Scopes#creating-an-instance-within-a-scope)
 * [TP always bubbles up the tree of scopes, never down.](https://github.com/stephanenicolas/toothpick/wiki/Scope-Resolution#scope-resolution)
-* [A scope contains bindings and scoped instances.](https://github.com/stephanenicolas/toothpick/wiki/Scopes#toothpick-scopes)
+* [A scope contains bindings and scoped singletons.](https://github.com/stephanenicolas/toothpick/wiki/Scopes#toothpick-scopes)
 * [Children scopes inherit bindings, they can override them.](https://github.com/stephanenicolas/toothpick/wiki/Modules-&-Bindings#binding-overrides-in-children-scopes)
-* [Children scopes can access their parents scoped instances.](https://github.com/stephanenicolas/toothpick/wiki/Scope-Resolution#scope-resolution)
+* [Children scopes can access their parents' bindings & scoped singletons.](https://github.com/stephanenicolas/toothpick/wiki/Scope-Resolution#scope-resolution)
 * [Bindings can be either scoped or unscoped.](https://github.com/stephanenicolas/toothpick/wiki/Scoped-&-Unscoped%20Bindings)
 * [Scoped binding dependencies are either unscoped or scoped in the scope itself or its parents.](https://github.com/stephanenicolas/toothpick/wiki/Scoped-&-Unscoped%20Bindings#scoped-bindings) <--this one is tough
 * [A scope can be bound to a scope annotation.](https://github.com/stephanenicolas/toothpick/wiki/Scope-Annotations)
