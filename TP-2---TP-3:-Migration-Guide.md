@@ -68,6 +68,29 @@ is exactly the same as defining:
       })
 ```
 
+#### for providers
+```java
+@ActivityScope 
+@Singleton @Releasable 
+@ProvidesSingleton @ProvidesReleasable 
+class FooProvider implements Provider<Foo>
+```
+is exactly the same as defining: 
+```kotlin
+ scope.supportScopeAnnotation(ActivityScope::class)
+      .installModule( module { 
+        bind<Foo>().to(FooProvider::class)
+                   .providesSingleton()
+                   .providesReleasable()
+                   .singleton()
+                   .releasable()
+      })
+```
+
+#### Mixing annotations and bindings
+
+Note that it is possible to mix annotations and bindings information. The resulting behavior is to "add" all the behaviors expressed by both annotations and bindings.
+
 ### Scope opening API
 
 In TP 2, to open a branch in the scope tree, we typically did something like 
@@ -89,7 +112,7 @@ KTP.openScope(application, { it.installModule( module {...} ) })
    .openSubScope(activity, { it.installModule( module {...} ) })
 ```
 
-### automatic closure of scopes
+### Closing scopes automatically
 
 Scopes can now follow an activity or fragment or viewmodel lifecyle, see [[Toothpick Extensions]]
 
