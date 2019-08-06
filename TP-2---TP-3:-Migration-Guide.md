@@ -131,9 +131,9 @@ KTP.openScope(application) { ... }
 In TP 3, Toothpick can now release all singletons that are marked as releasable, either by binding or annotations.
 
 ```kotlin
-KTP.release(KTP.openScope(application))
+KTP.openScope(application).release()
 ```
-will realease all singletons marked as releasable: making them ready for garbage collection. This is typically used when your app is under memory pressure. 
+will release all singletons marked as releasable: making them ready for garbage collection. This is typically used when your app is under memory pressure. 
 
 ### New Annotations
 
