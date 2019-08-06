@@ -110,8 +110,8 @@ KTP.openScope(application)
 In TP 3, we have introduced a new lambda to configure a scope when it is created (the lambda is not used
 when the scope was previously opened)
 ```kotlin
-KTP.openScope(application, { it.installModule( module {...} ) })
-   .openSubScope(activity, { it.installModule( module {...} ) })
+KTP.openScope(application) { it.installModule( module {...} ) }
+   .openSubScope(activity) { it.installModule( module {...} ) }
 ```
 
 ### Closing scopes automatically
@@ -122,8 +122,8 @@ Scopes can now follow an activity or fragment or viewmodel lifecyle, see [[Tooth
 
 In TP 3, the Scope API is now fluent and allows to chain calls in a more elegant way: 
 ```kotlin
-KTP.openScope(application, ...)
-   .openSubScope(activity, ...)
+KTP.openScope(application) { ... }
+   .openSubScope(activity) { ... }
    .supportScopeAnnotation(ActivityScope::class)
    .inject(this)
 ```
