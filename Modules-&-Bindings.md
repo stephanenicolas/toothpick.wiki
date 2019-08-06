@@ -31,6 +31,8 @@ Scope s = Toothpick.openScope(obj, { scope ->
 
 This lambda is executed only when/if the scope is created. It will not be executed if the scope was already created prior to the `openScope` call.
 
+### Injections defined via bindings only
+
 Now, let's define:
 
 ```java
