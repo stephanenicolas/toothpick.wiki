@@ -116,6 +116,19 @@ Toothpick.openScopes(application, service1);
 ToothPick.openScopes(application, service2);
 ``` 
 
+As an alternative, the fluent API of TP 3, would define the same tree by:
+
+```java
+Scope appScope = Toothpick.openScope(application);
+    appScope.openSubScope(activity)
+    .openSubScope(fragment);
+   
+appScope.openSubScope(service1);
+appScope.openSubScope(service2);
+``` 
+
+## Scopes associated to 'living objects'
+
 It's intuitive to use the objects having a life cycle as names. When the object starts its life cycle, create a scope `Toothpick.openScope(scopeName)` and when the object dies, close its associated scope `Toothpick.closeScope(scopeName)`. These objects are generally not created by a DI framework, but can be injected and be an entry point of a dependency injection (sub)graph. 
 
 Opening multiple scopes is possible, the opened scopes will then be children from each other, in left-to-right order. This method will return the last open scope.
