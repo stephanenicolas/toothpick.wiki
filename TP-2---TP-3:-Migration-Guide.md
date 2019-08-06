@@ -32,8 +32,87 @@ In TP 3, scope annotations and bindings have the same expressivity. The new bind
 
 The documentation, the conceptualization, and the code of TP 2 were not clear about the equivalence between scope annotations and bindings, and the binding API was inconsistent in several ways. TP 3 solves this. Bindings and Scope annotations offer exactly the same features, and they work complementarily.
 
+#### scope annotations only
+```java
+@ActivityScope class Foo
+```
+is exactly the same as defining: 
+```kotlin
+ scope.supportScopeAnnotation(ActivityScope::class)
+      .installModule( module { 
+        bind<Foo>()
+      })
+```
+
+#### scope singletons
+```java
+@ActivityScope @Singleton class Foo
+```
+is exactly the same as defining: 
+```kotlin
+ scope.supportScopeAnnotation(ActivityScope::class)
+      .installModule( module { 
+        bind<Foo>().singleton()
+      })
+```
+
+#### releasable singletons
+```java
+@ActivityScope @Singleton @Releasable class Foo
+```
+is exactly the same as defining: 
+```kotlin
+ scope.supportScopeAnnotation(ActivityScope::class)
+      .installModule( module { 
+        bind<Foo>().singleton().releasable()
+      })
+```
+
+### Scope opening API
+
+In TP 2, to open a branch in the scope tree, we typically did something like 
 
 ```java
-@
+Toothpick.openScopes(application, activity);
 ```
+
+In TP 3, we prefer the more fluent API (available for java & kotlin):
+```kotlin
+KTP.openScope(application)
+   .openSubScope(activity)
+```
+
+In TP 3, we have introduced a new lambda to configure a scope when it is created (the lambda is not used
+when the scope was previously opened)
+```kotlin
+KTP.openScope(application, { it.installModule( module {...} ) })
+   .openSubScope(activity, { it.installModule( module {...} ) })
+```
+
+### automatic closure of scopes
+
+Scopes can now follow an activity or fragment or viewmodel lifecyle, see [[Toothpick Extensions]]
+
+### Scope Fluent API 
+
+In TP 3, the Scope API is now fluent and allows to chain calls in a more elegant way: 
+```kotlin
+KTP.openScope(application, ...)
+   .openSubScope(activity, ...)
+   .supportScopeAnnotation(ActivityScope::class)
+   .inject(this)
+```
+
+### Releasable singletons
+
+In TP 3, Toothpick can now release all singletons that are marked as releasable, either by binding or annotations.
+
+```kotlin
+KTP.release(KTP.openScope(application))
+```
+will realease all singletons marked as releasable: making them ready for garbage collection. This is typically used when your app is under memory pressure. 
+
+
+
+
 
