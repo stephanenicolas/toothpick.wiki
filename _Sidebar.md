@@ -7,10 +7,12 @@ Key Concepts
 * [Releasable Singletons](https://github.com/stephanenicolas/toothpick/wiki/Releasable-Singletons)
 * [Scope Resolution](https://github.com/stephanenicolas/toothpick/wiki/Scope-Resolution)
 * [Factories & Member Injectors](https://github.com/stephanenicolas/toothpick/wiki/Factories-and-Member-Injectors)
-* [[KTP]]
-* [Toothpick Extensions](https://github.com/stephanenicolas/toothpick/wiki/Toothpick-Extensions)
-* [Unit Testing](https://github.com/stephanenicolas/toothpick/wiki/Unit-Testing)
 * [~Registries (TP 1.X)~](https://github.com/stephanenicolas/toothpick/wiki/Factory-and-Member-Injector-registries)
+
+Extensions
+* [[KTP]]
+* [[Toothpick Extensions]]
+* [Unit Testing](https://github.com/stephanenicolas/toothpick/wiki/Unit-Testing)
 
 Setup & configuration
 * [Annotation processor options](https://github.com/stephanenicolas/toothpick/wiki/Annotation-processor-options)
