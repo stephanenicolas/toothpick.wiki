@@ -8,7 +8,7 @@ In TP2, we typically used a scope annotation such as:
 ```java
 @ActivitySingleton class Foo {}
 ```
-It meant that class `Foo` could only be instantiated in a scope that supported the `ActivitySingleton` annotation & that `Foo` will have a singleton instance (singleton) of such a scope.
+It meant that class `Foo` could only be instantiated in a scope that supported the `ActivitySingleton` annotation & that `Foo` will have a single instance (singleton) in such a scope.
 
 In TP3, we offer a more fine grained distinction of the 2 concepts:
 ```kotlin
@@ -23,6 +23,8 @@ class Foo {}
 ```
 
 If the annotation `@Singleton` is used by itself, it designates a singleton of the root scope.
+
+***This new mechanism allows to enforce scope verification for virtually all injected components in an app.***
 
 We highly recommend that you rename your annotation to reflect this change. They should now end with the suffix `Scope`. 
 
