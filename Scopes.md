@@ -130,6 +130,8 @@ Toothpick.openScope(application)
          .openSubScope(service2);
 ``` 
 
+It is also possible to pass a configuration lambda when opening a scope, please read this [section about it](https://github.com/stephanenicolas/toothpick/wiki/Modules-&-Bindings#configuration-lambda).
+
 ## Scopes associated to 'living objects'
 
 It's intuitive to use the objects having a life cycle as names. When the object starts its life cycle, create a scope `Toothpick.openScope(scopeName)` and when the object dies, close its associated scope `Toothpick.closeScope(scopeName)`. These objects are generally not created by a DI framework, but can be injected and be an entry point of a dependency injection (sub)graph. 
