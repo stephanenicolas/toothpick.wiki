@@ -119,12 +119,15 @@ ToothPick.openScopes(application, service2);
 As an alternative, the fluent API of TP 3, would define the same tree by:
 
 ```java
-Scope appScope = Toothpick.openScope(application);
-    appScope.openSubScope(activity)
+Toothpick.openScope(application);
+    .openSubScope(activity)
     .openSubScope(fragment);
    
-appScope.openSubScope(service1);
-appScope.openSubScope(service2);
+Toothpick.openScope(application)
+         .openSubScope(service1);
+
+Toothpick.openScope(application)
+         .openSubScope(service2);
 ``` 
 
 ## Scopes associated to 'living objects'
