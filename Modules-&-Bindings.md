@@ -4,11 +4,11 @@ Modules define bindings. In TP 3, bindings can be expressed both programmaticall
 Setting up the bindings in a scope is performed via installation of modules in a scope. A module defines a set of  bindings. 
 
 ```java
-Scope s = Toothpick.openScope(obj);
-s.installModules(new Module() {{ 
-  bind(IFoo.class).toInstance(new Foo()); 
-  bind(IBar.class).to(Bar.class); 
-}});
+Toothpick.openScope(obj)
+     .installModules(new Module() {{ 
+        bind(IFoo.class).toInstance(new Foo()); 
+        bind(IBar.class).to(Bar.class); 
+    }});
 ```
 
 This will setup the 2 bindings in the scope `s`.
@@ -17,6 +17,7 @@ Graphically, we represent this situation by:
 Scope s : IFoo --> new Foo & IBar --> Bar
 ```
 
+### Configuration lambda
 Alternatively, TP 3 offers a new method to open a scope and passing a lambda:
 
 ```java
@@ -27,6 +28,8 @@ Scope s = Toothpick.openScope(obj, { scope ->
    }})});
 
 ```
+
+This lambda is executed only when/if the scope is created. It will not be executed if the scope was already created prior to the `openScope` call.
 
 Now, let's define:
 
