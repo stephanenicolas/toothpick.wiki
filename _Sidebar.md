@@ -1,4 +1,4 @@
-Key Concepts
+### Key Concepts
 
 * [Scopes](https://github.com/stephanenicolas/toothpick/wiki/Scopes)
 * [Modules & Bindings](https://github.com/stephanenicolas/toothpick/wiki/Modules-&-Bindings)
@@ -9,12 +9,12 @@ Key Concepts
 * [Factories & Member Injectors](https://github.com/stephanenicolas/toothpick/wiki/Factories-and-Member-Injectors)
 * [~Registries (TP 1.X)~](https://github.com/stephanenicolas/toothpick/wiki/Factory-and-Member-Injector-registries)
 
-Extensions
+### Extensions
 * [[KTP]]
 * [[Toothpick Extensions]]
 * [Unit Testing](https://github.com/stephanenicolas/toothpick/wiki/Unit-Testing)
 
-Setup & configuration
+### Setup & configuration
 * [Annotation processor options](https://github.com/stephanenicolas/toothpick/wiki/Annotation-processor-options)
 * [Configurations](https://github.com/stephanenicolas/toothpick/wiki/Configurations)
 * [Suppress compilation warnings](https://github.com/stephanenicolas/toothpick/wiki/Suppressing-compilation-warnings)
@@ -22,7 +22,7 @@ Setup & configuration
 * [Proguard & TP](https://github.com/stephanenicolas/toothpick/wiki/Proguard-&-TP)
 
 ----
-Other docs : 
+### Other docs : 
 
 * [How fast is ToothPick](https://github.com/stephanenicolas/toothpick/wiki/Benchmark)
 * [FAQ](https://github.com/stephanenicolas/toothpick/wiki/FAQ)
