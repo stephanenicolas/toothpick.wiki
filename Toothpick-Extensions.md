@@ -28,9 +28,13 @@ Kotlin version of the above. Provides the extension method: `LifecycleUtilExtens
 
 Provides the util method  `ViewModelUtil#closeOnViewModelCleared()` which can be used to close a scope automatically when a fragment activity's view models are cleared.
 
+The method `ViewModelUtil#installViewModelBinding()` allows to create a binding in a Scope to inject a view model. Note that the instance will itself be injected using this scope.
+
 #### AndroidX ViewModel Kotlin
 
 Kotlin version of the above. Provides the extension method: `Scope.closeOnViewModelCleared` which can be used to close a scope automatically when a fragment activity's view models are cleared. 
+
+The extension `Scope.installViewModelBinding()` allows to create a binding in a Scope to inject a view model. Note that the instance will itself be injected using this scope.
 
 ### Toothpick Testing
 
