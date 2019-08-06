@@ -24,7 +24,7 @@ class Foo {}
 
 If the annotation `@Singleton` is used by itself, it designates a singleton of the root scope.
 
-We highly recommend that you renamed your annotation to reflect this change. They should now end with the suffix `Scope`. 
+We highly recommend that you rename your annotation to reflect this change. They should now end with the suffix `Scope`. 
 
 ### Scope Annotations and bindings
 
