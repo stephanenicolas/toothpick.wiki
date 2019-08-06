@@ -72,8 +72,7 @@ is exactly the same as defining:
 
 #### for providers
 ```java
-@ActivityScope 
-@Singleton @Releasable 
+@ActivityScope @Singleton
 @ProvidesSingleton @ProvidesReleasable 
 class FooProvider implements Provider<Foo>
 ```
@@ -81,11 +80,10 @@ is exactly the same as defining:
 ```kotlin
  scope.supportScopeAnnotation(ActivityScope::class)
       .installModule( module { 
-        bind<Foo>().to(FooProvider::class)
+        bind<Foo>().toClass<FooProvider>()
                    .providesSingleton()
                    .providesReleasable()
                    .singleton()
-                   .releasable()
       })
 ```
 
