@@ -137,6 +137,14 @@ KTP.release(KTP.openScope(application))
 ```
 will realease all singletons marked as releasable: making them ready for garbage collection. This is typically used when your app is under memory pressure. 
 
+### New Annotations
+
+In TP 3, we have introduced new annotations:
+* `@ProvidesSingleton` is used to annotate a provider class and indicates that the instance provided will be a singleton.
+* `@ProvidesReleasable` can only be used with `@ProvidesSingleton`, it is used to annotate a provider class and indicates that the instance provided will be a releasable singleton.
+* `@Releasable` can only be used with `@Singleton`, it is used to annotate a class and indicates that the instance  will be a releasable singleton.
+* `@InjectConstructor` can be used to annotate a class, it's equivalent to annotate its primary constructor with `@Inject`.
+
 
 
 
