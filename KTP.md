@@ -2,7 +2,7 @@ Toothpick 3.0 comes with KTP: a Kotlin friendly API.
 
 ### Field injection
 
-In Kotlin, constructor injection is the preferred way to inject your dependencies. However, that is not always possible. For instance, we have no control over the creations of Activities and Fragments, as they are handled by the Android framework directly. For those situations, we provide a new Kotlin API that uses [Property Delegation](https://kotlinlang.org/docs/reference/delegated-properties.html).
+In Kotlin, constructor injection is the preferred way to inject your dependencies. However, that is not always possible. For instance, we have no control over the creations of Activities and Fragments, as they are handled by the Android framework directly. For those situations, we provide a new Kotlin API that uses [Property Delegation](https://kotlinlang.org/docs/reference/delegated-properties.html) to enable Field Injection.
 
 In the following example, we show how to inject a single dependency using eager injection.
 
@@ -21,7 +21,7 @@ class MyActivity : AppCompatActivity() {
 }
 ```
 
-Eager injection means that `myDependency` will be injected as soon as you call `inject(this)`. We also provide the option to do `lazy` and `provider` dependencies:
+Eager injection means that `myDependency` will be injected/created as soon as you call `inject(this)`. We also provide the option to do `lazy` and `provider` dependencies:
 
 ```kotlin
 class MyActivity : AppCompatActivity() {
@@ -49,7 +49,7 @@ Probably, you have noticed that to perform the injections, we use `KTP` instead 
 
 Regarding compatibility, `KTP` is 100% compatible with your java dependencies, so on the above examples, `MyDependency` could be either a Java or a Kotlin class.
 
-It is also possible to use these delegate methods with [named and qualified](https://github.com/stephanenicolas/toothpick/wiki/Modules-&-Bindings#namedqualified-bindings) injections:
+It is also possible to use these property delegate methods with [named and qualified](https://github.com/stephanenicolas/toothpick/wiki/Modules-&-Bindings#namedqualified-bindings) injections:
 
 ```kotlin
     val myDependency: MyDependency by inject("name")
@@ -148,7 +148,7 @@ The scope here would have to be passed as a constructor parameter property.
 
 ### Lifecycle & ViewModels
 
-On Toothpick 3, we have introduced have [few extensions](https://github.com/stephanenicolas/toothpick/wiki/Toothpick-Extensions) to make `Scopes` lifecycle and ViewModels aware. For Java, they are static util methods, but for Kotlin they are [extension functions](https://kotlinlang.org/docs/reference/extensions.html#extension-functions):
+In Toothpick 3, we have introduced have [few extensions](https://github.com/stephanenicolas/toothpick/wiki/Toothpick-Extensions) to make `Scopes` lifecycle and ViewModels aware. For Java, they are static util methods, but for Kotlin they are [extension functions](https://kotlinlang.org/docs/reference/extensions.html#extension-functions):
 
 ```kotlin
 // Close Scope when the Activity/Fragment is destroyed
