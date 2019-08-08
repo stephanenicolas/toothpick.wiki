@@ -1,8 +1,8 @@
-Toothpick 3.0 comes with KTP, a new layer that provides a Kotlin friendly API. On this page we explain how to use the new API:
+Toothpick 3.0 comes with KTP: a Kotlin friendly API. 
 
 ### Field injection
 
-In Kotlin, constructor injection is the preferred way to inject your dependencies. However, that is not always possible. For instance, we have no control over the creation of Activities and Fragments, as it is handled by the Android framework directly. For those situations, we provide a new Kotlin API that uses [Property Delegation](https://kotlinlang.org/docs/reference/delegated-properties.html).
+In Kotlin, constructor injection is the preferred way to inject your dependencies. However, that is not always possible. For instance, we have no control over the creations of Activities and Fragments, as they are handled by the Android framework directly. For those situations, we provide a new Kotlin API that uses [Property Delegation](https://kotlinlang.org/docs/reference/delegated-properties.html).
 
 In the following example, we show how to inject a single dependency using eager injection.
 
@@ -68,7 +68,7 @@ class MyDependency(val myHelper: MyHelper) {
 }
 ```
 
-Just by annotating your class with `@InjectConstructor`, the class will be visible for Toothpick and the only available constructor will be used for creation/injection.
+By annotating your class with `@InjectConstructor`, the class will be visible for Toothpick and the only available constructor will be used for creation/injection.
 
 The above code is equivalent to:
 
@@ -78,7 +78,7 @@ class MyDependency @Inject constructor(val myHelper: MyHelper) {
 }
 ```
 
-If your class contains more than one constructor, you will have to use the latter in order to specify what constructor should Toothpick use.
+If your class contains more than one constructor, you will have to use the latter in order to specify which constructor should Toothpick use.
 
 It is also possible to inject `lazy` and `provider` using constructor injection:
 
@@ -97,7 +97,7 @@ However, on Kotlin it is not possible to do constructor injection with delegated
 
 ### Modules & Bindings
 
-KTP also introduces a new module and binding API to take advantage of the rich Kotlin API:
+KTP also introduces a new binding API to take advantage of the Kotlin features:
 
 ```kotlin
 // new way to create a inlined Module
@@ -136,13 +136,15 @@ module {
 
 ### Scope
 
-For the ones that like Service Locator style, the Scope class has been extended in order to be able to do the following:
+For those who like Service Locator style, the `Scope` class has been extended in order to be able to do the following:
 
 ```kotlin
 val myDependency: MyDependency = scope.getInstance()
 val myDependency: Lazy<MyDependency> = scope.getLazy()
 val myDependency: Provider<MyDependency> = scope.getProvider()
 ```
+
+The scope here would have to be passed as a constructor parameter property.
 
 ### Lifecycle & ViewModels
 
@@ -160,12 +162,12 @@ KTP.openScopes(this)
         .inject(this)
 
 // Create binding on the scope to be able to inject the ViewModel
-KTP.openScopes(this)
+KTP.openScopes(<name>)
         .installViewModelBinding(<BackpackViewModel>this)
         .inject(this)
 ```
 
-Or here a [advanced example](https://github.com/stephanenicolas/toothpick/blob/master/toothpick-sample/src/main/java/com/example/toothpick/activity/AdvancedBackpackItemsActivity.kt) using the [new configuration lambda API](https://github.com/stephanenicolas/toothpick/wiki/Modules-&-Bindings#configuration-lambda):
+Or here an [advanced example](https://github.com/stephanenicolas/toothpick/blob/master/toothpick-sample/src/main/java/com/example/toothpick/activity/AdvancedBackpackItemsActivity.kt) using the [new configuration lambda API](https://github.com/stephanenicolas/toothpick/wiki/Modules-&-Bindings#configuration-lambda):
 
 ```kotlin
 KTP.openScopes(ApplicationScope::class.java)
