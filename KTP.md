@@ -185,3 +185,7 @@ KTP.openScopes(ApplicationScope::class.java)
         .closeOnDestroy(this)
         .inject(this)
 ```
+
+## Links
+
+* [[Toothpick-Extensions]]
