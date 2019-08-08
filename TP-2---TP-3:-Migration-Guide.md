@@ -143,6 +143,9 @@ In TP 3, we have introduced new annotations:
 * `@Releasable` can only be used with `@Singleton`, it is used to annotate a class and indicates that the instance  will be a releasable singleton.
 * `@InjectConstructor` can be used to annotate a class, it's equivalent to annotate its primary constructor with `@Inject`.
 
+### And more kotlin!
+
+As you can see from the above examples there is a new Kotlin API. You can find more here: [[KTP]]
 
 
 
