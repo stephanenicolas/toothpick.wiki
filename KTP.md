@@ -134,6 +134,16 @@ module {
 }
 ```
 
+As you can see on the above example, creating inlined modules now it is easier:
+
+```kotlin
+KTP.openScopes(Application, this)
+        .installModules(module {
+            bind...
+         })
+        .inject(this)
+```
+
 ### Scope
 
 For those who like Service Locator style, the `Scope` class has been extended in order to be able to do the following:
@@ -185,6 +195,9 @@ KTP.openScopes(ApplicationScope::class.java)
         .closeOnDestroy(this)
         .inject(this)
 ```
+### Incremental annotation processing
+
+As the rest of the Toothpick 3 project, KTP is compliant with incremental annotation processing using when using kapt.
 
 ## Links
 
