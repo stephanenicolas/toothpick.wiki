@@ -197,7 +197,7 @@ KTP.openScopes(ApplicationScope::class.java)
 ```
 ### Incremental annotation processing
 
-As the rest of the Toothpick 3 project, KTP is compliant with incremental annotation processing using when using kapt.
+As the rest of the Toothpick 3 project, KTP is compliant with incremental annotation processing when using kapt.
 
 ## Links
 
