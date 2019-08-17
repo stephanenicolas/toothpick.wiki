@@ -21,11 +21,11 @@ Scope s : IFoo --> new Foo & IBar --> Bar
 Alternatively, TP 3 offers a new method to open a scope and passing a lambda:
 
 ```java
-Scope s = Toothpick.openScope(obj, { scope ->
+Scope s = Toothpick.openScope(obj, scope ->
    scope.installModules(new Module() {{ 
       bind(IFoo.class).toInstance(new Foo()); 
       bind(IBar.class).to(Bar.class); 
-   }})});
+   }}));
 
 ```
 
