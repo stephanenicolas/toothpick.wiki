@@ -29,4 +29,4 @@
 * [Relation to JSR 330](https://github.com/stephanenicolas/toothpick/wiki/Relation-to-JSR-330)
 * [Toothpick ascii art](https://github.com/stephanenicolas/toothpick/wiki/Toothpick-ascii-art)
 * [Toothpick software design](https://github.com/stephanenicolas/toothpick/wiki/Toothpick-software-design)
-* [Migration Guide: TP2 -> TP3](https://github.com/stephanenicolas/toothpick/wiki/TP-2---TP-3:-Migration-Guide)
+* [Migration Guide: TP2 -> TP3](https://github.com/stephanenicolas/toothpick/wiki/TP-2----TP-3:-Migration-Guide)
