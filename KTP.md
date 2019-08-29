@@ -56,8 +56,6 @@ It is also possible to use these property delegate methods with [named and quali
     val myLazyDependency: MyDependency by lazy(MyQualifierAnnotation::class)
 ```
 
-If you plan to use method injection, be aware that the class using KTP (the DI root) will not use them. So for the above example, `MyActivity` cannot use method injection, however all its dependencies can.
-
 ### Constructor injection
 
 For the rest of your classes, where constructor injection is used, we have introduced a new annotation that makes the class `injectable` and get its depencies injected with minor changes to your code:
