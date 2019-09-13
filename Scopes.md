@@ -132,6 +132,20 @@ Toothpick.openScope(application)
 
 It is also possible to pass a configuration lambda when opening a scope, please read this [section about it](https://github.com/stephanenicolas/toothpick/wiki/Modules-&-Bindings#configuration-lambda).
 
+## TP 3.1+ root scope
+
+Starting with version 3.1, TP offers a convenient API to access the root scope without giving it a name:
+
+```java
+//java
+Toothpick.openRootScope()
+//kotlin
+KTP.openRootScope()
+```
+Note that there is no closing method for closing the root scope as it is not needed. These methods are intended for simple applications that want to use a single scope. Though, we had also in mind that such applications might want to later add other scopes as they grow in complexity. Hence, the root scope that is returned acts both as a default scope for simple apps and will also return the root of the scope tree as your application adds other scopes.
+
+If you use a default scope, you don't need an application scope, these are conceptually equivalent (the root scope is static, so it is unique inside a VM, exactly as the application instance is unique inside a Android JVM).
+
 ## Scopes associated to 'living objects'
 
 It's intuitive to use the objects having a life cycle as names. When the object starts its life cycle, create a scope `Toothpick.openScope(scopeName)` and when the object dies, close its associated scope `Toothpick.closeScope(scopeName)`. These objects are generally not created by a DI framework, but can be injected and be an entry point of a dependency injection (sub)graph. 
