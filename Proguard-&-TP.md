@@ -1,6 +1,6 @@
 ### TP 3
 
-Here are the rules used by TP 2: (See issue #370 for more information.)
+Here are the rules used by TP 2: (See issue [#370](https://github.com/stephanenicolas/toothpick/issues/370) for more information.)
 ```bash
 -dontwarn javax.inject.**
 -dontwarn javax.annotation.**
@@ -24,7 +24,7 @@ Here are the rules used by TP 2: (See issue #370 for more information.)
 In TP 2, consumer projects using Smoothie will receive Proguard configuration for TP. 
 If you cannot use Smoothie, you can still use the Proguard file provided in the Smoothie module.
 
-Here are the rules used by TP 2: (See issue #330 for more information.)
+Here are the rules used by TP 2: (See issue [#330](https://github.com/stephanenicolas/toothpick/issues/330) for more information.)
 ```bash
 -dontwarn javax.inject.**
 -dontwarn javax.annotation.**
