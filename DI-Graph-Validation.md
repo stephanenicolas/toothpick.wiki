@@ -2,10 +2,11 @@ During runtime, Toothpick will build the graph required to perform injections. I
 * creating the scope tree;
 * installing bindings via modules;
 * creating dynamic bindings via factories created during annotation processing & discovered at runtime;
-* transitively creating all dependencies 
+* transitively creating all dependencies; 
 * assigning these dependencies to the dependents, starting at a given entry point.
 
-***And this can fail !*** For instance, an entry point can inject a dependency for which TP has no binding, or a dependency can require a given scope annotation that is not present in the scope tree.
+***And this can fail !*** 
+For instance, an entry point can inject a dependency for which TP has no binding, or a dependency can require a given scope annotation that is not present in the scope tree.
 
 Some DI framework approach this problem by enforcing a graph validation at compile time, like Dagger 2.
 
