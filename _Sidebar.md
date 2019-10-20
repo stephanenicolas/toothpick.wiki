@@ -15,6 +15,7 @@
 * [Unit Testing](https://github.com/stephanenicolas/toothpick/wiki/Unit-Testing)
 
 ### Setup & configuration
+* [DI Graph Validation](https://github.com/stephanenicolas/toothpick/wiki/DI-Graph-Validation)
 * [Annotation processor options](https://github.com/stephanenicolas/toothpick/wiki/Annotation-processor-options)
 * [Configurations](https://github.com/stephanenicolas/toothpick/wiki/Configurations)
 * [Suppress compilation warnings](https://github.com/stephanenicolas/toothpick/wiki/Suppressing-compilation-warnings)
