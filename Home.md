@@ -1,4 +1,4 @@
-If you were already using TP 2, please have a look at our [Migration guide](https://github.com/stephanenicolas/toothpick/wiki/TP-2---TP-3:-Migration-Guide) to start using TP 3.
+If you were already using TP 2, please have a look at our [Migration guide](https://github.com/stephanenicolas/toothpick/wiki/TP-2----TP-3:-Migration-Guide) to start using TP 3.
 
 ### Toothpick (alias TP) in a one sentence : 
 
